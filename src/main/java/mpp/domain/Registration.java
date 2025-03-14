@@ -1,6 +1,6 @@
 package mpp.domain;
 
-public class Registration {
+public class Registration extends Entity<Pair<Integer, Integer>> {
     private Challenge challenge;
     private Kid kid;
 
@@ -15,5 +15,13 @@ public class Registration {
 
     public Kid getKid() {
         return kid;
+    }
+
+    @Override
+    public String toString() {
+        return "Registration{" +
+                "challenge=" + challenge +
+                ", kid=" + kid +
+                '}';
     }
 }

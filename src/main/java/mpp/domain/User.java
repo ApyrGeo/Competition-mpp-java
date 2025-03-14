@@ -14,4 +14,11 @@ public class User extends Entity<Integer> {
     public String getPassword() {
         return password;
     }
+
+    @Override
+    public String toString() {
+        return "User{" +
+                "Name='" + name + '\'' +
+                '}';
+    }
 }

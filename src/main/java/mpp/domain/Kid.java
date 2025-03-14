@@ -14,4 +14,12 @@ public class Kid extends Entity<Integer> {
     public String getName() {
         return Name;
     }
+
+    @Override
+    public String toString() {
+        return "Kid{" +
+                "CNP='" + CNP + '\'' +
+                ", Name='" + Name + '\'' +
+                '}';
+    }
 }

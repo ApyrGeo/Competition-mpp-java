@@ -15,4 +15,13 @@ public class Challenge extends Entity<Integer> {
     public ChallengeLength getChallengeLength() {
         return challengeLength;
     }
+
+    @Override
+    public String toString() {
+        return "Challenge{" +
+                "id=" + getId() +
+                ", ageGroup=" + ageGroup +
+                ", challengeLength=" + challengeLength +
+                '}';
+    }
 }
