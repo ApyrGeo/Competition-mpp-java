@@ -1,9 +1,8 @@
-package mpp.repository.DB;
+package mpp.repository;
 
 import mpp.domain.AgeGroup;
 import mpp.domain.Challenge;
 import mpp.domain.ChallengeLength;
-import mpp.repository.Repository;
 
 public interface ChallengeRepository extends Repository<Integer, Challenge> {
     Iterable<Challenge> findChallengesByChallengeLengthAndAgeGroup(ChallengeLength challengeLength, AgeGroup ageGroup);

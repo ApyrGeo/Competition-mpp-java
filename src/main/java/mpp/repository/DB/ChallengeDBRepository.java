@@ -4,6 +4,7 @@ import mpp.domain.AgeGroup;
 import mpp.domain.Challenge;
 
 import mpp.domain.ChallengeLength;
+import mpp.repository.ChallengeRepository;
 import mpp.repository.DB.dataParsers.SQLToEntityParser;
 import mpp.repository.JdbcUtils;
 import org.apache.logging.log4j.LogManager;
@@ -17,12 +18,12 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Properties;
 
-public class ChallengeDBRepository implements ChallengeRepository{
+public class ChallengeDBRepository implements ChallengeRepository {
     private JdbcUtils dbUtils;
     private static final Logger logger= LogManager.getLogger(ChallengeDBRepository.class);
 
     public ChallengeDBRepository(Properties props) {
-        logger.info("Initializing SortingTaskRepository with properties: {} ", props);
+        logger.info("Initializing ChallengeDBRepository with properties: {} ", props);
         dbUtils = new JdbcUtils(props);
     }
 

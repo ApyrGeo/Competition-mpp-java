@@ -3,6 +3,7 @@ package mpp.repository.DB;
 import mpp.domain.*;
 import mpp.repository.DB.dataParsers.SQLToEntityParser;
 import mpp.repository.JdbcUtils;
+import mpp.repository.RegistrationRepository;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 

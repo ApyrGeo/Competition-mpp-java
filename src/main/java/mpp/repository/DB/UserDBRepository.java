@@ -3,6 +3,7 @@ package mpp.repository.DB;
 import mpp.domain.User;
 import mpp.repository.DB.dataParsers.SQLToEntityParser;
 import mpp.repository.JdbcUtils;
+import mpp.repository.UserRepository;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -14,7 +15,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Properties;
 
-public class UserDBRepository implements UserRepository{
+public class UserDBRepository implements UserRepository {
     private JdbcUtils dbUtils;
 
     private static final Logger logger= LogManager.getLogger(UserDBRepository.class);

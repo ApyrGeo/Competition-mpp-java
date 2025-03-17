@@ -18,15 +18,9 @@ public class Main {
             System.out.println("Cannot find db.properties " + e);
         }
         UserDBRepository userDBRepository = new UserDBRepository(dbProps);
-        userDBRepository.getAll().forEach(System.out::println);
-
         KidDBRepository kidDBRepository = new KidDBRepository(dbProps);
-        kidDBRepository.getAll().forEach(System.out::println);
-
         ChallengeDBRepository challengeDBRepository = new ChallengeDBRepository(dbProps);
-        challengeDBRepository.getAll().forEach(System.out::println);
-
         RegistrationDBRepository registrationDBRepository = new RegistrationDBRepository(dbProps);
-        registrationDBRepository.getAll().forEach(System.out::println);
+        kidDBRepository.getAll().forEach(System.out::println);
     }
 }
