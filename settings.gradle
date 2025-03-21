@@ -1,2 +1,4 @@
 rootProject.name = 'Project_Java'
+include 'UserInterface'
+include 'DataManipulation'
 

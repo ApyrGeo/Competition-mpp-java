@@ -25,13 +25,14 @@ public class RegistrationDBRepository implements RegistrationRepository {
 
 
     @Override
-    public Iterable<Registration> getRegistrationsByKidName(String name) {
+    public Iterable<Registration> getRegistrationsByKid(Kid k) {
         List<Registration> registrationList = new ArrayList<>();
 
-        logger.traceEntry("Trying to get all registrations with kid name {}", name);
+        logger.traceEntry("Trying to get all registrations with kid {}", k);
         Connection con = dbUtils.getConnection();
-        try(PreparedStatement ps = con.prepareStatement("SELECT * FROM Registrations JOIN Kids K ON Registrations.id_kid = K.id JOIN Challenges ON Registrations.id_challenge = Challenges.id WHERE K.name = ?")) {
-            ps.setString(1, name);
+        try(PreparedStatement ps = con.prepareStatement("SELECT * FROM Registrations JOIN Kids K ON Registrations.id_kid = K.id JOIN Challenges ON Registrations.id_challenge = Challenges.id WHERE K.name = ? AND K.cnp = ?")) {
+            ps.setString(1, k.getName());
+            ps.setString(2, k.getCNP());
             try (ResultSet rs = ps.executeQuery())
             {
                 while (rs.next()) {

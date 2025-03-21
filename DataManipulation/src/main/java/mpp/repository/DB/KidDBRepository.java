@@ -45,7 +45,29 @@ public class KidDBRepository implements KidRepository {
             return null;
         }
 
-        @Override
+    @Override
+    public Kid findKidByNameAndCNP(String name, String CNP) {
+        logger.traceEntry("finding kid with name {}", name);
+        Connection con = dbUtils.getConnection();
+        try (PreparedStatement preStmt = con.prepareStatement("SELECT * FROM Kids WHERE name = ? AND CNP = ?")) {
+            preStmt.setString(1, name);
+            preStmt.setString(2, CNP);
+            try (ResultSet result = preStmt.executeQuery()) {
+                if (result.next()) {
+                    Kid kid = SQLToEntityParser.convertToKid(result);
+                    logger.traceExit(kid);
+                    return kid;
+                }
+            }
+        } catch (SQLException ex) {
+            logger.error(ex);
+            System.out.println("Error DB " + ex);
+        }
+        logger.traceExit("No kid found!");
+        return null;
+    }
+
+    @Override
         public void add(Kid entity) {
             logger.traceEntry("Adding kid {}", entity);
             Connection con = dbUtils.getConnection();

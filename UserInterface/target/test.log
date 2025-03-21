@@ -1,0 +1,482 @@
+21 mar. 2025 18:57:16,134 INFO  mpp.repository.DB.UserDBRepository 24 <init> - Initializing SortingTaskRepository with properties: {} 
+21 mar. 2025 18:57:42,984 INFO  mpp.repository.DB.UserDBRepository 24 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../competitions.db} 
+21 mar. 2025 18:58:20,178 TRACE mpp.repository.DB.UserDBRepository 30 findByUsernameAndPassword - Enter finding user with username a and password 1234
+21 mar. 2025 18:58:20,178 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+21 mar. 2025 18:58:20,179 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+21 mar. 2025 18:58:20,179 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../competitions.db
+21 mar. 2025 18:58:20,373 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+21 mar. 2025 18:58:20,377 ERROR mpp.repository.DB.UserDBRepository 43 findByUsernameAndPassword - org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (no such table: Users)
+21 mar. 2025 18:58:20,377 TRACE mpp.repository.DB.UserDBRepository 46 findByUsernameAndPassword - Exit with(No user found!)
+21 mar. 2025 18:59:02,569 INFO  mpp.repository.DB.UserDBRepository 24 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+21 mar. 2025 18:59:06,098 TRACE mpp.repository.DB.UserDBRepository 30 findByUsernameAndPassword - Enter finding user with username sa and password 1234
+21 mar. 2025 18:59:06,099 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+21 mar. 2025 18:59:06,100 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+21 mar. 2025 18:59:06,100 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+21 mar. 2025 18:59:06,262 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+21 mar. 2025 18:59:06,267 TRACE mpp.repository.DB.UserDBRepository 46 findByUsernameAndPassword - Exit with(No user found!)
+21 mar. 2025 18:59:20,226 TRACE mpp.repository.DB.UserDBRepository 30 findByUsernameAndPassword - Enter finding user with username Marian and password 1234
+21 mar. 2025 18:59:20,226 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+21 mar. 2025 18:59:20,227 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+21 mar. 2025 18:59:20,229 TRACE mpp.repository.DB.UserDBRepository 38 findByUsernameAndPassword - Exit with(User{Name='Marian'})
+21 mar. 2025 18:59:46,776 INFO  mpp.repository.DB.UserDBRepository 24 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+21 mar. 2025 18:59:51,346 TRACE mpp.repository.DB.UserDBRepository 30 findByUsernameAndPassword - Enter finding user with username Marian and password 1234
+21 mar. 2025 18:59:51,347 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+21 mar. 2025 18:59:51,347 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+21 mar. 2025 18:59:51,348 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+21 mar. 2025 18:59:51,500 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+21 mar. 2025 18:59:51,509 TRACE mpp.repository.DB.UserDBRepository 38 findByUsernameAndPassword - Exit with(User{Name='Marian'})
+21 mar. 2025 19:01:16,931 INFO  mpp.repository.DB.UserDBRepository 24 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+21 mar. 2025 19:01:22,557 TRACE mpp.repository.DB.UserDBRepository 30 findByUsernameAndPassword - Enter finding user with username Marian and password 1234
+21 mar. 2025 19:01:22,558 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+21 mar. 2025 19:01:22,558 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+21 mar. 2025 19:01:22,559 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+21 mar. 2025 19:01:22,707 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+21 mar. 2025 19:01:22,713 TRACE mpp.repository.DB.UserDBRepository 38 findByUsernameAndPassword - Exit with(User{Name='Marian'})
+21 mar. 2025 19:19:55,065 INFO  mpp.repository.DB.UserDBRepository 24 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+21 mar. 2025 19:20:05,951 TRACE mpp.repository.DB.UserDBRepository 30 findByUsernameAndPassword - Enter finding user with username Marian and password 1234
+21 mar. 2025 19:20:05,951 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+21 mar. 2025 19:20:05,952 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+21 mar. 2025 19:20:05,952 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+21 mar. 2025 19:20:06,100 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+21 mar. 2025 19:20:06,108 TRACE mpp.repository.DB.UserDBRepository 38 findByUsernameAndPassword - Exit with(User{Name='Marian'})
+21 mar. 2025 19:21:22,831 INFO  mpp.repository.DB.UserDBRepository 24 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+21 mar. 2025 19:21:29,815 TRACE mpp.repository.DB.UserDBRepository 30 findByUsernameAndPassword - Enter finding user with username Marian and password 1234
+21 mar. 2025 19:21:29,816 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+21 mar. 2025 19:21:29,816 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+21 mar. 2025 19:21:29,817 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+21 mar. 2025 19:21:29,960 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+21 mar. 2025 19:21:29,968 TRACE mpp.repository.DB.UserDBRepository 38 findByUsernameAndPassword - Exit with(User{Name='Marian'})
+21 mar. 2025 19:23:44,010 INFO  mpp.repository.DB.UserDBRepository 24 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+21 mar. 2025 19:23:47,759 TRACE mpp.repository.DB.UserDBRepository 30 findByUsernameAndPassword - Enter finding user with username Marian and password 1234
+21 mar. 2025 19:23:47,759 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+21 mar. 2025 19:23:47,760 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+21 mar. 2025 19:23:47,760 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+21 mar. 2025 19:23:47,925 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+21 mar. 2025 19:23:47,931 TRACE mpp.repository.DB.UserDBRepository 38 findByUsernameAndPassword - Exit with(User{Name='Marian'})
+21 mar. 2025 19:24:21,697 INFO  mpp.repository.DB.UserDBRepository 24 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+21 mar. 2025 19:24:25,029 TRACE mpp.repository.DB.UserDBRepository 30 findByUsernameAndPassword - Enter finding user with username Ma and password q
+21 mar. 2025 19:24:25,029 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+21 mar. 2025 19:24:25,030 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+21 mar. 2025 19:24:25,030 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+21 mar. 2025 19:24:25,176 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+21 mar. 2025 19:24:25,181 TRACE mpp.repository.DB.UserDBRepository 46 findByUsernameAndPassword - Exit with(No user found!)
+21 mar. 2025 19:24:29,657 TRACE mpp.repository.DB.UserDBRepository 30 findByUsernameAndPassword - Enter finding user with username Marian and password 1234
+21 mar. 2025 19:24:29,658 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+21 mar. 2025 19:24:29,658 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+21 mar. 2025 19:24:29,661 TRACE mpp.repository.DB.UserDBRepository 38 findByUsernameAndPassword - Exit with(User{Name='Marian'})
+21 mar. 2025 19:26:27,698 INFO  mpp.repository.DB.UserDBRepository 24 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+21 mar. 2025 19:26:32,219 TRACE mpp.repository.DB.UserDBRepository 30 findByUsernameAndPassword - Enter finding user with username Marian and password 1234
+21 mar. 2025 19:26:32,219 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+21 mar. 2025 19:26:32,221 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+21 mar. 2025 19:26:32,222 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+21 mar. 2025 19:26:32,375 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+21 mar. 2025 19:26:32,382 TRACE mpp.repository.DB.UserDBRepository 38 findByUsernameAndPassword - Exit with(User{Name='Marian'})
+21 mar. 2025 19:27:41,955 INFO  mpp.repository.DB.UserDBRepository 24 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+21 mar. 2025 19:27:46,928 TRACE mpp.repository.DB.UserDBRepository 30 findByUsernameAndPassword - Enter finding user with username Marian and password 1234
+21 mar. 2025 19:27:46,928 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+21 mar. 2025 19:27:46,929 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+21 mar. 2025 19:27:46,929 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+21 mar. 2025 19:27:47,075 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+21 mar. 2025 19:27:47,081 TRACE mpp.repository.DB.UserDBRepository 38 findByUsernameAndPassword - Exit with(User{Name='Marian'})
+21 mar. 2025 19:30:17,195 INFO  mpp.repository.DB.UserDBRepository 24 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+21 mar. 2025 19:30:21,997 TRACE mpp.repository.DB.UserDBRepository 30 findByUsernameAndPassword - Enter finding user with username Marian and password 1234
+21 mar. 2025 19:30:21,997 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+21 mar. 2025 19:30:21,998 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+21 mar. 2025 19:30:21,998 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+21 mar. 2025 19:30:22,167 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+21 mar. 2025 19:30:22,175 TRACE mpp.repository.DB.UserDBRepository 38 findByUsernameAndPassword - Exit with(User{Name='Marian'})
+21 mar. 2025 19:31:28,057 INFO  mpp.repository.DB.UserDBRepository 24 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+21 mar. 2025 19:31:32,296 TRACE mpp.repository.DB.UserDBRepository 30 findByUsernameAndPassword - Enter finding user with username Marian and password 1234
+21 mar. 2025 19:31:32,297 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+21 mar. 2025 19:31:32,297 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+21 mar. 2025 19:31:32,298 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+21 mar. 2025 19:31:32,449 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+21 mar. 2025 19:31:32,456 TRACE mpp.repository.DB.UserDBRepository 38 findByUsernameAndPassword - Exit with(User{Name='Marian'})
+21 mar. 2025 19:31:59,188 INFO  mpp.repository.DB.UserDBRepository 24 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+21 mar. 2025 19:32:03,147 TRACE mpp.repository.DB.UserDBRepository 30 findByUsernameAndPassword - Enter finding user with username Marian and password 1234
+21 mar. 2025 19:32:03,148 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+21 mar. 2025 19:32:03,148 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+21 mar. 2025 19:32:03,149 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+21 mar. 2025 19:32:03,308 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+21 mar. 2025 19:32:03,315 TRACE mpp.repository.DB.UserDBRepository 38 findByUsernameAndPassword - Exit with(User{Name='Marian'})
+21 mar. 2025 19:32:03,319 INFO  mpp.repository.DB.KidDBRepository 23 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+21 mar. 2025 19:32:03,320 INFO  mpp.repository.DB.ChallengeDBRepository 26 <init> - Initializing ChallengeDBRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+21 mar. 2025 19:32:03,321 INFO  mpp.repository.DB.RegistrationDBRepository 22 <init> - Initializing RegistrationDBRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+21 mar. 2025 19:32:24,570 INFO  mpp.repository.DB.UserDBRepository 24 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+21 mar. 2025 19:32:28,352 TRACE mpp.repository.DB.UserDBRepository 30 findByUsernameAndPassword - Enter finding user with username Marian and password 1234
+21 mar. 2025 19:32:28,353 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+21 mar. 2025 19:32:28,355 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+21 mar. 2025 19:32:28,355 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+21 mar. 2025 19:32:28,513 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+21 mar. 2025 19:32:28,519 TRACE mpp.repository.DB.UserDBRepository 38 findByUsernameAndPassword - Exit with(User{Name='Marian'})
+21 mar. 2025 19:33:13,688 INFO  mpp.repository.DB.UserDBRepository 24 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+21 mar. 2025 19:33:17,549 TRACE mpp.repository.DB.UserDBRepository 30 findByUsernameAndPassword - Enter finding user with username Marian and password 1234
+21 mar. 2025 19:33:17,549 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+21 mar. 2025 19:33:17,550 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+21 mar. 2025 19:33:17,550 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+21 mar. 2025 19:33:17,706 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+21 mar. 2025 19:33:17,714 TRACE mpp.repository.DB.UserDBRepository 38 findByUsernameAndPassword - Exit with(User{Name='Marian'})
+21 mar. 2025 19:33:34,096 INFO  mpp.repository.DB.UserDBRepository 24 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+21 mar. 2025 19:33:39,028 TRACE mpp.repository.DB.UserDBRepository 30 findByUsernameAndPassword - Enter finding user with username Marian and password 1234
+21 mar. 2025 19:33:39,029 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+21 mar. 2025 19:33:39,029 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+21 mar. 2025 19:33:39,029 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+21 mar. 2025 19:33:39,183 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+21 mar. 2025 19:33:39,190 TRACE mpp.repository.DB.UserDBRepository 38 findByUsernameAndPassword - Exit with(User{Name='Marian'})
+21 mar. 2025 19:33:57,473 INFO  mpp.repository.DB.UserDBRepository 24 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+21 mar. 2025 19:34:02,083 TRACE mpp.repository.DB.UserDBRepository 30 findByUsernameAndPassword - Enter finding user with username Marian and password 1234
+21 mar. 2025 19:34:02,083 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+21 mar. 2025 19:34:02,084 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+21 mar. 2025 19:34:02,086 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+21 mar. 2025 19:34:02,237 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+21 mar. 2025 19:34:02,242 TRACE mpp.repository.DB.UserDBRepository 38 findByUsernameAndPassword - Exit with(User{Name='Marian'})
+21 mar. 2025 19:34:15,861 INFO  mpp.repository.DB.UserDBRepository 24 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+21 mar. 2025 19:34:20,958 TRACE mpp.repository.DB.UserDBRepository 30 findByUsernameAndPassword - Enter finding user with username Marian and password 1234
+21 mar. 2025 19:34:20,958 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+21 mar. 2025 19:34:20,959 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+21 mar. 2025 19:34:20,959 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+21 mar. 2025 19:34:21,128 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+21 mar. 2025 19:34:21,136 TRACE mpp.repository.DB.UserDBRepository 38 findByUsernameAndPassword - Exit with(User{Name='Marian'})
+21 mar. 2025 19:34:37,720 INFO  mpp.repository.DB.UserDBRepository 24 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+21 mar. 2025 19:34:41,351 TRACE mpp.repository.DB.UserDBRepository 30 findByUsernameAndPassword - Enter finding user with username Marian and password 1234
+21 mar. 2025 19:34:41,351 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+21 mar. 2025 19:34:41,352 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+21 mar. 2025 19:34:41,352 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+21 mar. 2025 19:34:41,512 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+21 mar. 2025 19:34:41,519 TRACE mpp.repository.DB.UserDBRepository 38 findByUsernameAndPassword - Exit with(User{Name='Marian'})
+21 mar. 2025 19:34:41,539 INFO  mpp.repository.DB.KidDBRepository 23 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+21 mar. 2025 19:34:41,540 INFO  mpp.repository.DB.ChallengeDBRepository 26 <init> - Initializing ChallengeDBRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+21 mar. 2025 19:34:41,543 INFO  mpp.repository.DB.RegistrationDBRepository 22 <init> - Initializing RegistrationDBRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+21 mar. 2025 19:34:56,479 INFO  mpp.repository.DB.UserDBRepository 24 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+21 mar. 2025 19:35:01,486 TRACE mpp.repository.DB.UserDBRepository 30 findByUsernameAndPassword - Enter finding user with username Marian and password 1234
+21 mar. 2025 19:35:01,486 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+21 mar. 2025 19:35:01,487 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+21 mar. 2025 19:35:01,488 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+21 mar. 2025 19:35:01,655 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+21 mar. 2025 19:35:01,665 TRACE mpp.repository.DB.UserDBRepository 38 findByUsernameAndPassword - Exit with(User{Name='Marian'})
+21 mar. 2025 19:35:01,711 INFO  mpp.repository.DB.KidDBRepository 23 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+21 mar. 2025 19:35:01,712 INFO  mpp.repository.DB.ChallengeDBRepository 26 <init> - Initializing ChallengeDBRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+21 mar. 2025 19:35:01,714 INFO  mpp.repository.DB.RegistrationDBRepository 22 <init> - Initializing RegistrationDBRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+21 mar. 2025 19:37:10,921 INFO  mpp.repository.DB.UserDBRepository 24 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+21 mar. 2025 19:37:15,573 TRACE mpp.repository.DB.UserDBRepository 30 findByUsernameAndPassword - Enter finding user with username Marian and password 1234
+21 mar. 2025 19:37:15,574 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+21 mar. 2025 19:37:15,574 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+21 mar. 2025 19:37:15,574 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+21 mar. 2025 19:37:15,743 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+21 mar. 2025 19:37:15,748 TRACE mpp.repository.DB.UserDBRepository 38 findByUsernameAndPassword - Exit with(User{Name='Marian'})
+21 mar. 2025 19:37:15,793 INFO  mpp.repository.DB.KidDBRepository 23 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+21 mar. 2025 19:37:15,795 INFO  mpp.repository.DB.ChallengeDBRepository 26 <init> - Initializing ChallengeDBRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+21 mar. 2025 19:37:15,796 INFO  mpp.repository.DB.RegistrationDBRepository 22 <init> - Initializing RegistrationDBRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+21 mar. 2025 23:42:47,588 INFO  mpp.repository.DB.UserDBRepository 24 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+21 mar. 2025 23:42:53,275 TRACE mpp.repository.DB.UserDBRepository 30 findByUsernameAndPassword - Enter finding user with username Marian and password 1234
+21 mar. 2025 23:42:53,276 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+21 mar. 2025 23:42:53,277 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+21 mar. 2025 23:42:53,277 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+21 mar. 2025 23:42:53,473 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+21 mar. 2025 23:42:53,485 TRACE mpp.repository.DB.UserDBRepository 38 findByUsernameAndPassword - Exit with(User{Name='Marian'})
+21 mar. 2025 23:42:53,547 INFO  mpp.repository.DB.KidDBRepository 23 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+21 mar. 2025 23:42:53,550 INFO  mpp.repository.DB.ChallengeDBRepository 26 <init> - Initializing ChallengeDBRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+21 mar. 2025 23:42:53,552 INFO  mpp.repository.DB.RegistrationDBRepository 22 <init> - Initializing RegistrationDBRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+21 mar. 2025 23:59:40,359 INFO  mpp.repository.DB.UserDBRepository 24 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+21 mar. 2025 23:59:45,883 TRACE mpp.repository.DB.UserDBRepository 30 findByUsernameAndPassword - Enter finding user with username Marian and password 1234
+21 mar. 2025 23:59:45,883 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+21 mar. 2025 23:59:45,884 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+21 mar. 2025 23:59:45,884 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+21 mar. 2025 23:59:46,015 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+21 mar. 2025 23:59:46,022 TRACE mpp.repository.DB.UserDBRepository 38 findByUsernameAndPassword - Exit with(User{Name='Marian'})
+21 mar. 2025 23:59:50,897 TRACE mpp.repository.DB.UserDBRepository 30 findByUsernameAndPassword - Enter finding user with username Marian and password 1234
+21 mar. 2025 23:59:50,897 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+21 mar. 2025 23:59:50,897 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+21 mar. 2025 23:59:50,898 TRACE mpp.repository.DB.UserDBRepository 38 findByUsernameAndPassword - Exit with(User{Name='Marian'})
+22 mar. 2025 00:00:11,762 TRACE mpp.repository.DB.UserDBRepository 30 findByUsernameAndPassword - Enter finding user with username Marian and password 1234
+22 mar. 2025 00:00:11,763 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+22 mar. 2025 00:00:11,763 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+22 mar. 2025 00:00:11,763 TRACE mpp.repository.DB.UserDBRepository 38 findByUsernameAndPassword - Exit with(User{Name='Marian'})
+22 mar. 2025 00:01:25,474 INFO  mpp.repository.DB.UserDBRepository 24 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+22 mar. 2025 00:01:27,221 TRACE mpp.repository.DB.UserDBRepository 30 findByUsernameAndPassword - Enter finding user with username Marian and password 1234
+22 mar. 2025 00:01:27,222 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+22 mar. 2025 00:01:27,222 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+22 mar. 2025 00:01:27,223 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+22 mar. 2025 00:01:27,352 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+22 mar. 2025 00:01:27,356 TRACE mpp.repository.DB.UserDBRepository 38 findByUsernameAndPassword - Exit with(User{Name='Marian'})
+22 mar. 2025 00:01:27,396 INFO  mpp.repository.DB.KidDBRepository 23 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+22 mar. 2025 00:01:27,398 INFO  mpp.repository.DB.ChallengeDBRepository 26 <init> - Initializing ChallengeDBRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+22 mar. 2025 00:01:27,399 INFO  mpp.repository.DB.RegistrationDBRepository 22 <init> - Initializing RegistrationDBRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+22 mar. 2025 00:01:27,401 TRACE mpp.repository.DB.ChallengeDBRepository 164 getAll - Enter Getting all challenges
+22 mar. 2025 00:01:27,401 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+22 mar. 2025 00:01:27,401 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+22 mar. 2025 00:01:27,401 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+22 mar. 2025 00:01:27,402 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+22 mar. 2025 00:01:27,405 TRACE mpp.repository.DB.ChallengeDBRepository 172 getAll - Exit with([Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}])
+22 mar. 2025 00:17:58,632 INFO  mpp.repository.DB.UserDBRepository 24 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+22 mar. 2025 00:18:00,323 TRACE mpp.repository.DB.UserDBRepository 30 findByUsernameAndPassword - Enter finding user with username Marian and password 1234
+22 mar. 2025 00:18:00,323 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+22 mar. 2025 00:18:00,324 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+22 mar. 2025 00:18:00,324 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+22 mar. 2025 00:18:00,439 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+22 mar. 2025 00:18:00,444 TRACE mpp.repository.DB.UserDBRepository 38 findByUsernameAndPassword - Exit with(User{Name='Marian'})
+22 mar. 2025 00:18:00,476 INFO  mpp.repository.DB.KidDBRepository 23 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+22 mar. 2025 00:18:00,479 INFO  mpp.repository.DB.ChallengeDBRepository 26 <init> - Initializing ChallengeDBRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+22 mar. 2025 00:18:00,480 INFO  mpp.repository.DB.RegistrationDBRepository 22 <init> - Initializing RegistrationDBRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+22 mar. 2025 00:18:00,481 TRACE mpp.repository.DB.ChallengeDBRepository 164 getAll - Enter Getting all challenges
+22 mar. 2025 00:18:00,482 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+22 mar. 2025 00:18:00,482 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+22 mar. 2025 00:18:00,482 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+22 mar. 2025 00:18:00,484 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+22 mar. 2025 00:18:00,486 TRACE mpp.repository.DB.ChallengeDBRepository 172 getAll - Exit with([Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}])
+22 mar. 2025 00:18:00,487 TRACE mpp.repository.DB.RegistrationDBRepository 179 getAll - Enter Trying to get all registrations
+22 mar. 2025 00:18:00,487 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+22 mar. 2025 00:18:00,488 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+22 mar. 2025 00:18:00,488 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+22 mar. 2025 00:18:00,488 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+22 mar. 2025 00:18:00,489 TRACE mpp.repository.DB.RegistrationDBRepository 188 getAll - Exit with([Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}])
+22 mar. 2025 00:18:48,274 INFO  mpp.repository.DB.UserDBRepository 24 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+22 mar. 2025 00:18:49,836 TRACE mpp.repository.DB.UserDBRepository 30 findByUsernameAndPassword - Enter finding user with username Marian and password 1234
+22 mar. 2025 00:18:49,836 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+22 mar. 2025 00:18:49,837 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+22 mar. 2025 00:18:49,837 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+22 mar. 2025 00:18:49,955 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+22 mar. 2025 00:18:49,960 TRACE mpp.repository.DB.UserDBRepository 38 findByUsernameAndPassword - Exit with(User{Name='Marian'})
+22 mar. 2025 00:18:49,991 INFO  mpp.repository.DB.KidDBRepository 23 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+22 mar. 2025 00:18:49,995 INFO  mpp.repository.DB.ChallengeDBRepository 26 <init> - Initializing ChallengeDBRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+22 mar. 2025 00:18:49,996 INFO  mpp.repository.DB.RegistrationDBRepository 22 <init> - Initializing RegistrationDBRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+22 mar. 2025 00:18:49,997 TRACE mpp.repository.DB.ChallengeDBRepository 164 getAll - Enter Getting all challenges
+22 mar. 2025 00:18:49,997 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+22 mar. 2025 00:18:49,997 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+22 mar. 2025 00:18:49,997 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+22 mar. 2025 00:18:49,998 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+22 mar. 2025 00:18:49,999 TRACE mpp.repository.DB.ChallengeDBRepository 172 getAll - Exit with([Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}])
+22 mar. 2025 00:18:50,000 TRACE mpp.repository.DB.RegistrationDBRepository 179 getAll - Enter Trying to get all registrations
+22 mar. 2025 00:18:50,000 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+22 mar. 2025 00:18:50,000 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+22 mar. 2025 00:18:50,000 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+22 mar. 2025 00:18:50,001 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+22 mar. 2025 00:18:50,002 TRACE mpp.repository.DB.RegistrationDBRepository 188 getAll - Exit with([Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}])
+22 mar. 2025 00:19:44,009 INFO  mpp.repository.DB.UserDBRepository 24 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+22 mar. 2025 00:19:45,780 TRACE mpp.repository.DB.UserDBRepository 30 findByUsernameAndPassword - Enter finding user with username Marian and password 1234
+22 mar. 2025 00:19:45,781 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+22 mar. 2025 00:19:45,781 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+22 mar. 2025 00:19:45,781 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+22 mar. 2025 00:19:45,893 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+22 mar. 2025 00:19:45,898 TRACE mpp.repository.DB.UserDBRepository 38 findByUsernameAndPassword - Exit with(User{Name='Marian'})
+22 mar. 2025 00:19:45,928 INFO  mpp.repository.DB.KidDBRepository 23 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+22 mar. 2025 00:19:45,929 INFO  mpp.repository.DB.ChallengeDBRepository 26 <init> - Initializing ChallengeDBRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+22 mar. 2025 00:19:45,930 INFO  mpp.repository.DB.RegistrationDBRepository 22 <init> - Initializing RegistrationDBRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+22 mar. 2025 00:19:45,930 TRACE mpp.repository.DB.ChallengeDBRepository 164 getAll - Enter Getting all challenges
+22 mar. 2025 00:19:45,930 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+22 mar. 2025 00:19:45,930 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+22 mar. 2025 00:19:45,930 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+22 mar. 2025 00:19:45,931 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+22 mar. 2025 00:19:45,933 TRACE mpp.repository.DB.ChallengeDBRepository 172 getAll - Exit with([Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}])
+22 mar. 2025 00:19:45,934 TRACE mpp.repository.DB.RegistrationDBRepository 179 getAll - Enter Trying to get all registrations
+22 mar. 2025 00:19:45,934 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+22 mar. 2025 00:19:45,934 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+22 mar. 2025 00:19:45,934 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+22 mar. 2025 00:19:45,935 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+22 mar. 2025 00:19:45,936 TRACE mpp.repository.DB.RegistrationDBRepository 188 getAll - Exit with([Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}])
+22 mar. 2025 00:31:44,521 INFO  mpp.repository.DB.UserDBRepository 24 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+22 mar. 2025 00:31:45,922 TRACE mpp.repository.DB.UserDBRepository 30 findByUsernameAndPassword - Enter finding user with username Marian and password 1234
+22 mar. 2025 00:31:45,923 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+22 mar. 2025 00:31:45,923 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+22 mar. 2025 00:31:45,924 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+22 mar. 2025 00:31:46,038 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+22 mar. 2025 00:31:46,044 TRACE mpp.repository.DB.UserDBRepository 38 findByUsernameAndPassword - Exit with(User{Name='Marian'})
+22 mar. 2025 00:31:46,080 INFO  mpp.repository.DB.KidDBRepository 23 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+22 mar. 2025 00:31:46,080 INFO  mpp.repository.DB.ChallengeDBRepository 26 <init> - Initializing ChallengeDBRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+22 mar. 2025 00:31:46,082 INFO  mpp.repository.DB.RegistrationDBRepository 22 <init> - Initializing RegistrationDBRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+22 mar. 2025 00:31:46,083 TRACE mpp.repository.DB.ChallengeDBRepository 164 getAll - Enter Getting all challenges
+22 mar. 2025 00:31:46,084 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+22 mar. 2025 00:31:46,084 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+22 mar. 2025 00:31:46,084 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+22 mar. 2025 00:31:46,085 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+22 mar. 2025 00:31:46,086 TRACE mpp.repository.DB.ChallengeDBRepository 172 getAll - Exit with([Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}])
+22 mar. 2025 00:31:46,089 TRACE mpp.repository.DB.RegistrationDBRepository 179 getAll - Enter Trying to get all registrations
+22 mar. 2025 00:31:46,090 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+22 mar. 2025 00:31:46,090 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+22 mar. 2025 00:31:46,090 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+22 mar. 2025 00:31:46,091 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+22 mar. 2025 00:31:46,093 TRACE mpp.repository.DB.RegistrationDBRepository 188 getAll - Exit with([Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}])
+22 mar. 2025 00:31:56,993 TRACE mpp.repository.DB.KidDBRepository 50 findKidByNameAndCNP - Enter finding kid with name Kid1
+22 mar. 2025 00:31:56,994 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+22 mar. 2025 00:31:56,994 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+22 mar. 2025 00:31:56,994 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+22 mar. 2025 00:31:56,994 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+22 mar. 2025 00:31:56,995 TRACE mpp.repository.DB.KidDBRepository 58 findKidByNameAndCNP - Exit with(Kid{CNP='1234567890123', Name='Kid1'})
+22 mar. 2025 00:31:56,995 TRACE mpp.repository.DB.RegistrationDBRepository 179 getAll - Enter Trying to get all registrations
+22 mar. 2025 00:31:56,995 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+22 mar. 2025 00:31:56,995 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+22 mar. 2025 00:31:56,996 TRACE mpp.repository.DB.RegistrationDBRepository 188 getAll - Exit with([Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}])
+22 mar. 2025 00:31:56,996 TRACE mpp.repository.DB.RegistrationDBRepository 104 add - Enter Trying to add registration Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}
+22 mar. 2025 00:31:56,996 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+22 mar. 2025 00:31:56,996 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+22 mar. 2025 00:31:57,007 TRACE mpp.repository.DB.RegistrationDBRepository 110 add - Saved 1 instances
+22 mar. 2025 00:31:57,008 TRACE mpp.repository.DB.RegistrationDBRepository 179 getAll - Enter Trying to get all registrations
+22 mar. 2025 00:31:57,009 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+22 mar. 2025 00:31:57,009 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+22 mar. 2025 00:31:57,009 TRACE mpp.repository.DB.RegistrationDBRepository 188 getAll - Exit with([Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}])
+22 mar. 2025 00:32:01,182 TRACE mpp.repository.DB.KidDBRepository 50 findKidByNameAndCNP - Enter finding kid with name Kid1
+22 mar. 2025 00:32:01,182 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+22 mar. 2025 00:32:01,182 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+22 mar. 2025 00:32:01,183 TRACE mpp.repository.DB.KidDBRepository 58 findKidByNameAndCNP - Exit with(Kid{CNP='1234567890123', Name='Kid1'})
+22 mar. 2025 00:32:01,184 TRACE mpp.repository.DB.RegistrationDBRepository 179 getAll - Enter Trying to get all registrations
+22 mar. 2025 00:32:01,184 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+22 mar. 2025 00:32:01,184 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+22 mar. 2025 00:32:01,185 TRACE mpp.repository.DB.RegistrationDBRepository 188 getAll - Exit with([Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}])
+22 mar. 2025 00:32:01,185 TRACE mpp.repository.DB.RegistrationDBRepository 104 add - Enter Trying to add registration Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}
+22 mar. 2025 00:32:01,185 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+22 mar. 2025 00:32:01,185 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+22 mar. 2025 00:32:01,195 TRACE mpp.repository.DB.RegistrationDBRepository 110 add - Saved 1 instances
+22 mar. 2025 00:32:01,197 TRACE mpp.repository.DB.RegistrationDBRepository 179 getAll - Enter Trying to get all registrations
+22 mar. 2025 00:32:01,197 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+22 mar. 2025 00:32:01,197 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+22 mar. 2025 00:32:01,198 TRACE mpp.repository.DB.RegistrationDBRepository 188 getAll - Exit with([Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}])
+22 mar. 2025 00:32:28,010 INFO  mpp.repository.DB.UserDBRepository 24 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+22 mar. 2025 00:32:29,782 TRACE mpp.repository.DB.UserDBRepository 30 findByUsernameAndPassword - Enter finding user with username Marian and password 1234
+22 mar. 2025 00:32:29,782 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+22 mar. 2025 00:32:29,782 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+22 mar. 2025 00:32:29,782 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+22 mar. 2025 00:32:29,896 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+22 mar. 2025 00:32:29,901 TRACE mpp.repository.DB.UserDBRepository 38 findByUsernameAndPassword - Exit with(User{Name='Marian'})
+22 mar. 2025 00:32:29,932 INFO  mpp.repository.DB.KidDBRepository 23 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+22 mar. 2025 00:32:29,932 INFO  mpp.repository.DB.ChallengeDBRepository 26 <init> - Initializing ChallengeDBRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+22 mar. 2025 00:32:29,933 INFO  mpp.repository.DB.RegistrationDBRepository 22 <init> - Initializing RegistrationDBRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+22 mar. 2025 00:32:29,933 TRACE mpp.repository.DB.ChallengeDBRepository 164 getAll - Enter Getting all challenges
+22 mar. 2025 00:32:29,933 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+22 mar. 2025 00:32:29,933 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+22 mar. 2025 00:32:29,934 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+22 mar. 2025 00:32:29,934 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+22 mar. 2025 00:32:29,936 TRACE mpp.repository.DB.ChallengeDBRepository 172 getAll - Exit with([Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}])
+22 mar. 2025 00:32:29,936 TRACE mpp.repository.DB.RegistrationDBRepository 179 getAll - Enter Trying to get all registrations
+22 mar. 2025 00:32:29,937 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+22 mar. 2025 00:32:29,937 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+22 mar. 2025 00:32:29,937 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+22 mar. 2025 00:32:29,937 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+22 mar. 2025 00:32:29,938 TRACE mpp.repository.DB.RegistrationDBRepository 188 getAll - Exit with([Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}])
+22 mar. 2025 00:32:44,452 TRACE mpp.repository.DB.KidDBRepository 50 findKidByNameAndCNP - Enter finding kid with name Kid1
+22 mar. 2025 00:32:44,452 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+22 mar. 2025 00:32:44,452 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+22 mar. 2025 00:32:44,452 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+22 mar. 2025 00:32:44,453 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+22 mar. 2025 00:32:44,453 TRACE mpp.repository.DB.KidDBRepository 58 findKidByNameAndCNP - Exit with(Kid{CNP='1234567890123', Name='Kid1'})
+22 mar. 2025 00:32:44,454 TRACE mpp.repository.DB.RegistrationDBRepository 179 getAll - Enter Trying to get all registrations
+22 mar. 2025 00:32:44,454 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+22 mar. 2025 00:32:44,454 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+22 mar. 2025 00:32:44,454 TRACE mpp.repository.DB.RegistrationDBRepository 188 getAll - Exit with([Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}])
+22 mar. 2025 00:32:44,455 TRACE mpp.repository.DB.RegistrationDBRepository 104 add - Enter Trying to add registration Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}
+22 mar. 2025 00:32:44,455 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+22 mar. 2025 00:32:44,455 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+22 mar. 2025 00:32:44,462 TRACE mpp.repository.DB.RegistrationDBRepository 110 add - Saved 1 instances
+22 mar. 2025 00:32:44,463 TRACE mpp.repository.DB.RegistrationDBRepository 179 getAll - Enter Trying to get all registrations
+22 mar. 2025 00:32:44,464 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+22 mar. 2025 00:32:44,464 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+22 mar. 2025 00:32:44,464 TRACE mpp.repository.DB.RegistrationDBRepository 188 getAll - Exit with([Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}])
+22 mar. 2025 00:33:00,024 INFO  mpp.repository.DB.UserDBRepository 24 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+22 mar. 2025 00:33:02,022 TRACE mpp.repository.DB.UserDBRepository 30 findByUsernameAndPassword - Enter finding user with username Marian and password 1234
+22 mar. 2025 00:33:02,022 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+22 mar. 2025 00:33:02,022 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+22 mar. 2025 00:33:02,022 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+22 mar. 2025 00:33:02,134 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+22 mar. 2025 00:33:02,139 TRACE mpp.repository.DB.UserDBRepository 38 findByUsernameAndPassword - Exit with(User{Name='Marian'})
+22 mar. 2025 00:33:02,182 INFO  mpp.repository.DB.KidDBRepository 23 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+22 mar. 2025 00:33:02,183 INFO  mpp.repository.DB.ChallengeDBRepository 26 <init> - Initializing ChallengeDBRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+22 mar. 2025 00:33:02,183 INFO  mpp.repository.DB.RegistrationDBRepository 22 <init> - Initializing RegistrationDBRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+22 mar. 2025 00:33:02,184 TRACE mpp.repository.DB.ChallengeDBRepository 164 getAll - Enter Getting all challenges
+22 mar. 2025 00:33:02,184 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+22 mar. 2025 00:33:02,184 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+22 mar. 2025 00:33:02,184 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+22 mar. 2025 00:33:02,185 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+22 mar. 2025 00:33:02,186 TRACE mpp.repository.DB.ChallengeDBRepository 172 getAll - Exit with([Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}])
+22 mar. 2025 00:33:02,187 TRACE mpp.repository.DB.RegistrationDBRepository 179 getAll - Enter Trying to get all registrations
+22 mar. 2025 00:33:02,187 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+22 mar. 2025 00:33:02,187 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+22 mar. 2025 00:33:02,187 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+22 mar. 2025 00:33:02,188 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+22 mar. 2025 00:33:02,189 TRACE mpp.repository.DB.RegistrationDBRepository 188 getAll - Exit with([Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}])
+22 mar. 2025 00:33:30,273 TRACE mpp.repository.DB.KidDBRepository 50 findKidByNameAndCNP - Enter finding kid with name Kid1
+22 mar. 2025 00:33:30,274 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+22 mar. 2025 00:33:30,275 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+22 mar. 2025 00:33:30,276 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+22 mar. 2025 00:33:30,280 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+22 mar. 2025 00:33:30,295 TRACE mpp.repository.DB.KidDBRepository 58 findKidByNameAndCNP - Exit with(Kid{CNP='1234567890123', Name='Kid1'})
+22 mar. 2025 00:33:34,941 TRACE mpp.repository.DB.RegistrationDBRepository 179 getAll - Enter Trying to get all registrations
+22 mar. 2025 00:33:34,942 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+22 mar. 2025 00:33:34,943 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+22 mar. 2025 00:33:34,946 TRACE mpp.repository.DB.RegistrationDBRepository 188 getAll - Exit with([Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}])
+22 mar. 2025 00:39:27,397 INFO  mpp.repository.DB.UserDBRepository 24 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+22 mar. 2025 00:39:29,124 TRACE mpp.repository.DB.UserDBRepository 30 findByUsernameAndPassword - Enter finding user with username Marian and password 1234
+22 mar. 2025 00:39:29,124 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+22 mar. 2025 00:39:29,125 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+22 mar. 2025 00:39:29,125 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+22 mar. 2025 00:39:29,240 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+22 mar. 2025 00:39:29,245 TRACE mpp.repository.DB.UserDBRepository 38 findByUsernameAndPassword - Exit with(User{Name='Marian'})
+22 mar. 2025 00:39:29,289 INFO  mpp.repository.DB.ChallengeDBRepository 26 <init> - Initializing ChallengeDBRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+22 mar. 2025 00:39:29,291 INFO  mpp.repository.DB.RegistrationDBRepository 22 <init> - Initializing RegistrationDBRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+22 mar. 2025 00:39:29,292 TRACE mpp.repository.DB.ChallengeDBRepository 164 getAll - Enter Getting all challenges
+22 mar. 2025 00:39:29,292 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+22 mar. 2025 00:39:29,292 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+22 mar. 2025 00:39:29,292 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+22 mar. 2025 00:39:29,293 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+22 mar. 2025 00:39:29,295 TRACE mpp.repository.DB.ChallengeDBRepository 172 getAll - Exit with([Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}])
+22 mar. 2025 00:39:29,296 TRACE mpp.repository.DB.RegistrationDBRepository 180 getAll - Enter Trying to get all registrations
+22 mar. 2025 00:39:29,296 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+22 mar. 2025 00:39:29,296 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+22 mar. 2025 00:39:29,297 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+22 mar. 2025 00:39:29,297 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+22 mar. 2025 00:39:29,299 TRACE mpp.repository.DB.RegistrationDBRepository 189 getAll - Exit with([Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}])
+22 mar. 2025 00:40:50,913 INFO  mpp.repository.DB.UserDBRepository 24 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+22 mar. 2025 00:41:02,120 TRACE mpp.repository.DB.UserDBRepository 30 findByUsernameAndPassword - Enter finding user with username Marian and password 1234
+22 mar. 2025 00:41:02,120 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+22 mar. 2025 00:41:02,120 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+22 mar. 2025 00:41:02,121 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+22 mar. 2025 00:41:02,246 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+22 mar. 2025 00:41:02,253 TRACE mpp.repository.DB.UserDBRepository 38 findByUsernameAndPassword - Exit with(User{Name='Marian'})
+22 mar. 2025 00:41:02,302 INFO  mpp.repository.DB.ChallengeDBRepository 26 <init> - Initializing ChallengeDBRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+22 mar. 2025 00:41:02,303 INFO  mpp.repository.DB.RegistrationDBRepository 22 <init> - Initializing RegistrationDBRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+22 mar. 2025 00:41:02,304 TRACE mpp.repository.DB.ChallengeDBRepository 164 getAll - Enter Getting all challenges
+22 mar. 2025 00:41:02,304 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+22 mar. 2025 00:41:02,304 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+22 mar. 2025 00:41:02,305 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+22 mar. 2025 00:41:02,306 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+22 mar. 2025 00:41:02,309 TRACE mpp.repository.DB.ChallengeDBRepository 172 getAll - Exit with([Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}])
+22 mar. 2025 00:41:02,310 TRACE mpp.repository.DB.RegistrationDBRepository 180 getAll - Enter Trying to get all registrations
+22 mar. 2025 00:41:02,310 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+22 mar. 2025 00:41:02,310 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+22 mar. 2025 00:41:02,310 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+22 mar. 2025 00:41:02,311 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+22 mar. 2025 00:41:02,312 TRACE mpp.repository.DB.RegistrationDBRepository 189 getAll - Exit with([Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}])
+22 mar. 2025 00:43:25,355 INFO  mpp.repository.DB.UserDBRepository 24 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+22 mar. 2025 00:43:31,998 TRACE mpp.repository.DB.UserDBRepository 30 findByUsernameAndPassword - Enter finding user with username Marian and password 1234
+22 mar. 2025 00:43:31,999 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+22 mar. 2025 00:43:31,999 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+22 mar. 2025 00:43:31,999 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+22 mar. 2025 00:43:32,112 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+22 mar. 2025 00:43:32,119 TRACE mpp.repository.DB.UserDBRepository 38 findByUsernameAndPassword - Exit with(User{Name='Marian'})
+22 mar. 2025 00:43:32,157 INFO  mpp.repository.DB.ChallengeDBRepository 26 <init> - Initializing ChallengeDBRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+22 mar. 2025 00:43:32,158 INFO  mpp.repository.DB.RegistrationDBRepository 22 <init> - Initializing RegistrationDBRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+22 mar. 2025 00:43:32,159 INFO  mpp.repository.DB.KidDBRepository 23 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+22 mar. 2025 00:43:32,160 TRACE mpp.repository.DB.ChallengeDBRepository 164 getAll - Enter Getting all challenges
+22 mar. 2025 00:43:32,160 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+22 mar. 2025 00:43:32,160 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+22 mar. 2025 00:43:32,160 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+22 mar. 2025 00:43:32,161 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+22 mar. 2025 00:43:32,163 TRACE mpp.repository.DB.ChallengeDBRepository 172 getAll - Exit with([Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}])
+22 mar. 2025 00:43:32,164 TRACE mpp.repository.DB.RegistrationDBRepository 180 getAll - Enter Trying to get all registrations
+22 mar. 2025 00:43:32,164 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+22 mar. 2025 00:43:32,164 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+22 mar. 2025 00:43:32,164 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+22 mar. 2025 00:43:32,165 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+22 mar. 2025 00:43:32,167 TRACE mpp.repository.DB.RegistrationDBRepository 189 getAll - Exit with([Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}])
+22 mar. 2025 00:43:49,254 TRACE mpp.repository.DB.KidDBRepository 50 findKidByNameAndCNP - Enter finding kid with name Kid1
+22 mar. 2025 00:43:49,254 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+22 mar. 2025 00:43:49,255 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+22 mar. 2025 00:43:49,255 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+22 mar. 2025 00:43:49,256 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+22 mar. 2025 00:43:49,257 TRACE mpp.repository.DB.KidDBRepository 58 findKidByNameAndCNP - Exit with(Kid{CNP='1234567890123', Name='Kid1'})
+22 mar. 2025 00:43:51,107 TRACE mpp.repository.DB.RegistrationDBRepository 31 getRegistrationsByKid - Enter Trying to get all registrations with kid Kid{CNP='1234567890123', Name='Kid1'}
+22 mar. 2025 00:43:51,108 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+22 mar. 2025 00:43:51,109 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+22 mar. 2025 00:43:51,113 TRACE mpp.repository.DB.RegistrationDBRepository 42 getRegistrationsByKid - Exit with([Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}])
+22 mar. 2025 00:44:02,557 TRACE mpp.repository.DB.RegistrationDBRepository 180 getAll - Enter Trying to get all registrations
+22 mar. 2025 00:44:02,557 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+22 mar. 2025 00:44:02,559 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+22 mar. 2025 00:44:02,564 TRACE mpp.repository.DB.RegistrationDBRepository 189 getAll - Exit with([Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}])
