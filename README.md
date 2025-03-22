@@ -13,3 +13,15 @@
 > Added Repo interfaces + implementations for every domain entity
 
 > Integrated data parsers (SQL ResultSet -> Domain Entity)
+
+### Task 3 (master branch)
+
+> Created module for JavaFX (GUI)
+
+> Separated project in 2 modules, leaving the parent with no src
+
+> Created JavaFX files for windows design
+
+> Implemented some methods from controllers/services
+
+> Added Custom Exceptions 
