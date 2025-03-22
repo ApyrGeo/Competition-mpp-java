@@ -55,7 +55,9 @@ public class UserDBRepository implements UserRepository {
             preStmt.setString(1, entity.getName());
             preStmt.setString(2, entity.getPassword());
             int result = preStmt.executeUpdate();
+
             logger.trace("Saved {} instances", result);
+
         } catch (SQLException ex) {
             logger.error(ex);
             System.out.println("Error DB " + ex);

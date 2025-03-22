@@ -1,5 +1,6 @@
 package mpp.service;
 
+import mpp.domain.AgeGroup;
 import mpp.domain.Challenge;
 import mpp.domain.Kid;
 import mpp.domain.Registration;
@@ -9,15 +10,16 @@ import mpp.repository.DB.ChallengeDBRepository;
 import mpp.utils.exceptions.NoKidFoundException;
 import mpp.utils.exceptions.ServiceException;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Properties;
 import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
 public class CompetitionService {
-    private KidDBRepository kidDBRepository;
-    private ChallengeDBRepository competitionDBRepository;
-    private RegistrationDBRepository registrationDBRepository;
+    private final KidDBRepository kidDBRepository;
+    private final ChallengeDBRepository competitionDBRepository;
+    private final RegistrationDBRepository registrationDBRepository;
 
     public CompetitionService(Properties dbprop) {
         competitionDBRepository = new ChallengeDBRepository(dbprop);
@@ -45,7 +47,7 @@ public class CompetitionService {
     }
 
     public void addKid(String name, String cnp) {
-        Kid k = new Kid(name, cnp);
+        Kid k = new Kid(cnp, name);
         kidDBRepository.add(k);
     }
 
@@ -57,5 +59,23 @@ public class CompetitionService {
         return (int) StreamSupport.stream(registrationDBRepository.getRegistrationsByKid(k).spliterator(), false)
                 .count();
 
+    }
+
+    public List<Registration> getRegistrations(String s) {
+        return StreamSupport.stream(registrationDBRepository.getRegistrationsLikeKidName(s).spliterator(), false)
+                .collect(Collectors.toList());
+    }
+    public List<Registration> getRegistrations() {
+        return StreamSupport.stream(registrationDBRepository.getAll().spliterator(), false)
+                .collect(Collectors.toList());
+    }
+    public List<Registration> getRegistrations(String s, AgeGroup ag) {
+        return StreamSupport.stream(registrationDBRepository.getRegistrationsByAgeGroup(ag).spliterator(), false)
+                .filter(r -> r.getKid().getName().contains(s))
+                .collect(Collectors.toList());
+    }
+    public List<Registration> getRegistrations(AgeGroup ag) {
+        return StreamSupport.stream(registrationDBRepository.getRegistrationsByAgeGroup(ag).spliterator(), false)
+                .collect(Collectors.toList());
     }
 }

@@ -68,19 +68,21 @@ public class KidDBRepository implements KidRepository {
     }
 
     @Override
-        public void add(Kid entity) {
-            logger.traceEntry("Adding kid {}", entity);
-            Connection con = dbUtils.getConnection();
-            try (PreparedStatement preStmt = con.prepareStatement("INSERT INTO Kids(CNP, name) VALUES (?, ?)")) {
-                preStmt.setString(1, entity.getCNP());
-                preStmt.setString(2, entity.getName());
-                int result = preStmt.executeUpdate();
-                logger.trace("Saved {} instances", result);
-            } catch (SQLException ex) {
-                logger.error(ex);
-                System.out.println("Error DB " + ex);
-            }
+    public void add(Kid entity) {
+        logger.traceEntry("Adding kid {}", entity);
+        Connection con = dbUtils.getConnection();
+        try (PreparedStatement preStmt = con.prepareStatement("INSERT INTO Kids(CNP, name) VALUES (?, ?)")) {
+
+            preStmt.setString(1, entity.getCNP());
+            preStmt.setString(2, entity.getName());
+            int result = preStmt.executeUpdate();
+
+            logger.trace("Saved {} instances", result);
+        } catch (SQLException ex) {
+            logger.error(ex);
+            System.out.println("Error DB " + ex);
         }
+    }
 
         @Override
         public void update(Kid entity) {

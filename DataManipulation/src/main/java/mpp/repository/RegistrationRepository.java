@@ -6,4 +6,5 @@ public interface RegistrationRepository extends Repository<Pair<Integer,Integer>
     Iterable<Registration> getRegistrationsByKid(Kid k);
     Iterable<Registration> getRegistrationsByChallengeLength(ChallengeLength length);
     Iterable<Registration> getRegistrationsByAgeGroup(AgeGroup ageGroup);
+    Iterable<Registration> getRegistrationsLikeKidName(String name);
 }

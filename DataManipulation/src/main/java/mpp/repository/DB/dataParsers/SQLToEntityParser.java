@@ -54,8 +54,11 @@ public class SQLToEntityParser {
             Integer id2 = rs.getInt("id_challenge");
 
             Kid kid = convertToKid(rs);
+            assert kid != null;
+            kid.setId(id1);
             Challenge challenge = convertToChallenge(rs);
-
+            assert challenge != null;
+            challenge.setId(id2);
             Registration registration = new Registration(challenge, kid);
             registration.setId(new Pair<>(id1, id2));
 

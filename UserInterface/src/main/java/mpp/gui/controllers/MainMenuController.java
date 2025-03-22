@@ -7,11 +7,14 @@ import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import mpp.domain.AgeGroup;
 import mpp.domain.Challenge;
 import mpp.domain.Kid;
+import mpp.domain.Registration;
 import mpp.service.CompetitionService;
 import mpp.utils.exceptions.NoKidFoundException;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.Properties;
@@ -25,6 +28,12 @@ public class MainMenuController {
     public TextField nameField;
     @FXML
     public TextField cnpField;
+    @FXML
+    public TextField searchField;
+    @FXML
+    public TableView registrationTable;
+    public ComboBox ageComboBox;
+
     private CompetitionService competitionService;
 
     private final ObservableList<Challenge> challenges = FXCollections.observableArrayList();
@@ -36,11 +45,25 @@ public class MainMenuController {
     public void initAll() {
         initComboBox();
         initCountsTable();
+        initRegistrationTable();
+
+        searchField.addEventHandler(javafx.scene.input.KeyEvent.KEY_RELEASED, _ -> {
+            refreshRegistrationsTable();
+        });
+
+        ageComboBox.setOnAction(event -> {
+            refreshRegistrationsTable();
+        });
     }
 
     private void initComboBox() {
         challenges.setAll((List<Challenge>) competitionService.getChallenges());
         challengeComboBox.setItems(challenges);
+
+        ageComboBox.getItems().setAll(AgeGroup.values());
+        ageComboBox.getItems().add("-");
+        ageComboBox.setValue("-");
+
     }
 
     private void initCountsTable() {
@@ -52,11 +75,52 @@ public class MainMenuController {
 
         countsTable.getColumns().setAll(nameColumn, countColumn);
 
+        refreshCountsTable();
+    }
+
+    private void initRegistrationTable() {
+        TableColumn<Registration, String> nameColumn = new TableColumn<>("Kid Name");
+        TableColumn<Registration, String> cnpColumn = new TableColumn<>("CNP");
+        TableColumn<Registration, Integer> challengeColumn = new TableColumn<>("Challenge");
+        TableColumn<Registration, String> ageGroup = new TableColumn<>("Age Group");
+        TableColumn<Registration, String> length = new TableColumn<>("Length");
+
+        nameColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getKid().getName()));
+        cnpColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getKid().getCNP()));
+        challengeColumn.setCellValueFactory(cellData -> new SimpleObjectProperty<>(cellData.getValue().getChallenge().getId()));
+        ageGroup.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getChallenge().getAgeGroup().toString()));
+        length.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getChallenge().getChallengeLength().toString()));
+
+        registrationTable.getColumns().setAll(nameColumn, cnpColumn, challengeColumn, ageGroup, length);
+
+        refreshRegistrationsTable();
+    }
+    private void refreshCountsTable() {
         Map<String, Long> registrationCounts = competitionService.getRegistrationCounts();
         ObservableList<Map.Entry<String, Long>> items = FXCollections.observableArrayList(registrationCounts.entrySet());
         countsTable.setItems(items);
     }
+    private void refreshRegistrationsTable() {
+        List<Registration> registrations = null;
 
+        if(searchField.getText().isEmpty() && ageComboBox.getValue() == "-") {
+            registrations = competitionService.getRegistrations();
+        }
+        else if (ageComboBox.getValue() == "-" && !searchField.getText().isEmpty()) {
+            registrations = competitionService.getRegistrations(searchField.getText());
+        }
+        else if (searchField.getText().isEmpty() && ageComboBox.getValue() != "-") {
+            registrations = competitionService.getRegistrations(AgeGroup.valueOf(ageComboBox.getValue().toString()));
+        }
+        else {
+            registrations = competitionService.getRegistrations(searchField.getText(), AgeGroup.valueOf(ageComboBox.getValue().toString()));
+        }
+
+
+        registrationTable.setItems(FXCollections.observableArrayList(registrations));
+    }
+
+    @FXML
     public void handleAddRegistration(ActionEvent actionEvent) {
         String name = nameField.getText();
         String cnp = cnpField.getText();
@@ -97,12 +161,14 @@ public class MainMenuController {
             alert.showAndWait().ifPresent(type -> {
                 if (type == yesButton) {
                     competitionService.addKid(name, cnp);
-                    competitionService.addRegistration(new Kid(name, cnp), challenge);
+                    Kid k = competitionService.getKid(name, cnp);
+                    competitionService.addRegistration(k, challenge);
                 }
             });
         }
-        finally {
-            initCountsTable();
-        }
+        refreshCountsTable();
+        refreshRegistrationsTable();
     }
+
+
 }

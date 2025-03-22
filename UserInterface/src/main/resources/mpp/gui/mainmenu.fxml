@@ -30,10 +30,12 @@
                         </columns>
                     </TableView>
                     <VBox spacing="10">
-                        <Button text="CV" />
-                        <Button text="ALTCV"/>
+                        <Label text="Search by name:"/>
+                        <TextField fx:id="searchField"/>
+                        <Label text="Search by AgeGroup"/>
+                        <ComboBox fx:id="ageComboBox"/>
                     </VBox>
-                    <TableView fx:id="registrationTable">
+                    <TableView fx:id="registrationTable" prefWidth="500">
                         <columns>
                             <TableColumn text="Name"/>
                             <TableColumn text="CNP"/>

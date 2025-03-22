@@ -99,6 +99,9 @@ public class ChallengeDBRepository implements ChallengeRepository {
             preStmt.setString(1, entity.getAgeGroup().toString());
             preStmt.setString(2, entity.getChallengeLength().toString());
             int result = preStmt.executeUpdate();
+
+
+
             logger.trace("Saved {} instances", result);
         } catch (SQLException ex) {
             logger.error(ex);
