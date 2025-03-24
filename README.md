@@ -22,6 +22,6 @@
 
 > Created JavaFX files for windows design
 
-> Implemented some methods from controllers/services
+> Implemented majority of methods from controllers/services
 
 > Added Custom Exceptions 
