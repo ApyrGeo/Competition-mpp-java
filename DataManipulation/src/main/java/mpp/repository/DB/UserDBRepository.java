@@ -47,6 +47,7 @@ public class UserDBRepository implements UserRepository {
         return null;
     }
 
+
     @Override
     public void add(User entity) {
         logger.traceEntry("Adding user {}", entity);

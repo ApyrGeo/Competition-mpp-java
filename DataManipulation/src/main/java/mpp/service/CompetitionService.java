@@ -4,12 +4,20 @@ import mpp.domain.AgeGroup;
 import mpp.domain.Challenge;
 import mpp.domain.Kid;
 import mpp.domain.Registration;
+import mpp.repository.ChallengeRepository;
 import mpp.repository.DB.KidDBRepository;
 import mpp.repository.DB.RegistrationDBRepository;
 import mpp.repository.DB.ChallengeDBRepository;
+import mpp.repository.KidRepository;
+import mpp.repository.RegistrationRepository;
+import mpp.repository.UserRepository;
 import mpp.utils.exceptions.NoKidFoundException;
+import mpp.utils.exceptions.NoUserFoundException;
 import mpp.utils.exceptions.ServiceException;
 
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.Base64;
 import java.util.List;
 import java.util.Map;
 import java.util.Properties;
@@ -17,14 +25,17 @@ import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
 public class CompetitionService {
-    private final KidDBRepository kidDBRepository;
-    private final ChallengeDBRepository competitionDBRepository;
-    private final RegistrationDBRepository registrationDBRepository;
+    private final KidRepository kidDBRepository;
+    private final ChallengeRepository competitionDBRepository;
+    private final RegistrationRepository registrationDBRepository;
+    private final UserRepository userDBRepository;
 
-    public CompetitionService(Properties dbprop) {
-        competitionDBRepository = new ChallengeDBRepository(dbprop);
-        registrationDBRepository = new RegistrationDBRepository(dbprop);
-        kidDBRepository = new KidDBRepository(dbprop);
+
+    public CompetitionService(KidRepository kr, ChallengeRepository cr, RegistrationRepository rr, UserRepository ur) {
+        kidDBRepository = kr;
+        userDBRepository = ur;
+        competitionDBRepository = cr;
+        registrationDBRepository = rr;
     }
 
     public Iterable<Challenge> getChallenges() {
@@ -70,12 +81,32 @@ public class CompetitionService {
                 .collect(Collectors.toList());
     }
     public List<Registration> getRegistrations(String s, AgeGroup ag) {
-        return StreamSupport.stream(registrationDBRepository.getRegistrationsByAgeGroup(ag).spliterator(), false)
-                .filter(r -> r.getKid().getName().contains(s))
+        return StreamSupport.stream(registrationDBRepository.getRegistrationsByAgeGroupAndLikeName(s, ag).spliterator(), false)
                 .collect(Collectors.toList());
     }
     public List<Registration> getRegistrations(AgeGroup ag) {
         return StreamSupport.stream(registrationDBRepository.getRegistrationsByAgeGroup(ag).spliterator(), false)
                 .collect(Collectors.toList());
+    }
+
+
+
+    public void validateUser(String username, String password) {
+        String hashed = hashPassword(password);
+        if (userDBRepository.findByUsernameAndPassword(username, hashed) == null) {
+            throw new NoUserFoundException("Invalid username or password");
+        }
+    }
+
+    private static String hashPassword(String password) {
+        try {
+            MessageDigest md = MessageDigest.getInstance("SHA-256");
+
+            byte[] hashedBytes = md.digest(password.getBytes());
+
+            return Base64.getEncoder().encodeToString(hashedBytes);
+        } catch (NoSuchAlgorithmException e) {
+            throw new RuntimeException("Error hashing password", e);
+        }
     }
 }

@@ -46,6 +46,7 @@
                     </TableView>
                 </HBox>
             </VBox>
+            <Button fx:id="logoutBtn" onAction="#handleLogOut" text="Log Out"/>
         </HBox>
     </VBox>
 </AnchorPane>

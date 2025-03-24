@@ -4,4 +4,6 @@ module DataManipulation {
     exports mpp.service;
     exports mpp.domain;
     exports mpp.utils.exceptions;
+    exports mpp.repository;
+    exports mpp.repository.DB;
 }

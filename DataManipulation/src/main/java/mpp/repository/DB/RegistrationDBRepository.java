@@ -126,6 +126,32 @@ public class RegistrationDBRepository implements RegistrationRepository {
     }
 
     @Override
+    public Iterable<Registration> getRegistrationsByAgeGroupAndLikeName(String name, AgeGroup ageGroup) {
+        List<Registration> registrationList = new ArrayList<>();
+
+        logger.traceEntry("Trying to get all registrations with kid {}", name);
+        Connection con = dbUtils.getConnection();
+        try(PreparedStatement ps = con.prepareStatement("SELECT * FROM Registrations JOIN Kids K ON Registrations.id_kid = K.id JOIN Challenges C ON Registrations.id_challenge = C.id WHERE K.name LIKE ? AND C.ageGroup=?")) {
+            ps.setString(1, '%' + name + '%');
+            ps.setString(2, ageGroup.toString());
+            try (ResultSet rs = ps.executeQuery())
+            {
+                while (rs.next()) {
+                    Registration registration = SQLToEntityParser.convertToRegistration(rs);
+                    registrationList.add(registration);
+                }
+                logger.traceExit(registrationList);
+                return registrationList;
+            }
+        }catch (SQLException e){
+            logger.error(e);
+            System.out.println("Error DB " + e);
+        }
+        logger.error("No registrations found!");
+        return null;
+    }
+
+    @Override
     public void add(Registration entity) {
         logger.traceEntry("Trying to add registration {}", entity);
         Connection con = dbUtils.getConnection();

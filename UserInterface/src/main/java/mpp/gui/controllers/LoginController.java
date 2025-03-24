@@ -9,7 +9,7 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 import mpp.gui.HelloApplication;
-import mpp.service.UserService;
+import mpp.service.CompetitionService;
 import mpp.utils.exceptions.NoUserFoundException;
 
 import java.io.IOException;
@@ -20,19 +20,19 @@ public class LoginController {
     @FXML
     public PasswordField passwordField;
     public Label errorMessage;
-    UserService userService;
+    CompetitionService service;
 
     @FXML
     public void initialize() {
         usernameField.setText("Marian");
         passwordField.setText("1234");
     }
-    public void setUserService(UserService userService) {
-        this.userService = userService;
+    public void setUserService(CompetitionService userService) {
+        this.service = userService;
     }
     public void handleLogin(ActionEvent actionEvent) {
         try{
-            userService.validateUser(usernameField.getText(), passwordField.getText());
+            service.validateUser(usernameField.getText(), passwordField.getText());
             redirectMainMenu();
         }catch(NoUserFoundException e){
             errorMessage.setText(e.getMessage());
@@ -47,12 +47,12 @@ public class LoginController {
             Scene scene = new Scene(fxmlLoader.load(), 320, 240);
 
             MainMenuController mainMenuController = fxmlLoader.getController();
-            mainMenuController.setServices(userService.GetDBProperties());
+            mainMenuController.setServices(this.service);
             mainMenuController.initAll();
 
 
             stage.setHeight(600);
-            stage.setWidth(1400);
+            stage.setWidth(1500);
             stage.setTitle("Main Menu");
             stage.setScene(scene);
             stage.show();

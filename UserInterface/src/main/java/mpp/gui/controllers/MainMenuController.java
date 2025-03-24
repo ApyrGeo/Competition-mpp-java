@@ -7,6 +7,7 @@ import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.stage.Stage;
 import mpp.domain.AgeGroup;
 import mpp.domain.Challenge;
 import mpp.domain.Kid;
@@ -33,13 +34,14 @@ public class MainMenuController {
     @FXML
     public TableView registrationTable;
     public ComboBox ageComboBox;
+    public Button logoutBtn;
 
     private CompetitionService competitionService;
 
     private final ObservableList<Challenge> challenges = FXCollections.observableArrayList();
 
-    public void setServices(Properties properties) {
-        competitionService = new CompetitionService(properties);
+    public void setServices(CompetitionService s) {
+        competitionService = s;
     }
 
     public void initAll() {
@@ -68,7 +70,7 @@ public class MainMenuController {
 
     private void initCountsTable() {
         TableColumn<Map.Entry<String, Long>, String> nameColumn = new TableColumn<>("Name");
-        TableColumn<Map.Entry<String, Long>, Long> countColumn = new TableColumn<>("Count");
+        TableColumn<Map.Entry<String, Long>, Long> countColumn = new TableColumn<>("Number of registrations ");
 
         nameColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getKey()));
         countColumn.setCellValueFactory(cellData -> new SimpleObjectProperty<>(cellData.getValue().getValue()));
@@ -171,4 +173,22 @@ public class MainMenuController {
     }
 
 
+    public void handleLogOut(ActionEvent actionEvent) {
+        Alert a = new Alert(Alert.AlertType.INFORMATION);
+        a.setTitle("Logout");
+        a.setHeaderText(null);
+        a.setContentText("Are you sure you want to log out?");
+
+        ButtonType yesButton = new ButtonType("Yes", ButtonBar.ButtonData.YES);
+        ButtonType noButton = new ButtonType("No", ButtonBar.ButtonData.NO);
+        a.getButtonTypes().setAll(yesButton, noButton);
+
+        a.showAndWait().ifPresent(type -> {
+            if (type == yesButton) {
+                Stage s = (Stage) logoutBtn.getScene().getWindow();
+                s.close();
+
+            }
+        });
+    }
 }

@@ -493,3 +493,422 @@
 17 mar. 2025 18:16:43,312 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../competitions.db
 17 mar. 2025 18:16:43,493 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
 17 mar. 2025 18:16:43,503 TRACE mpp.repository.DB.KidDBRepository 126 getAll - Exit with([Kid{CNP='1234567890123', Name='Kid1'}])
+24 mar. 2025 15:49:00,036 INFO  mpp.repository.DB.UserDBRepository 24 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+24 mar. 2025 15:49:01,836 TRACE mpp.repository.DB.UserDBRepository 30 findByUsernameAndPassword - Enter finding user with username Marian and password 1234
+24 mar. 2025 15:49:01,836 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 15:49:01,837 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+24 mar. 2025 15:49:01,837 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+24 mar. 2025 15:49:02,030 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 15:49:02,036 TRACE mpp.repository.DB.UserDBRepository 38 findByUsernameAndPassword - Exit with(User{Name='Marian'})
+24 mar. 2025 15:49:02,081 INFO  mpp.repository.DB.ChallengeDBRepository 26 <init> - Initializing ChallengeDBRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+24 mar. 2025 15:49:02,082 INFO  mpp.repository.DB.RegistrationDBRepository 22 <init> - Initializing RegistrationDBRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+24 mar. 2025 15:49:02,083 INFO  mpp.repository.DB.KidDBRepository 23 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+24 mar. 2025 15:49:02,084 TRACE mpp.repository.DB.ChallengeDBRepository 167 getAll - Enter Getting all challenges
+24 mar. 2025 15:49:02,084 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 15:49:02,084 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+24 mar. 2025 15:49:02,085 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+24 mar. 2025 15:49:02,086 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 15:49:02,088 TRACE mpp.repository.DB.ChallengeDBRepository 175 getAll - Exit with([Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}])
+24 mar. 2025 15:49:02,089 TRACE mpp.repository.DB.RegistrationDBRepository 205 getAll - Enter Trying to get all registrations
+24 mar. 2025 15:49:02,089 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 15:49:02,090 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+24 mar. 2025 15:49:02,090 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+24 mar. 2025 15:49:02,091 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 15:49:02,092 TRACE mpp.repository.DB.RegistrationDBRepository 214 getAll - Exit with([Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1357924680987', Name='Marina Oprea'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='13579246123456', Name='Marian Oprea'}}])
+24 mar. 2025 15:49:02,097 TRACE mpp.repository.DB.RegistrationDBRepository 205 getAll - Enter Trying to get all registrations
+24 mar. 2025 15:49:02,097 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 15:49:02,097 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 15:49:02,098 TRACE mpp.repository.DB.RegistrationDBRepository 214 getAll - Exit with([Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1357924680987', Name='Marina Oprea'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='13579246123456', Name='Marian Oprea'}}])
+24 mar. 2025 15:49:19,336 TRACE mpp.repository.DB.RegistrationDBRepository 107 getRegistrationsLikeKidName - Enter Trying to get all registrations with kid k
+24 mar. 2025 15:49:19,336 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 15:49:19,336 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 15:49:19,337 TRACE mpp.repository.DB.RegistrationDBRepository 117 getRegistrationsLikeKidName - Exit with([Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}])
+24 mar. 2025 15:49:20,123 TRACE mpp.repository.DB.RegistrationDBRepository 205 getAll - Enter Trying to get all registrations
+24 mar. 2025 15:49:20,123 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 15:49:20,124 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 15:49:20,124 TRACE mpp.repository.DB.RegistrationDBRepository 214 getAll - Exit with([Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1357924680987', Name='Marina Oprea'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='13579246123456', Name='Marian Oprea'}}])
+24 mar. 2025 15:49:20,976 TRACE mpp.repository.DB.RegistrationDBRepository 107 getRegistrationsLikeKidName - Enter Trying to get all registrations with kid 1
+24 mar. 2025 15:49:20,976 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 15:49:20,976 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 15:49:20,977 TRACE mpp.repository.DB.RegistrationDBRepository 117 getRegistrationsLikeKidName - Exit with([Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}])
+24 mar. 2025 15:49:21,406 TRACE mpp.repository.DB.RegistrationDBRepository 205 getAll - Enter Trying to get all registrations
+24 mar. 2025 15:49:21,406 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 15:49:21,407 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 15:49:21,408 TRACE mpp.repository.DB.RegistrationDBRepository 214 getAll - Exit with([Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1357924680987', Name='Marina Oprea'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='13579246123456', Name='Marian Oprea'}}])
+24 mar. 2025 15:49:22,918 TRACE mpp.repository.DB.RegistrationDBRepository 107 getRegistrationsLikeKidName - Enter Trying to get all registrations with kid o
+24 mar. 2025 15:49:22,918 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 15:49:22,918 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 15:49:22,919 TRACE mpp.repository.DB.RegistrationDBRepository 117 getRegistrationsLikeKidName - Exit with([Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1357924680987', Name='Marina Oprea'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='13579246123456', Name='Marian Oprea'}}])
+24 mar. 2025 15:49:23,331 TRACE mpp.repository.DB.RegistrationDBRepository 205 getAll - Enter Trying to get all registrations
+24 mar. 2025 15:49:23,332 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 15:49:23,332 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 15:49:23,333 TRACE mpp.repository.DB.RegistrationDBRepository 214 getAll - Exit with([Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1357924680987', Name='Marina Oprea'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='13579246123456', Name='Marian Oprea'}}])
+24 mar. 2025 15:49:24,236 TRACE mpp.repository.DB.RegistrationDBRepository 107 getRegistrationsLikeKidName - Enter Trying to get all registrations with kid p
+24 mar. 2025 15:49:24,237 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 15:49:24,237 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 15:49:24,237 TRACE mpp.repository.DB.RegistrationDBRepository 117 getRegistrationsLikeKidName - Exit with([Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1357924680987', Name='Marina Oprea'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='13579246123456', Name='Marian Oprea'}}])
+24 mar. 2025 15:49:25,199 TRACE mpp.repository.DB.RegistrationDBRepository 205 getAll - Enter Trying to get all registrations
+24 mar. 2025 15:49:25,199 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 15:49:25,199 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 15:49:25,201 TRACE mpp.repository.DB.RegistrationDBRepository 214 getAll - Exit with([Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1357924680987', Name='Marina Oprea'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='13579246123456', Name='Marian Oprea'}}])
+24 mar. 2025 15:49:26,124 TRACE mpp.repository.DB.RegistrationDBRepository 107 getRegistrationsLikeKidName - Enter Trying to get all registrations with kid M
+24 mar. 2025 15:49:26,124 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 15:49:26,124 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 15:49:26,125 TRACE mpp.repository.DB.RegistrationDBRepository 117 getRegistrationsLikeKidName - Exit with([Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1357924680987', Name='Marina Oprea'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='13579246123456', Name='Marian Oprea'}}])
+24 mar. 2025 15:49:26,142 TRACE mpp.repository.DB.RegistrationDBRepository 107 getRegistrationsLikeKidName - Enter Trying to get all registrations with kid M
+24 mar. 2025 15:49:26,142 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 15:49:26,142 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 15:49:26,143 TRACE mpp.repository.DB.RegistrationDBRepository 117 getRegistrationsLikeKidName - Exit with([Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1357924680987', Name='Marina Oprea'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='13579246123456', Name='Marian Oprea'}}])
+24 mar. 2025 15:49:26,461 TRACE mpp.repository.DB.RegistrationDBRepository 107 getRegistrationsLikeKidName - Enter Trying to get all registrations with kid Ma
+24 mar. 2025 15:49:26,462 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 15:49:26,462 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 15:49:26,462 TRACE mpp.repository.DB.RegistrationDBRepository 117 getRegistrationsLikeKidName - Exit with([Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1357924680987', Name='Marina Oprea'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='13579246123456', Name='Marian Oprea'}}])
+24 mar. 2025 15:49:30,860 TRACE mpp.repository.DB.RegistrationDBRepository 107 getRegistrationsLikeKidName - Enter Trying to get all registrations with kid Mari
+24 mar. 2025 15:49:30,860 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 15:49:30,860 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 15:49:30,861 TRACE mpp.repository.DB.RegistrationDBRepository 117 getRegistrationsLikeKidName - Exit with([Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1357924680987', Name='Marina Oprea'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='13579246123456', Name='Marian Oprea'}}])
+24 mar. 2025 15:49:30,950 TRACE mpp.repository.DB.RegistrationDBRepository 107 getRegistrationsLikeKidName - Enter Trying to get all registrations with kid Mari
+24 mar. 2025 15:49:30,950 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 15:49:30,950 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 15:49:30,951 TRACE mpp.repository.DB.RegistrationDBRepository 117 getRegistrationsLikeKidName - Exit with([Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1357924680987', Name='Marina Oprea'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='13579246123456', Name='Marian Oprea'}}])
+24 mar. 2025 15:49:31,091 TRACE mpp.repository.DB.RegistrationDBRepository 107 getRegistrationsLikeKidName - Enter Trying to get all registrations with kid Marian
+24 mar. 2025 15:49:31,091 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 15:49:31,091 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 15:49:31,092 TRACE mpp.repository.DB.RegistrationDBRepository 117 getRegistrationsLikeKidName - Exit with([Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='13579246123456', Name='Marian Oprea'}}])
+24 mar. 2025 15:49:31,202 TRACE mpp.repository.DB.RegistrationDBRepository 107 getRegistrationsLikeKidName - Enter Trying to get all registrations with kid Marian
+24 mar. 2025 15:49:31,202 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 15:49:31,203 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 15:49:31,204 TRACE mpp.repository.DB.RegistrationDBRepository 117 getRegistrationsLikeKidName - Exit with([Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='13579246123456', Name='Marian Oprea'}}])
+24 mar. 2025 15:49:31,974 TRACE mpp.repository.DB.RegistrationDBRepository 107 getRegistrationsLikeKidName - Enter Trying to get all registrations with kid Maria
+24 mar. 2025 15:49:31,974 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 15:49:31,975 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 15:49:31,976 TRACE mpp.repository.DB.RegistrationDBRepository 117 getRegistrationsLikeKidName - Exit with([Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='13579246123456', Name='Marian Oprea'}}])
+24 mar. 2025 15:49:32,151 TRACE mpp.repository.DB.RegistrationDBRepository 107 getRegistrationsLikeKidName - Enter Trying to get all registrations with kid Mari
+24 mar. 2025 15:49:32,151 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 15:49:32,152 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 15:49:32,152 TRACE mpp.repository.DB.RegistrationDBRepository 117 getRegistrationsLikeKidName - Exit with([Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1357924680987', Name='Marina Oprea'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='13579246123456', Name='Marian Oprea'}}])
+24 mar. 2025 15:49:32,299 TRACE mpp.repository.DB.RegistrationDBRepository 107 getRegistrationsLikeKidName - Enter Trying to get all registrations with kid Mar
+24 mar. 2025 15:49:32,301 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 15:49:32,301 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 15:49:32,303 TRACE mpp.repository.DB.RegistrationDBRepository 117 getRegistrationsLikeKidName - Exit with([Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1357924680987', Name='Marina Oprea'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='13579246123456', Name='Marian Oprea'}}])
+24 mar. 2025 15:49:32,447 TRACE mpp.repository.DB.RegistrationDBRepository 107 getRegistrationsLikeKidName - Enter Trying to get all registrations with kid Ma
+24 mar. 2025 15:49:32,448 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 15:49:32,448 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 15:49:32,450 TRACE mpp.repository.DB.RegistrationDBRepository 117 getRegistrationsLikeKidName - Exit with([Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1357924680987', Name='Marina Oprea'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='13579246123456', Name='Marian Oprea'}}])
+24 mar. 2025 15:49:32,580 TRACE mpp.repository.DB.RegistrationDBRepository 107 getRegistrationsLikeKidName - Enter Trying to get all registrations with kid M
+24 mar. 2025 15:49:32,580 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 15:49:32,580 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 15:49:32,581 TRACE mpp.repository.DB.RegistrationDBRepository 117 getRegistrationsLikeKidName - Exit with([Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1357924680987', Name='Marina Oprea'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='13579246123456', Name='Marian Oprea'}}])
+24 mar. 2025 15:49:32,734 TRACE mpp.repository.DB.RegistrationDBRepository 205 getAll - Enter Trying to get all registrations
+24 mar. 2025 15:49:32,735 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 15:49:32,735 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 15:49:32,737 TRACE mpp.repository.DB.RegistrationDBRepository 214 getAll - Exit with([Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1357924680987', Name='Marina Oprea'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='13579246123456', Name='Marian Oprea'}}])
+24 mar. 2025 15:49:32,872 TRACE mpp.repository.DB.RegistrationDBRepository 205 getAll - Enter Trying to get all registrations
+24 mar. 2025 15:49:32,873 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 15:49:32,873 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 15:49:32,874 TRACE mpp.repository.DB.RegistrationDBRepository 214 getAll - Exit with([Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1357924680987', Name='Marina Oprea'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='13579246123456', Name='Marian Oprea'}}])
+24 mar. 2025 15:49:35,226 TRACE mpp.repository.DB.RegistrationDBRepository 82 getRegistrationsByAgeGroup - Enter Trying to get all registrations with age group Group_9_11
+24 mar. 2025 15:49:35,226 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 15:49:35,227 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 15:49:35,228 TRACE mpp.repository.DB.RegistrationDBRepository 92 getRegistrationsByAgeGroup - Exit with([])
+24 mar. 2025 15:49:37,093 TRACE mpp.repository.DB.RegistrationDBRepository 82 getRegistrationsByAgeGroup - Enter Trying to get all registrations with age group Group_6_8
+24 mar. 2025 15:49:37,093 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 15:49:37,094 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 15:49:37,094 TRACE mpp.repository.DB.RegistrationDBRepository 92 getRegistrationsByAgeGroup - Exit with([Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='12345', Name='sadf'}}])
+24 mar. 2025 15:49:39,735 TRACE mpp.repository.DB.RegistrationDBRepository 205 getAll - Enter Trying to get all registrations
+24 mar. 2025 15:49:39,735 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 15:49:39,735 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 15:49:39,736 TRACE mpp.repository.DB.RegistrationDBRepository 214 getAll - Exit with([Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1357924680987', Name='Marina Oprea'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='13579246123456', Name='Marian Oprea'}}])
+24 mar. 2025 18:48:05,657 INFO  mpp.repository.DB.UserDBRepository 24 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+24 mar. 2025 18:48:32,389 INFO  mpp.repository.DB.UserDBRepository 24 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+24 mar. 2025 18:48:33,628 TRACE mpp.repository.DB.UserDBRepository 30 findByUsernameAndPassword - Enter finding user with username Marian and password A6xnQhbz4Vx2HuGl4lXwZ5U2I8iziLRFnhP5eNfIRvQ=
+24 mar. 2025 18:48:33,628 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 18:48:33,629 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+24 mar. 2025 18:48:33,629 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+24 mar. 2025 18:48:33,838 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 18:48:33,845 TRACE mpp.repository.DB.UserDBRepository 38 findByUsernameAndPassword - Exit with(User{Name='Marian'})
+24 mar. 2025 18:48:33,898 INFO  mpp.repository.DB.ChallengeDBRepository 26 <init> - Initializing ChallengeDBRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+24 mar. 2025 18:48:33,899 INFO  mpp.repository.DB.RegistrationDBRepository 22 <init> - Initializing RegistrationDBRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+24 mar. 2025 18:48:33,902 INFO  mpp.repository.DB.KidDBRepository 23 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+24 mar. 2025 18:48:33,902 TRACE mpp.repository.DB.ChallengeDBRepository 167 getAll - Enter Getting all challenges
+24 mar. 2025 18:48:33,902 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 18:48:33,902 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+24 mar. 2025 18:48:33,903 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+24 mar. 2025 18:48:33,904 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 18:48:33,907 TRACE mpp.repository.DB.ChallengeDBRepository 175 getAll - Exit with([Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}])
+24 mar. 2025 18:48:33,910 TRACE mpp.repository.DB.RegistrationDBRepository 205 getAll - Enter Trying to get all registrations
+24 mar. 2025 18:48:33,910 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 18:48:33,910 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+24 mar. 2025 18:48:33,910 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+24 mar. 2025 18:48:33,911 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 18:48:33,913 TRACE mpp.repository.DB.RegistrationDBRepository 214 getAll - Exit with([Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1357924680987', Name='Marina Oprea'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='13579246123456', Name='Marian Oprea'}}])
+24 mar. 2025 18:48:33,916 TRACE mpp.repository.DB.RegistrationDBRepository 205 getAll - Enter Trying to get all registrations
+24 mar. 2025 18:48:33,916 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 18:48:33,916 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 18:48:33,916 TRACE mpp.repository.DB.RegistrationDBRepository 214 getAll - Exit with([Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1357924680987', Name='Marina Oprea'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='13579246123456', Name='Marian Oprea'}}])
+24 mar. 2025 18:48:40,779 INFO  mpp.repository.DB.UserDBRepository 24 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+24 mar. 2025 18:48:42,094 TRACE mpp.repository.DB.UserDBRepository 30 findByUsernameAndPassword - Enter finding user with username Marian and password A6xnQhbz4Vx2HuGl4lXwZ5U2I8iziLRFnhP5eNfIRvQ=
+24 mar. 2025 18:48:42,095 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 18:48:42,096 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+24 mar. 2025 18:48:42,097 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+24 mar. 2025 18:48:42,308 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 18:48:42,315 TRACE mpp.repository.DB.UserDBRepository 38 findByUsernameAndPassword - Exit with(User{Name='Marian'})
+24 mar. 2025 18:48:42,370 INFO  mpp.repository.DB.ChallengeDBRepository 26 <init> - Initializing ChallengeDBRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+24 mar. 2025 18:48:42,372 INFO  mpp.repository.DB.RegistrationDBRepository 22 <init> - Initializing RegistrationDBRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+24 mar. 2025 18:48:42,374 INFO  mpp.repository.DB.KidDBRepository 23 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+24 mar. 2025 18:48:42,375 TRACE mpp.repository.DB.ChallengeDBRepository 167 getAll - Enter Getting all challenges
+24 mar. 2025 18:48:42,375 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 18:48:42,375 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+24 mar. 2025 18:48:42,375 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+24 mar. 2025 18:48:42,376 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 18:48:42,379 TRACE mpp.repository.DB.ChallengeDBRepository 175 getAll - Exit with([Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}])
+24 mar. 2025 18:48:42,381 TRACE mpp.repository.DB.RegistrationDBRepository 205 getAll - Enter Trying to get all registrations
+24 mar. 2025 18:48:42,381 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 18:48:42,381 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+24 mar. 2025 18:48:42,381 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+24 mar. 2025 18:48:42,382 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 18:48:42,384 TRACE mpp.repository.DB.RegistrationDBRepository 214 getAll - Exit with([Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1357924680987', Name='Marina Oprea'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='13579246123456', Name='Marian Oprea'}}])
+24 mar. 2025 18:48:42,389 TRACE mpp.repository.DB.RegistrationDBRepository 205 getAll - Enter Trying to get all registrations
+24 mar. 2025 18:48:42,389 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 18:48:42,389 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 18:48:42,390 TRACE mpp.repository.DB.RegistrationDBRepository 214 getAll - Exit with([Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1357924680987', Name='Marina Oprea'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='13579246123456', Name='Marian Oprea'}}])
+24 mar. 2025 18:49:37,958 INFO  mpp.repository.DB.UserDBRepository 24 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+24 mar. 2025 18:49:44,262 TRACE mpp.repository.DB.UserDBRepository 30 findByUsernameAndPassword - Enter finding user with username Marian and password A6xnQhbz4Vx2HuGl4lXwZ5U2I8iziLRFnhP5eNfIRvQ=
+24 mar. 2025 18:49:44,263 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 18:49:44,264 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+24 mar. 2025 18:49:44,264 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+24 mar. 2025 18:49:44,482 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 18:49:44,488 TRACE mpp.repository.DB.UserDBRepository 38 findByUsernameAndPassword - Exit with(User{Name='Marian'})
+24 mar. 2025 18:49:44,543 INFO  mpp.repository.DB.ChallengeDBRepository 26 <init> - Initializing ChallengeDBRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+24 mar. 2025 18:49:44,544 INFO  mpp.repository.DB.RegistrationDBRepository 22 <init> - Initializing RegistrationDBRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+24 mar. 2025 18:49:44,546 INFO  mpp.repository.DB.KidDBRepository 23 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+24 mar. 2025 18:49:44,547 TRACE mpp.repository.DB.ChallengeDBRepository 167 getAll - Enter Getting all challenges
+24 mar. 2025 18:49:44,547 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 18:49:44,547 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+24 mar. 2025 18:49:44,547 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+24 mar. 2025 18:49:44,548 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 18:49:44,551 TRACE mpp.repository.DB.ChallengeDBRepository 175 getAll - Exit with([Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}])
+24 mar. 2025 18:49:44,553 TRACE mpp.repository.DB.RegistrationDBRepository 205 getAll - Enter Trying to get all registrations
+24 mar. 2025 18:49:44,553 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 18:49:44,553 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+24 mar. 2025 18:49:44,553 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+24 mar. 2025 18:49:44,554 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 18:49:44,556 TRACE mpp.repository.DB.RegistrationDBRepository 214 getAll - Exit with([Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1357924680987', Name='Marina Oprea'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='13579246123456', Name='Marian Oprea'}}])
+24 mar. 2025 18:49:44,559 TRACE mpp.repository.DB.RegistrationDBRepository 205 getAll - Enter Trying to get all registrations
+24 mar. 2025 18:49:44,560 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 18:49:44,560 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 18:49:44,561 TRACE mpp.repository.DB.RegistrationDBRepository 214 getAll - Exit with([Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1357924680987', Name='Marina Oprea'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='13579246123456', Name='Marian Oprea'}}])
+24 mar. 2025 18:56:35,173 INFO  mpp.repository.DB.UserDBRepository 24 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+24 mar. 2025 18:56:41,749 TRACE mpp.repository.DB.UserDBRepository 30 findByUsernameAndPassword - Enter finding user with username Marian and password A6xnQhbz4Vx2HuGl4lXwZ5U2I8iziLRFnhP5eNfIRvQ=
+24 mar. 2025 18:56:41,749 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 18:56:41,750 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+24 mar. 2025 18:56:41,750 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+24 mar. 2025 18:56:41,931 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 18:56:41,936 TRACE mpp.repository.DB.UserDBRepository 38 findByUsernameAndPassword - Exit with(User{Name='Marian'})
+24 mar. 2025 18:56:41,985 INFO  mpp.repository.DB.ChallengeDBRepository 26 <init> - Initializing ChallengeDBRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+24 mar. 2025 18:56:41,987 INFO  mpp.repository.DB.RegistrationDBRepository 22 <init> - Initializing RegistrationDBRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+24 mar. 2025 18:56:41,989 INFO  mpp.repository.DB.KidDBRepository 23 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+24 mar. 2025 18:56:41,989 TRACE mpp.repository.DB.ChallengeDBRepository 167 getAll - Enter Getting all challenges
+24 mar. 2025 18:56:41,990 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 18:56:41,990 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+24 mar. 2025 18:56:41,990 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+24 mar. 2025 18:56:41,991 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 18:56:41,994 TRACE mpp.repository.DB.ChallengeDBRepository 175 getAll - Exit with([Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}])
+24 mar. 2025 18:56:41,996 TRACE mpp.repository.DB.RegistrationDBRepository 231 getAll - Enter Trying to get all registrations
+24 mar. 2025 18:56:41,996 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 18:56:41,996 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+24 mar. 2025 18:56:41,996 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+24 mar. 2025 18:56:41,997 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 18:56:41,999 TRACE mpp.repository.DB.RegistrationDBRepository 240 getAll - Exit with([Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1357924680987', Name='Marina Oprea'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='13579246123456', Name='Marian Oprea'}}])
+24 mar. 2025 18:56:42,002 TRACE mpp.repository.DB.RegistrationDBRepository 231 getAll - Enter Trying to get all registrations
+24 mar. 2025 18:56:42,002 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 18:56:42,002 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 18:56:42,003 TRACE mpp.repository.DB.RegistrationDBRepository 240 getAll - Exit with([Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1357924680987', Name='Marina Oprea'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='13579246123456', Name='Marian Oprea'}}])
+24 mar. 2025 18:56:44,579 TRACE mpp.repository.DB.RegistrationDBRepository 107 getRegistrationsLikeKidName - Enter Trying to get all registrations with kid m
+24 mar. 2025 18:56:44,579 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 18:56:44,579 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 18:56:44,580 TRACE mpp.repository.DB.RegistrationDBRepository 117 getRegistrationsLikeKidName - Exit with([Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1357924680987', Name='Marina Oprea'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='13579246123456', Name='Marian Oprea'}}])
+24 mar. 2025 18:56:46,873 TRACE mpp.repository.DB.RegistrationDBRepository 132 getRegistrationsByAgeGroupAndLikeName - Enter Trying to get all registrations with kid m
+24 mar. 2025 18:56:46,873 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 18:56:46,873 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 18:56:46,874 TRACE mpp.repository.DB.RegistrationDBRepository 143 getRegistrationsByAgeGroupAndLikeName - Exit with([Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1357924680987', Name='Marina Oprea'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='13579246123456', Name='Marian Oprea'}}])
+24 mar. 2025 18:56:48,111 TRACE mpp.repository.DB.RegistrationDBRepository 82 getRegistrationsByAgeGroup - Enter Trying to get all registrations with age group Group_12_15
+24 mar. 2025 18:56:48,111 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 18:56:48,112 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 18:56:48,112 TRACE mpp.repository.DB.RegistrationDBRepository 92 getRegistrationsByAgeGroup - Exit with([Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1357924680987', Name='Marina Oprea'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='13579246123456', Name='Marian Oprea'}}])
+24 mar. 2025 18:56:48,412 TRACE mpp.repository.DB.RegistrationDBRepository 132 getRegistrationsByAgeGroupAndLikeName - Enter Trying to get all registrations with kid s
+24 mar. 2025 18:56:48,413 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 18:56:48,413 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 18:56:48,414 TRACE mpp.repository.DB.RegistrationDBRepository 143 getRegistrationsByAgeGroupAndLikeName - Exit with([Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='12345', Name='sadf'}}])
+24 mar. 2025 18:56:49,386 TRACE mpp.repository.DB.RegistrationDBRepository 82 getRegistrationsByAgeGroup - Enter Trying to get all registrations with age group Group_12_15
+24 mar. 2025 18:56:49,386 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 18:56:49,386 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 18:56:49,387 TRACE mpp.repository.DB.RegistrationDBRepository 92 getRegistrationsByAgeGroup - Exit with([Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1357924680987', Name='Marina Oprea'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='13579246123456', Name='Marian Oprea'}}])
+24 mar. 2025 18:56:50,822 TRACE mpp.repository.DB.RegistrationDBRepository 132 getRegistrationsByAgeGroupAndLikeName - Enter Trying to get all registrations with kid k
+24 mar. 2025 18:56:50,822 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 18:56:50,822 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 18:56:50,823 TRACE mpp.repository.DB.RegistrationDBRepository 143 getRegistrationsByAgeGroupAndLikeName - Exit with([Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}])
+24 mar. 2025 18:56:51,468 TRACE mpp.repository.DB.RegistrationDBRepository 82 getRegistrationsByAgeGroup - Enter Trying to get all registrations with age group Group_12_15
+24 mar. 2025 18:56:51,468 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 18:56:51,468 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 18:56:51,469 TRACE mpp.repository.DB.RegistrationDBRepository 92 getRegistrationsByAgeGroup - Exit with([Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1357924680987', Name='Marina Oprea'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='13579246123456', Name='Marian Oprea'}}])
+24 mar. 2025 18:58:27,276 INFO  mpp.repository.DB.UserDBRepository 24 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+24 mar. 2025 18:58:30,840 TRACE mpp.repository.DB.UserDBRepository 30 findByUsernameAndPassword - Enter finding user with username Marian and password A6xnQhbz4Vx2HuGl4lXwZ5U2I8iziLRFnhP5eNfIRvQ=
+24 mar. 2025 18:58:30,840 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 18:58:30,842 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+24 mar. 2025 18:58:30,842 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+24 mar. 2025 18:58:31,054 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 18:58:31,062 TRACE mpp.repository.DB.UserDBRepository 38 findByUsernameAndPassword - Exit with(User{Name='Marian'})
+24 mar. 2025 18:58:31,111 INFO  mpp.repository.DB.ChallengeDBRepository 26 <init> - Initializing ChallengeDBRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+24 mar. 2025 18:58:31,113 INFO  mpp.repository.DB.RegistrationDBRepository 22 <init> - Initializing RegistrationDBRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+24 mar. 2025 18:58:31,115 INFO  mpp.repository.DB.KidDBRepository 23 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+24 mar. 2025 18:58:31,115 TRACE mpp.repository.DB.ChallengeDBRepository 167 getAll - Enter Getting all challenges
+24 mar. 2025 18:58:31,116 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 18:58:31,116 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+24 mar. 2025 18:58:31,116 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+24 mar. 2025 18:58:31,117 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 18:58:31,119 TRACE mpp.repository.DB.ChallengeDBRepository 175 getAll - Exit with([Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}])
+24 mar. 2025 18:58:31,121 TRACE mpp.repository.DB.RegistrationDBRepository 231 getAll - Enter Trying to get all registrations
+24 mar. 2025 18:58:31,121 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 18:58:31,121 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+24 mar. 2025 18:58:31,121 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+24 mar. 2025 18:58:31,122 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 18:58:31,123 TRACE mpp.repository.DB.RegistrationDBRepository 240 getAll - Exit with([Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1357924680987', Name='Marina Oprea'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='13579246123456', Name='Marian Oprea'}}])
+24 mar. 2025 18:58:31,128 TRACE mpp.repository.DB.RegistrationDBRepository 231 getAll - Enter Trying to get all registrations
+24 mar. 2025 18:58:31,128 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 18:58:31,128 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 18:58:31,129 TRACE mpp.repository.DB.RegistrationDBRepository 240 getAll - Exit with([Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1357924680987', Name='Marina Oprea'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='13579246123456', Name='Marian Oprea'}}])
+24 mar. 2025 18:58:42,985 TRACE mpp.repository.DB.KidDBRepository 50 findKidByNameAndCNP - Enter finding kid with name aa
+24 mar. 2025 18:58:42,986 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 18:58:42,986 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+24 mar. 2025 18:58:42,986 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+24 mar. 2025 18:58:42,987 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 18:58:42,989 TRACE mpp.repository.DB.KidDBRepository 66 findKidByNameAndCNP - Exit with(No kid found!)
+24 mar. 2025 18:58:46,074 TRACE mpp.repository.DB.KidDBRepository 72 add - Enter Adding kid Kid{CNP='234566543', Name='aa'}
+24 mar. 2025 18:58:46,074 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 18:58:46,074 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 18:58:46,082 TRACE mpp.repository.DB.KidDBRepository 80 add - Saved 1 instances
+24 mar. 2025 18:58:46,082 TRACE mpp.repository.DB.KidDBRepository 50 findKidByNameAndCNP - Enter finding kid with name aa
+24 mar. 2025 18:58:46,083 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 18:58:46,083 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 18:58:46,083 TRACE mpp.repository.DB.KidDBRepository 58 findKidByNameAndCNP - Exit with(Kid{CNP='234566543', Name='aa'})
+24 mar. 2025 18:58:46,083 TRACE mpp.repository.DB.RegistrationDBRepository 156 add - Enter Trying to add registration Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='234566543', Name='aa'}}
+24 mar. 2025 18:58:46,083 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 18:58:46,083 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 18:58:46,091 TRACE mpp.repository.DB.RegistrationDBRepository 162 add - Saved 1 instances
+24 mar. 2025 18:58:46,091 TRACE mpp.repository.DB.RegistrationDBRepository 231 getAll - Enter Trying to get all registrations
+24 mar. 2025 18:58:46,091 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 18:58:46,091 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 18:58:46,092 TRACE mpp.repository.DB.RegistrationDBRepository 240 getAll - Exit with([Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1357924680987', Name='Marina Oprea'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='13579246123456', Name='Marian Oprea'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='234566543', Name='aa'}}])
+24 mar. 2025 18:58:46,093 TRACE mpp.repository.DB.RegistrationDBRepository 231 getAll - Enter Trying to get all registrations
+24 mar. 2025 18:58:46,093 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 18:58:46,093 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 18:58:46,095 TRACE mpp.repository.DB.RegistrationDBRepository 240 getAll - Exit with([Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1357924680987', Name='Marina Oprea'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='13579246123456', Name='Marian Oprea'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='234566543', Name='aa'}}])
+24 mar. 2025 18:58:53,761 TRACE mpp.repository.DB.KidDBRepository 50 findKidByNameAndCNP - Enter finding kid with name aa
+24 mar. 2025 18:58:53,763 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 18:58:53,763 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 18:58:53,763 TRACE mpp.repository.DB.KidDBRepository 58 findKidByNameAndCNP - Exit with(Kid{CNP='234566543', Name='aa'})
+24 mar. 2025 18:58:53,763 TRACE mpp.repository.DB.RegistrationDBRepository 31 getRegistrationsByKid - Enter Trying to get all registrations with kid Kid{CNP='234566543', Name='aa'}
+24 mar. 2025 18:58:53,764 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 18:58:53,764 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 18:58:53,764 TRACE mpp.repository.DB.RegistrationDBRepository 42 getRegistrationsByKid - Exit with([Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='234566543', Name='aa'}}])
+24 mar. 2025 18:58:53,765 TRACE mpp.repository.DB.RegistrationDBRepository 156 add - Enter Trying to add registration Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='234566543', Name='aa'}}
+24 mar. 2025 18:58:53,765 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 18:58:53,765 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 18:58:53,773 TRACE mpp.repository.DB.RegistrationDBRepository 162 add - Saved 1 instances
+24 mar. 2025 18:58:53,773 TRACE mpp.repository.DB.RegistrationDBRepository 231 getAll - Enter Trying to get all registrations
+24 mar. 2025 18:58:53,773 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 18:58:53,773 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 18:58:53,774 TRACE mpp.repository.DB.RegistrationDBRepository 240 getAll - Exit with([Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1357924680987', Name='Marina Oprea'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='13579246123456', Name='Marian Oprea'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='234566543', Name='aa'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='234566543', Name='aa'}}])
+24 mar. 2025 18:58:53,775 TRACE mpp.repository.DB.RegistrationDBRepository 231 getAll - Enter Trying to get all registrations
+24 mar. 2025 18:58:53,775 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 18:58:53,775 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 18:58:53,776 TRACE mpp.repository.DB.RegistrationDBRepository 240 getAll - Exit with([Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1357924680987', Name='Marina Oprea'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='13579246123456', Name='Marian Oprea'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='234566543', Name='aa'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='234566543', Name='aa'}}])
+24 mar. 2025 18:58:57,233 TRACE mpp.repository.DB.KidDBRepository 50 findKidByNameAndCNP - Enter finding kid with name aa
+24 mar. 2025 18:58:57,233 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 18:58:57,233 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 18:58:57,234 TRACE mpp.repository.DB.KidDBRepository 58 findKidByNameAndCNP - Exit with(Kid{CNP='234566543', Name='aa'})
+24 mar. 2025 18:58:57,234 TRACE mpp.repository.DB.RegistrationDBRepository 31 getRegistrationsByKid - Enter Trying to get all registrations with kid Kid{CNP='234566543', Name='aa'}
+24 mar. 2025 18:58:57,234 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 18:58:57,234 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 18:58:57,235 TRACE mpp.repository.DB.RegistrationDBRepository 42 getRegistrationsByKid - Exit with([Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='234566543', Name='aa'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='234566543', Name='aa'}}])
+24 mar. 2025 18:59:14,630 TRACE mpp.repository.DB.RegistrationDBRepository 107 getRegistrationsLikeKidName - Enter Trying to get all registrations with kid k
+24 mar. 2025 18:59:14,630 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 18:59:14,630 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 18:59:14,632 TRACE mpp.repository.DB.RegistrationDBRepository 117 getRegistrationsLikeKidName - Exit with([Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}])
+24 mar. 2025 18:59:15,879 TRACE mpp.repository.DB.RegistrationDBRepository 231 getAll - Enter Trying to get all registrations
+24 mar. 2025 18:59:15,879 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 18:59:15,879 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 18:59:15,880 TRACE mpp.repository.DB.RegistrationDBRepository 240 getAll - Exit with([Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1357924680987', Name='Marina Oprea'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='13579246123456', Name='Marian Oprea'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='234566543', Name='aa'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='234566543', Name='aa'}}])
+24 mar. 2025 18:59:18,656 TRACE mpp.repository.DB.RegistrationDBRepository 82 getRegistrationsByAgeGroup - Enter Trying to get all registrations with age group Group_12_15
+24 mar. 2025 18:59:18,656 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 18:59:18,657 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 18:59:18,657 TRACE mpp.repository.DB.RegistrationDBRepository 92 getRegistrationsByAgeGroup - Exit with([Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1357924680987', Name='Marina Oprea'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='13579246123456', Name='Marian Oprea'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='234566543', Name='aa'}}])
+24 mar. 2025 18:59:20,140 TRACE mpp.repository.DB.RegistrationDBRepository 132 getRegistrationsByAgeGroupAndLikeName - Enter Trying to get all registrations with kid s
+24 mar. 2025 18:59:20,140 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 18:59:20,141 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 18:59:20,142 TRACE mpp.repository.DB.RegistrationDBRepository 143 getRegistrationsByAgeGroupAndLikeName - Exit with([Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='12345', Name='sadf'}}])
+24 mar. 2025 18:59:21,424 TRACE mpp.repository.DB.RegistrationDBRepository 82 getRegistrationsByAgeGroup - Enter Trying to get all registrations with age group Group_12_15
+24 mar. 2025 18:59:21,424 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 18:59:21,425 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 18:59:21,426 TRACE mpp.repository.DB.RegistrationDBRepository 92 getRegistrationsByAgeGroup - Exit with([Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1357924680987', Name='Marina Oprea'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='13579246123456', Name='Marian Oprea'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='234566543', Name='aa'}}])
+24 mar. 2025 19:14:14,113 INFO  mpp.repository.DB.UserDBRepository 24 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+24 mar. 2025 19:14:14,119 INFO  mpp.repository.DB.ChallengeDBRepository 26 <init> - Initializing ChallengeDBRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+24 mar. 2025 19:14:14,121 INFO  mpp.repository.DB.KidDBRepository 23 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+24 mar. 2025 19:14:14,124 INFO  mpp.repository.DB.RegistrationDBRepository 22 <init> - Initializing RegistrationDBRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+24 mar. 2025 19:14:16,352 TRACE mpp.repository.DB.UserDBRepository 30 findByUsernameAndPassword - Enter finding user with username Marian and password A6xnQhbz4Vx2HuGl4lXwZ5U2I8iziLRFnhP5eNfIRvQ=
+24 mar. 2025 19:14:16,352 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 19:14:16,352 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+24 mar. 2025 19:14:16,352 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+24 mar. 2025 19:14:16,508 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 19:14:16,513 TRACE mpp.repository.DB.UserDBRepository 38 findByUsernameAndPassword - Exit with(User{Name='Marian'})
+24 mar. 2025 19:14:16,548 TRACE mpp.repository.DB.ChallengeDBRepository 167 getAll - Enter Getting all challenges
+24 mar. 2025 19:14:16,549 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 19:14:16,549 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+24 mar. 2025 19:14:16,549 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+24 mar. 2025 19:14:16,550 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 19:14:16,552 TRACE mpp.repository.DB.ChallengeDBRepository 175 getAll - Exit with([Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}])
+24 mar. 2025 19:14:16,553 TRACE mpp.repository.DB.RegistrationDBRepository 231 getAll - Enter Trying to get all registrations
+24 mar. 2025 19:14:16,553 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 19:14:16,553 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+24 mar. 2025 19:14:16,553 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+24 mar. 2025 19:14:16,554 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 19:14:16,556 TRACE mpp.repository.DB.RegistrationDBRepository 240 getAll - Exit with([Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1357924680987', Name='Marina Oprea'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='13579246123456', Name='Marian Oprea'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='234566543', Name='aa'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='234566543', Name='aa'}}])
+24 mar. 2025 19:14:16,558 TRACE mpp.repository.DB.RegistrationDBRepository 231 getAll - Enter Trying to get all registrations
+24 mar. 2025 19:14:16,558 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 19:14:16,558 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 19:14:16,559 TRACE mpp.repository.DB.RegistrationDBRepository 240 getAll - Exit with([Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1357924680987', Name='Marina Oprea'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='13579246123456', Name='Marian Oprea'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='234566543', Name='aa'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='234566543', Name='aa'}}])
+24 mar. 2025 19:14:18,304 TRACE mpp.repository.DB.RegistrationDBRepository 107 getRegistrationsLikeKidName - Enter Trying to get all registrations with kid d
+24 mar. 2025 19:14:18,304 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 19:14:18,304 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 19:14:18,305 TRACE mpp.repository.DB.RegistrationDBRepository 117 getRegistrationsLikeKidName - Exit with([Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='12345', Name='sadf'}}])
+24 mar. 2025 19:14:19,520 TRACE mpp.repository.DB.RegistrationDBRepository 132 getRegistrationsByAgeGroupAndLikeName - Enter Trying to get all registrations with kid d
+24 mar. 2025 19:14:19,521 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 19:14:19,521 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 19:14:19,522 TRACE mpp.repository.DB.RegistrationDBRepository 143 getRegistrationsByAgeGroupAndLikeName - Exit with([Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='12345', Name='sadf'}}])
+24 mar. 2025 19:16:32,124 INFO  mpp.repository.DB.UserDBRepository 24 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+24 mar. 2025 19:16:32,128 INFO  mpp.repository.DB.ChallengeDBRepository 26 <init> - Initializing ChallengeDBRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+24 mar. 2025 19:16:32,130 INFO  mpp.repository.DB.KidDBRepository 23 <init> - Initializing SortingTaskRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+24 mar. 2025 19:16:32,132 INFO  mpp.repository.DB.RegistrationDBRepository 22 <init> - Initializing RegistrationDBRepository with properties: {jdbc.url=jdbc:sqlite:../../competitions.db} 
+24 mar. 2025 19:16:34,577 TRACE mpp.repository.DB.UserDBRepository 30 findByUsernameAndPassword - Enter finding user with username Marian and password A6xnQhbz4Vx2HuGl4lXwZ5U2I8iziLRFnhP5eNfIRvQ=
+24 mar. 2025 19:16:34,578 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 19:16:34,578 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+24 mar. 2025 19:16:34,578 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+24 mar. 2025 19:16:34,725 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 19:16:34,729 TRACE mpp.repository.DB.UserDBRepository 38 findByUsernameAndPassword - Exit with(User{Name='Marian'})
+24 mar. 2025 19:16:34,760 TRACE mpp.repository.DB.ChallengeDBRepository 167 getAll - Enter Getting all challenges
+24 mar. 2025 19:16:34,760 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 19:16:34,760 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+24 mar. 2025 19:16:34,760 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+24 mar. 2025 19:16:34,761 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 19:16:34,764 TRACE mpp.repository.DB.ChallengeDBRepository 175 getAll - Exit with([Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}])
+24 mar. 2025 19:16:34,765 TRACE mpp.repository.DB.RegistrationDBRepository 231 getAll - Enter Trying to get all registrations
+24 mar. 2025 19:16:34,765 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 19:16:34,766 TRACE mpp.repository.JdbcUtils 17 getNewConnection - Enter
+24 mar. 2025 19:16:34,766 INFO  mpp.repository.JdbcUtils 20 getNewConnection - Trying to connect to database ... jdbc:sqlite:../../competitions.db
+24 mar. 2025 19:16:34,766 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 19:16:34,768 TRACE mpp.repository.DB.RegistrationDBRepository 240 getAll - Exit with([Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1357924680987', Name='Marina Oprea'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='13579246123456', Name='Marian Oprea'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='234566543', Name='aa'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='234566543', Name='aa'}}])
+24 mar. 2025 19:16:34,771 TRACE mpp.repository.DB.RegistrationDBRepository 231 getAll - Enter Trying to get all registrations
+24 mar. 2025 19:16:34,771 TRACE mpp.repository.JdbcUtils 33 getConnection - Enter
+24 mar. 2025 19:16:34,771 TRACE mpp.repository.JdbcUtils 41 getConnection - Exit
+24 mar. 2025 19:16:34,772 TRACE mpp.repository.DB.RegistrationDBRepository 240 getAll - Exit with([Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1234567890123', Name='Kid1'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='12345', Name='sadf'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='1357924680987', Name='Marina Oprea'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='13579246123456', Name='Marian Oprea'}}, Registration{challenge=Challenge{id=1, ageGroup=Group_6_8, challengeLength=Length50}, kid=Kid{CNP='234566543', Name='aa'}}, Registration{challenge=Challenge{id=2, ageGroup=Group_12_15, challengeLength=Length1500}, kid=Kid{CNP='234566543', Name='aa'}}])
