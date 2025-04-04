@@ -25,3 +25,5 @@
 > Implemented majority of methods from controllers/services
 
 > Added Custom Exceptions 
+
+> **Minor** "changes"
