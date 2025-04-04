@@ -27,3 +27,17 @@
 > Added Custom Exceptions 
 
 > **Minor** "changes"
+
+### Task 4 (master branch)
+
+> Refactored existing modules
+
+> Added new modules for networking
+
+> Implemented networking functionality:
+> - Proxy for client-side and Worker for server-side
+> - .JSON communication mechanism (protocol)
+> - DTOs for sending data
+> - Concurrent server
+
+> Implemented a part of IService methods 
