@@ -1,25 +1,30 @@
 package comp.client.controllers;
 
-import comp.model.AgeGroup;
-import comp.model.Challenge;
-import comp.model.Kid;
-import comp.model.Registration;
-import comp.services.CompetitionService;
+import comp.model.*;
+import comp.services.CompetitionException;
+import comp.services.ICompetitionObserver;
+import comp.services.ICompetitionService;
 import comp.services.exceptions.NoKidFoundException;
+import javafx.application.Platform;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 
+import java.net.URL;
 import java.util.List;
 import java.util.Map;
+import java.util.ResourceBundle;
 
-public class MainMenuController {
+public class MainMenuController implements Initializable, ICompetitionObserver {
     @FXML
     public ComboBox<Challenge> challengeComboBox;
     @FXML
@@ -35,18 +40,20 @@ public class MainMenuController {
     public ComboBox ageComboBox;
     public Button logoutBtn;
 
-    private CompetitionService competitionService;
-
+    private static Logger logger = LogManager.getLogger(MainMenuController.class);
     private final ObservableList<Challenge> challenges = FXCollections.observableArrayList();
-
-    public void setServices(CompetitionService s) {
-        competitionService = s;
-    }
+    public Label loadingLabel;
+    private ICompetitionService server;
+    private User user;
 
     public void initAll() {
-        initComboBox();
-        initCountsTable();
-        initRegistrationTable();
+        Platform.runLater(() -> {
+            initComboBox();
+            initCountsTable();
+            initRegistrationTable();
+            loadingLabel.setText("");
+            loadingLabel.setStyle("-fx-font-size: 0;");
+        });
 
         searchField.addEventHandler(javafx.scene.input.KeyEvent.KEY_RELEASED, _ -> {
             refreshRegistrationsTable();
@@ -58,7 +65,7 @@ public class MainMenuController {
     }
 
     private void initComboBox() {
-        challenges.setAll((List<Challenge>) competitionService.getChallenges());
+        challenges.setAll(server.getChallenges());
         challengeComboBox.setItems(challenges);
 
         ageComboBox.getItems().setAll(AgeGroup.values());
@@ -97,27 +104,27 @@ public class MainMenuController {
         refreshRegistrationsTable();
     }
     private void refreshCountsTable() {
-        Map<String, Long> registrationCounts = competitionService.getRegistrationCounts();
-        ObservableList<Map.Entry<String, Long>> items = FXCollections.observableArrayList(registrationCounts.entrySet());
-        countsTable.setItems(items);
+        //TODO
+        //Map<String, Long> registrationCounts = server.getRegistrationCounts();
+        //ObservableList<Map.Entry<String, Long>> items = FXCollections.observableArrayList(registrationCounts.entrySet());
+        //countsTable.setItems(items);
     }
     private void refreshRegistrationsTable() {
         List<Registration> registrations = null;
 
         if(searchField.getText().isEmpty() && ageComboBox.getValue() == "-") {
-            registrations = competitionService.getRegistrations();
+            registrations = server.getRegistrations();
         }
-        else if (ageComboBox.getValue() == "-" && !searchField.getText().isEmpty()) {
-            registrations = competitionService.getRegistrations(searchField.getText());
-        }
-        else if (searchField.getText().isEmpty() && ageComboBox.getValue() != "-") {
-            registrations = competitionService.getRegistrations(AgeGroup.valueOf(ageComboBox.getValue().toString()));
-        }
-        else {
-            registrations = competitionService.getRegistrations(searchField.getText(), AgeGroup.valueOf(ageComboBox.getValue().toString()));
-        }
-
-
+        //TODO
+//        else if (ageComboBox.getValue() == "-" && !searchField.getText().isEmpty()) {
+//            registrations = server.getRegistrations(searchField.getText());
+//        }
+//        else if (searchField.getText().isEmpty() && ageComboBox.getValue() != "-") {
+//            registrations = server.getRegistrations(AgeGroup.valueOf(ageComboBox.getValue().toString()));
+//        }
+//        else {
+//            registrations = server.getRegistrations(searchField.getText(), AgeGroup.valueOf(ageComboBox.getValue().toString()));
+//        }
         registrationTable.setItems(FXCollections.observableArrayList(registrations));
     }
 
@@ -136,9 +143,11 @@ public class MainMenuController {
         }
 
         try {
-            Kid k = competitionService.getKid(name, cnp);
+            Kid k = server.getKid(name, cnp);
 
-            Integer count = competitionService.getNrRegistrations(k);
+            //TODO
+            //Integer count = server.getNrRegistrations(k);
+            int count = 2;
             if(count >= 2) {
                 Alert alert = new Alert(Alert.AlertType.ERROR);
                 alert.setTitle("Error");
@@ -147,7 +156,7 @@ public class MainMenuController {
                 return;
             }
 
-            competitionService.addRegistration(k, challenge);
+            server.addRegistration(new Registration(challenge, k));
         } catch (NoKidFoundException e) {
             Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
             alert.setTitle("Confirmation");
@@ -161,9 +170,9 @@ public class MainMenuController {
 
             alert.showAndWait().ifPresent(type -> {
                 if (type == yesButton) {
-                    competitionService.addKid(name, cnp);
-                    Kid k = competitionService.getKid(name, cnp);
-                    competitionService.addRegistration(k, challenge);
+                    server.addKid(new Kid(name, cnp));
+                    Kid k = server.getKid(name, cnp);
+                    server.addRegistration(new Registration(challenge, k));
                 }
             });
         }
@@ -184,10 +193,40 @@ public class MainMenuController {
 
         a.showAndWait().ifPresent(type -> {
             if (type == yesButton) {
+                logout();
                 Stage s = (Stage) logoutBtn.getScene().getWindow();
-                s.close();
-
+                s.hide();
             }
         });
+    }
+
+    public void setServer(ICompetitionService server) {
+        this.server = server;
+    }
+
+    public void logout() {
+        try {
+            server.logout(user, this);
+        } catch (CompetitionException e) {
+            logger.error("Logout error {}", String.valueOf(e));
+        }
+    }
+
+    public void setUser(User user) {
+        this.user = user;
+    }
+
+    @Override
+    public void addedRegistration(Registration registration) {
+        Platform.runLater(() -> {
+            refreshRegistrationsTable();
+            refreshCountsTable();
+        });
+    }
+
+    @Override
+    public void initialize(URL url, ResourceBundle resourceBundle) {
+        logger.debug("Initializing");
+        logger.debug("END INIT");
     }
 }

@@ -10,15 +10,16 @@
             xmlns:fx="http://javafx.com/fxml"
             fx:controller="comp.client.controllers.MainMenuController"
             prefHeight="800.0" prefWidth="1000.0">
-    <VBox spacing="20">
-        <HBox spacing="20">
+    <VBox spacing="20" alignment="CENTER">
+        <Label fx:id="loadingLabel" style="-fx-font-size: 30; -fx-text-fill: red">Loading Data</Label>
+        <HBox spacing="20" minWidth="1500">
             <VBox spacing="10">
                 <Label text="Name:"/>
-                <TextField fx:id="nameField"/>
+                <TextField fx:id="nameField" prefWidth="400"/>
                 <Label text="CNP:"/>
-                <TextField fx:id="cnpField"/>
+                <TextField fx:id="cnpField" prefWidth="400"/>
                 <Label text="Challenge:"/>
-                <ComboBox fx:id="challengeComboBox"/>
+                <ComboBox fx:id="challengeComboBox" prefWidth="400"/>
                 <Button onAction="#handleAddRegistration" text="Register Kid"/>
             </VBox>
             <VBox spacing="10">

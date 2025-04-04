@@ -2,7 +2,6 @@ plugins {
     id 'java'
     id 'application'
     id 'org.openjfx.javafxplugin' version '0.0.13'
-    //id 'org.beryx.jlink' version '2.24.0'
 }
 
 group 'comp'
@@ -19,13 +18,8 @@ javafx {
 
 dependencies {
     implementation project(':CompetitionServices')
-    implementation project(':CompetitionPersistance')
+    implementation project(':CompetitionNetwork')
     implementation project(':CompetitionModel')
-    //implementation 'org.openjfx:javafx-controls:22.0.1'
-    //implementation 'org.openjfx:javafx-fxml:22.0.1'
-    //implementation('org.controlsfx:controlsfx:11.2.1')
-    //implementation('org.kordamp.bootstrapfx:bootstrapfx-core:0.4.0')
-    //testImplementation platform('org.junit:junit-bom:5.10.0')
     testImplementation group: 'junit', name: 'junit', version: '4.12'
     implementation 'org.apache.logging.log4j:log4j-core:2.24.3'
     implementation 'org.apache.logging.log4j:log4j-api:2.24.3'
@@ -33,18 +27,5 @@ dependencies {
 
 application {
     //mainModule = 'CompetitionClient'
-    mainClass = 'comp.client.HelloApplication'
+    mainClass = 'comp.client.StartJsonClient'
 }
-
-
-//jlink {
-//    imageZip = project.file("${buildDir}/distributions/app-${javafx.platform.classifier}.zip")
-//    options = ['--strip-debug', '--compress', '2', '--no-header-files', '--no-man-pages']
-//    launcher {
-//        name = 'app'
-//    }
-//}
-
-//jlinkZip {
-//    group = 'distribution'
-//}

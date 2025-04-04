@@ -1,67 +1,83 @@
 package comp.client.controllers;
 
-import comp.services.CompetitionService;
+import comp.model.User;
+import comp.services.CompetitionException;
+import comp.services.ICompetitionService;
 import comp.services.exceptions.NoUserFoundException;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
-import comp.client.HelloApplication;
-
-
-import java.io.IOException;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public class LoginController {
     @FXML
     public TextField usernameField;
     @FXML
     public PasswordField passwordField;
+    @FXML
     public Label errorMessage;
-    CompetitionService service;
+
+    private static Logger logger = LogManager.getLogger(LoginController.class);
+    private MainMenuController mainMenuController;
+    private ICompetitionService server;
+    private Parent mainMenuParent;
+    private User currentUser;
 
     @FXML
     public void initialize() {
         usernameField.setText("Marian");
         passwordField.setText("1234");
     }
-    public void setUserService(CompetitionService userService) {
-        this.service = userService;
+
+    public void setCurrentUser(User currentUser) {
+        this.currentUser = currentUser;
     }
+    public void setMainMenuController(MainMenuController mainMenuController) {
+        this.mainMenuController = mainMenuController;
+    }
+    public void setParent(Parent parent) {
+        this.mainMenuParent = parent;
+    }
+
     public void handleLogin(ActionEvent actionEvent) {
+        String name = usernameField.getText();
+        String password = passwordField.getText();
+        currentUser = new User(name, password);
         try{
-            service.validateUser(usernameField.getText(), passwordField.getText());
+            User u = server.login(currentUser, mainMenuController);
+            setCurrentUser(u);
             redirectMainMenu();
-        }catch(NoUserFoundException e){
+        }catch(CompetitionException e){
             errorMessage.setText(e.getMessage());
         }
     }
 
     private void redirectMainMenu() {
-        try {
-            Stage stage = new Stage();
+        Stage stage = new Stage();
+        stage.setTitle("Main Menu: " + currentUser.getName());
+        stage.setScene(new Scene(mainMenuParent));
 
-            FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("mainmenu.fxml"));
-            Scene scene = new Scene(fxmlLoader.load(), 320, 240);
+        stage.setOnCloseRequest(event -> {
+            mainMenuController.logout();
+            logger.debug("Closing application");
+            System.exit(0);
+        });
+        stage.setWidth(1450);
+        stage.setHeight(600);
+        stage.show();
+        mainMenuController.setUser(currentUser);
+        mainMenuController.initAll();
 
-            MainMenuController mainMenuController = fxmlLoader.getController();
-            mainMenuController.setServices(this.service);
-            mainMenuController.initAll();
+        errorMessage.getScene().getWindow().hide();
+    }
 
-
-            stage.setHeight(600);
-            stage.setWidth(1500);
-            stage.setTitle("Main Menu");
-            stage.setScene(scene);
-            stage.show();
-
-            Stage currentStage = (Stage) usernameField.getScene().getWindow();
-            currentStage.close();
-        }catch(IOException e){
-            System.out.println("Could not load mainmenu.fxml" + e);
-        }
+    public void setServer(ICompetitionService server) {
+        this.server = server;
     }
 }

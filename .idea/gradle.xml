@@ -11,7 +11,9 @@
             <option value="$PROJECT_DIR$" />
             <option value="$PROJECT_DIR$/CompetitionClient" />
             <option value="$PROJECT_DIR$/CompetitionModel" />
+            <option value="$PROJECT_DIR$/CompetitionNetwork" />
             <option value="$PROJECT_DIR$/CompetitionPersistance" />
+            <option value="$PROJECT_DIR$/CompetitionServer" />
             <option value="$PROJECT_DIR$/CompetitionServices" />
           </set>
         </option>

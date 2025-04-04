@@ -4,4 +4,6 @@ include 'CompetitionModel'
 include 'CompetitionServices'
 include 'CompetitionClient'
 include 'CompetitionPersistance'
+include 'CompetitionServer'
+include 'CompetitionNetwork'
 
