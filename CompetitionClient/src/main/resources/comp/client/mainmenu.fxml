@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="comp.client.controllers.MainMenuController"
+            prefHeight="800.0" prefWidth="1000.0">
+    <VBox spacing="20">
+        <HBox spacing="20">
+            <VBox spacing="10">
+                <Label text="Name:"/>
+                <TextField fx:id="nameField"/>
+                <Label text="CNP:"/>
+                <TextField fx:id="cnpField"/>
+                <Label text="Challenge:"/>
+                <ComboBox fx:id="challengeComboBox"/>
+                <Button onAction="#handleAddRegistration" text="Register Kid"/>
+            </VBox>
+            <VBox spacing="10">
+                <HBox spacing="10">
+                    <TableView fx:id="countsTable">
+                        <columns>
+                            <TableColumn text="Name"/>
+                            <TableColumn text="Nr. Registrations"/>
+                        </columns>
+                    </TableView>
+                    <VBox spacing="10">
+                        <Label text="Search by name:"/>
+                        <TextField fx:id="searchField"/>
+                        <Label text="Search by AgeGroup"/>
+                        <ComboBox fx:id="ageComboBox"/>
+                    </VBox>
+                    <TableView fx:id="registrationTable" prefWidth="500">
+                        <columns>
+                            <TableColumn text="Name"/>
+                            <TableColumn text="CNP"/>
+                            <TableColumn text="Challenge"/>
+                            <TableColumn text="Age Group"/>
+                            <TableColumn text="Challenge Length"/>
+                        </columns>
+                    </TableView>
+                </HBox>
+            </VBox>
+            <Button fx:id="logoutBtn" onAction="#handleLogOut" text="Log Out"/>
+        </HBox>
+    </VBox>
+</AnchorPane>

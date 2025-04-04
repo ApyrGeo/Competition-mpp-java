@@ -9,18 +9,10 @@
         <option name="modules">
           <set>
             <option value="$PROJECT_DIR$" />
-            <option value="$PROJECT_DIR$/DataManipulation" />
-            <option value="$PROJECT_DIR$/UserInterface" />
-          </set>
-        </option>
-      </GradleProjectSettings>
-      <GradleProjectSettings>
-        <option name="externalProjectPath" value="$PROJECT_DIR$/UserInterface" />
-        <option name="modules">
-          <set>
-            <option value="$PROJECT_DIR$" />
-            <option value="$PROJECT_DIR$/DataManipulation" />
-            <option value="$PROJECT_DIR$/UserInterface" />
+            <option value="$PROJECT_DIR$/CompetitionClient" />
+            <option value="$PROJECT_DIR$/CompetitionModel" />
+            <option value="$PROJECT_DIR$/CompetitionPersistance" />
+            <option value="$PROJECT_DIR$/CompetitionServices" />
           </set>
         </option>
       </GradleProjectSettings>
