@@ -40,4 +40,4 @@
 > - DTOs for sending data
 > - Concurrent server
 
-> Implemented a part of IService methods 
+> Implemented all IService methods 
