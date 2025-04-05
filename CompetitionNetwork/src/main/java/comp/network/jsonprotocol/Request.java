@@ -12,6 +12,8 @@ public class Request {
     private RegistrationDTO registration;
     private RegistrationDTO[] registrations;
     private KidDTO kid;
+    private String name;
+    private String ageGroup;
 
     public Request(){}
     public RequestType getType() {
@@ -47,6 +49,8 @@ public class Request {
     public void setKid(KidDTO kid){
         this.kid = kid;
     }
+
+
     @Override
     public String toString() {
         return "Request{" +
@@ -54,6 +58,22 @@ public class Request {
                 ", user=" + user +
                 ", registration=" + registration +
                 ", registrations=" + Arrays.toString(registrations) +
+                ", kid=" + kid+
                 '}';
+    }
+
+    public String getName(){
+        return name;
+    }
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getAgeGroup() {
+        return ageGroup;
+    }
+
+    public void setAgeGroup(String ageGroup) {
+        this.ageGroup = ageGroup;
     }
 }

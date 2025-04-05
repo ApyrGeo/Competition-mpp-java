@@ -1,9 +1,6 @@
 package competition.server;
 
-import comp.model.Challenge;
-import comp.model.Kid;
-import comp.model.Registration;
-import comp.model.User;
+import comp.model.*;
 import comp.persistance.ChallengeRepository;
 import comp.persistance.RegistrationRepository;
 import comp.persistance.UserRepository;
@@ -20,6 +17,8 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.stream.Collectors;
+import java.util.stream.StreamSupport;
 
 public class CompetitionServiceImplementation implements ICompetitionService {
     private KidRepository kidRepository;
@@ -39,14 +38,23 @@ public class CompetitionServiceImplementation implements ICompetitionService {
     }
 
     @Override
+    public Map<String, Long> getRegistrationCounts(){
+        return StreamSupport.stream(registrationRepository.getAll().spliterator(), false)
+                .collect(Collectors.groupingBy(reg -> reg.getKid().getName(), Collectors.counting()));
+    }
+
+    @Override
     public Kid getKid(String name, String CNP){
         Kid k = kidRepository.findKidByNameAndCNP(name, CNP);
         logger.debug("Finding kid with name {} and CNP {}", name, CNP);
+        if (k == null)
+            throw new CompetitionException("No kid found");
         return k;
     }
 
     @Override
     public void addKid(Kid kid) {
+        logger.debug("Kid added to database");
         kidRepository.add(kid);
     }
 
@@ -54,6 +62,12 @@ public class CompetitionServiceImplementation implements ICompetitionService {
     public void addRegistration(Registration registration) {
         registrationRepository.add(registration);
         notifyAddedRegistration(registration);
+    }
+
+    @Override
+    public Integer getNrRegistrations(Kid k){
+        return (int) StreamSupport.stream(registrationRepository.getRegistrationsByKid(k).spliterator(), false)
+                .count();
     }
 
     private void notifyAddedRegistration(Registration registration) {
@@ -73,8 +87,17 @@ public class CompetitionServiceImplementation implements ICompetitionService {
     }
 
     @Override
-    public List<Registration> getRegistrations() {
-        Iterable<Registration> registrations = registrationRepository.getAll();
+    public List<Registration> getRegistrations(String name, String ageGroup) {
+        Iterable<Registration> registrations = null;
+
+        if(name == null && ageGroup == null)
+            registrations = registrationRepository.getAll();
+        else if (name == null && ageGroup != null)
+            registrations = registrationRepository.getRegistrationsByAgeGroup(AgeGroup.valueOf(ageGroup));
+        else if (name != null && ageGroup == null)
+            registrations = registrationRepository.getRegistrationsLikeKidName(name);
+        else
+            registrations = registrationRepository.getRegistrationsByAgeGroupAndLikeName(name, AgeGroup.valueOf(ageGroup));
         logger.debug("Getting all registrations");
         return (List<Registration>) registrations;
     }

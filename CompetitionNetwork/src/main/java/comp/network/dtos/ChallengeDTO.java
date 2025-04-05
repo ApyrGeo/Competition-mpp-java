@@ -1,6 +1,8 @@
 package comp.network.dtos;
 
-public class ChallengeDTO {
+import java.io.Serializable;
+
+public class ChallengeDTO implements Serializable {
     private Integer id;
     private String ageGroup;
     private String length;

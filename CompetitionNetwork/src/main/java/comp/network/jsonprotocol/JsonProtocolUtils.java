@@ -7,6 +7,8 @@ import comp.model.User;
 import comp.network.dtos.DTOUtils;
 import comp.network.dtos.RegistrationDTO;
 
+import java.util.Map;
+
 public class JsonProtocolUtils {
     public static Response createOkResponse() {
         Response response = new Response();
@@ -39,9 +41,13 @@ public class JsonProtocolUtils {
         return request;
     }
 
-    public static Request createGetRegistrationsRequest() {
+    public static Request createGetRegistrationsRequest(String name, String ageGroup) {
         Request request = new Request();
         request.setType(RequestType.GET_REGISTRATIONS);
+        if (name != null)
+            request.setName(name);
+        if (ageGroup != null)
+            request.setAgeGroup(ageGroup);
         return request;
     }
 
@@ -97,6 +103,33 @@ public class JsonProtocolUtils {
         Response response = new Response();
         response.setType(ResponseType.GET_CHALLENGES);
         response.setChallenges(DTOUtils.getDTO(challenges));
+        return response;
+    }
+
+    public static Response createGetNrRegsResponse(Integer count) {
+        Response response = new Response();
+        response.setCount(count);
+        response.setType(ResponseType.GET_NR_REGS);
+        return response;
+    }
+
+    public static Request createGetNrRegsRequest(Kid k) {
+        Request request = new Request();
+        request.setType(RequestType.GET_NR_REG_KID);
+        request.setKid(DTOUtils.getDTO(k));
+        return request;
+    }
+
+    public static Request createGetRegistrationCountsRequest() {
+        Request request = new Request();
+        request.setType(RequestType.GET_REG_COUNTS);
+        return request;
+    }
+
+    public static Response createGetRegistrationCountsResponse(Map<String, Long> counts) {
+        Response response = new Response();
+        response.setType(ResponseType.GET_REG_COUNTS);
+        response.setCounts(DTOUtils.getDTO(counts));
         return response;
     }
 }

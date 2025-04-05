@@ -2,6 +2,9 @@ package comp.network.dtos;
 
 import comp.model.*;
 
+import java.util.HashMap;
+import java.util.Map;
+
 public class DTOUtils {
     public static User getFromDTO(UserDTO userdto){
         Integer id = null;
@@ -32,7 +35,7 @@ public class DTOUtils {
 
     public static Registration getFromDTO(RegistrationDTO rdto){
         Pair<Integer,Integer> registrationId = new Pair<>(rdto.getKidId(), rdto.getChallengeId());
-        Kid kid = new Kid(rdto.getKidName(), rdto.getKidCNP());
+        Kid kid = new Kid(rdto.getKidCNP(), rdto.getKidName());
         kid.setId(rdto.getKidId());
 
         Challenge challenge = new Challenge(AgeGroup.valueOf(rdto.getChallengeAgeGroup()), ChallengeLength.valueOf(rdto.getChallengeLength()));
@@ -106,5 +109,23 @@ public class DTOUtils {
             rdto[i] = getFromDTO(rdtos[i]);
         }
         return rdto;
+    }
+
+    public static CountDTO[] getDTO(Map<String, Long> counts){
+        CountDTO[] rdtos = new CountDTO[counts.size()];
+        int i = 0;
+        for (Map.Entry<String, Long> entry : counts.entrySet()){
+            rdtos[i] = new CountDTO(entry.getKey(), entry.getValue());
+            i++;
+        }
+        return rdtos;
+    }
+
+    public static Map<String, Long> getDTO(CountDTO[] rdtos){
+        Map<String, Long> counts = new HashMap<>();
+        for(int i = 0; i < rdtos.length; i++){
+            counts.put(rdtos[i].getName(), rdtos[i].getCount());
+        }
+        return counts;
     }
 }

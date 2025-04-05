@@ -1,10 +1,7 @@
 package comp.network.jsonprotocol;
 
 import com.google.gson.Gson;
-import comp.model.Challenge;
-import comp.model.Kid;
-import comp.model.Registration;
-import comp.model.User;
+import comp.model.*;
 import comp.network.dtos.DTOUtils;
 import comp.network.dtos.KidDTO;
 import comp.network.dtos.RegistrationDTO;
@@ -19,6 +16,8 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.net.Socket;
+import java.util.Map;
+
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -54,6 +53,7 @@ public class CompetitionClientJsonWorker implements Runnable, ICompetitionObserv
         while(connected){
             try{
                 String requestLine = input.readLine();
+                logger.debug("Received request {}", requestLine);
                 Request request = gsonFormatter.fromJson(requestLine, Request.class);
                 Response response = handleRequest(request);
                 if(response != null){
@@ -104,7 +104,6 @@ public class CompetitionClientJsonWorker implements Runnable, ICompetitionObserv
     private static Response okResponse = JsonProtocolUtils.createOkResponse();
 
     private Response handleRequest(Request request) {
-        Response response = null;
         switch(request.getType()){
             case LOGIN:{
                 logger.debug("Received login request: {}", request.getUser());
@@ -126,7 +125,7 @@ public class CompetitionClientJsonWorker implements Runnable, ICompetitionObserv
                     server.addRegistration(registration);
                     return okResponse;
                 } catch (CompetitionException ex){
-                    connected=false;
+                    //connected=false;
                     return JsonProtocolUtils.createErrorResponse(ex.getMessage());
                 }
             }
@@ -144,11 +143,13 @@ public class CompetitionClientJsonWorker implements Runnable, ICompetitionObserv
             }
             case GET_REGISTRATIONS:{
                 logger.debug("Received get registrations request");
+                String name = request.getName();
+                String ageGroup = request.getAgeGroup();
                 try{
-                    Registration[] registrations = server.getRegistrations().toArray(new Registration[0]);
+                    Registration[] registrations = server.getRegistrations(name, ageGroup).toArray(new Registration[0]);
                     return JsonProtocolUtils.createGetRegistrationsResponse(registrations);
                 }catch (CompetitionException ex){
-                    connected=false;
+                    //connected=false;
                     return JsonProtocolUtils.createErrorResponse(ex.getMessage());
                 }
             }
@@ -158,7 +159,7 @@ public class CompetitionClientJsonWorker implements Runnable, ICompetitionObserv
                     Challenge[] challenges = server.getChallenges().toArray(new Challenge[0]);
                     return JsonProtocolUtils.createGetChallengesResponse(challenges);
                 } catch (CompetitionException ex){
-                    connected=false;
+                    //connected=false;
                     return JsonProtocolUtils.createErrorResponse(ex.getMessage());
                 }
             }
@@ -171,7 +172,7 @@ public class CompetitionClientJsonWorker implements Runnable, ICompetitionObserv
 
                     return JsonProtocolUtils.createGetKidResponse(kid);
                 } catch (CompetitionException ex){
-                    connected=false;
+                    //connected=false;
                     return JsonProtocolUtils.createErrorResponse(ex.getMessage());
                 }
             }
@@ -187,7 +188,27 @@ public class CompetitionClientJsonWorker implements Runnable, ICompetitionObserv
                     return JsonProtocolUtils.createErrorResponse(e.getMessage());
                 }
             }
+            case GET_NR_REG_KID:{
+                logger.debug("Received get nr registration request");
+                Kid kid = DTOUtils.getFromDTO(request.getKid());
+                try{
+                    Integer count =  server.getNrRegistrations(kid);
+                    return JsonProtocolUtils.createGetNrRegsResponse(count);
+                } catch (CompetitionException ex){
+                    //connected=false;
+                    return JsonProtocolUtils.createErrorResponse(ex.getMessage());
+                }
+            }
+            case GET_REG_COUNTS:{
+                logger.debug("Received get nr registrations request");
+                try{
+                    Map<String, Long> counts = server.getRegistrationCounts();
+                    return JsonProtocolUtils.createGetRegistrationCountsResponse(counts);
+                }catch (CompetitionException ex){
+                    return JsonProtocolUtils.createErrorResponse(ex.getMessage());
+                }
+            }
         }
-        return response;
+        return JsonProtocolUtils.createErrorResponse("Invalid");
     }
 }

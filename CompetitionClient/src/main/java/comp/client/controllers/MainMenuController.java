@@ -104,27 +104,27 @@ public class MainMenuController implements Initializable, ICompetitionObserver {
         refreshRegistrationsTable();
     }
     private void refreshCountsTable() {
-        //TODO
-        //Map<String, Long> registrationCounts = server.getRegistrationCounts();
-        //ObservableList<Map.Entry<String, Long>> items = FXCollections.observableArrayList(registrationCounts.entrySet());
-        //countsTable.setItems(items);
+        Map<String, Long> registrationCounts = server.getRegistrationCounts();
+        ObservableList<Map.Entry<String, Long>> items = FXCollections.observableArrayList(registrationCounts.entrySet());
+        countsTable.setItems(items);
     }
     private void refreshRegistrationsTable() {
         List<Registration> registrations = null;
 
         if(searchField.getText().isEmpty() && ageComboBox.getValue() == "-") {
-            registrations = server.getRegistrations();
+            registrations = server.getRegistrations(null, null);
         }
-        //TODO
-//        else if (ageComboBox.getValue() == "-" && !searchField.getText().isEmpty()) {
-//            registrations = server.getRegistrations(searchField.getText());
-//        }
-//        else if (searchField.getText().isEmpty() && ageComboBox.getValue() != "-") {
-//            registrations = server.getRegistrations(AgeGroup.valueOf(ageComboBox.getValue().toString()));
-//        }
-//        else {
-//            registrations = server.getRegistrations(searchField.getText(), AgeGroup.valueOf(ageComboBox.getValue().toString()));
-//        }
+
+        else if (ageComboBox.getValue() == "-" && !searchField.getText().isEmpty()) {
+            registrations = server.getRegistrations(searchField.getText(), null);
+        }
+
+        else if (searchField.getText().isEmpty() && ageComboBox.getValue() != "-") {
+            registrations = server.getRegistrations(null, ageComboBox.getValue().toString());
+        }
+        else {
+            registrations = server.getRegistrations(searchField.getText(), ageComboBox.getValue().toString());
+        }
         registrationTable.setItems(FXCollections.observableArrayList(registrations));
     }
 
@@ -145,9 +145,7 @@ public class MainMenuController implements Initializable, ICompetitionObserver {
         try {
             Kid k = server.getKid(name, cnp);
 
-            //TODO
-            //Integer count = server.getNrRegistrations(k);
-            int count = 2;
+            Integer count = server.getNrRegistrations(k);
             if(count >= 2) {
                 Alert alert = new Alert(Alert.AlertType.ERROR);
                 alert.setTitle("Error");
@@ -157,7 +155,7 @@ public class MainMenuController implements Initializable, ICompetitionObserver {
             }
 
             server.addRegistration(new Registration(challenge, k));
-        } catch (NoKidFoundException e) {
+        } catch (CompetitionException e) {
             Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
             alert.setTitle("Confirmation");
             alert.setHeaderText("Kid not found");
@@ -170,7 +168,7 @@ public class MainMenuController implements Initializable, ICompetitionObserver {
 
             alert.showAndWait().ifPresent(type -> {
                 if (type == yesButton) {
-                    server.addKid(new Kid(name, cnp));
+                    server.addKid(new Kid(cnp, name));
                     Kid k = server.getKid(name, cnp);
                     server.addRegistration(new Registration(challenge, k));
                 }
@@ -178,6 +176,7 @@ public class MainMenuController implements Initializable, ICompetitionObserver {
         }
         refreshCountsTable();
         refreshRegistrationsTable();
+
     }
 
 

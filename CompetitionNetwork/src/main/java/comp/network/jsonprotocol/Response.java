@@ -3,6 +3,7 @@ package comp.network.jsonprotocol;
 import comp.model.Challenge;
 import comp.model.Kid;
 import comp.network.dtos.ChallengeDTO;
+import comp.network.dtos.CountDTO;
 import comp.network.dtos.RegistrationDTO;
 import comp.network.dtos.UserDTO;
 
@@ -10,6 +11,7 @@ import java.io.Serializable;
 import java.util.Arrays;
 
 public class Response implements Serializable {
+    private Integer count;
     private ResponseType type;
     private String errorMessage;
     private UserDTO user;
@@ -17,6 +19,7 @@ public class Response implements Serializable {
     private RegistrationDTO[] registrations;
     private ChallengeDTO[] challenges;
     private Kid kid;
+    private CountDTO[] counts;
 
     public Response(){}
 
@@ -56,6 +59,12 @@ public class Response implements Serializable {
     public void setKid(Kid k){
         this.kid = k;
     }
+    public Integer getCount() {
+        return count;
+    }
+    public void setCount(Integer count) {
+        this.count = count;
+    }
 
     @Override
     public String toString() {
@@ -74,5 +83,12 @@ public class Response implements Serializable {
     }
     public void setChallenges(ChallengeDTO[] challenges) {
         this.challenges = challenges;
+    }
+
+    public CountDTO[] getCounts() {
+        return counts;
+    }
+    public void setCounts(CountDTO[] counts) {
+        this.counts = counts;
     }
 }
