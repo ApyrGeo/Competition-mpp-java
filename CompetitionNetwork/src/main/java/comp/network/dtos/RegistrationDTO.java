@@ -3,45 +3,45 @@ package comp.network.dtos;
 import java.io.Serializable;
 
 public class RegistrationDTO implements Serializable {
-    private Integer kidId;
-    private String kidName;
-    private String kidCNP;
+    private Integer KidId;
+    private String KidName;
+    private String KidCNP;
 
-    private Integer challengeId;
-    private String challengeAgeGroup;
-    private String challengeLength;
+    private Integer ChallengeId;
+    private String ChallengeAgeGroup;
+    private String ChallengeLength;
 
     public RegistrationDTO(Integer kidId, String kidName, String kidCNP, Integer challengeId, String challengeAgeGroup, String challengeLength){
-        this.kidId = kidId;
-        this.kidName = kidName;
-        this.kidCNP = kidCNP;
-        this.challengeId = challengeId;
-        this.challengeAgeGroup = challengeAgeGroup;
-        this.challengeLength = challengeLength;
+        this.KidId = kidId;
+        this.KidName = kidName;
+        this.KidCNP = kidCNP;
+        this.ChallengeId = challengeId;
+        this.ChallengeAgeGroup = challengeAgeGroup;
+        this.ChallengeLength = challengeLength;
     }
 
     public Integer getKidId() {
-        return kidId;
+        return KidId;
     }
 
     public String getKidName(){
-        return this.kidName;
+        return this.KidName;
     }
 
     public String getKidCNP() {
-        return kidCNP;
+        return KidCNP;
     }
 
     public Integer getChallengeId() {
-        return challengeId;
+        return ChallengeId;
     }
 
     public String getChallengeAgeGroup() {
-        return challengeAgeGroup;
+        return ChallengeAgeGroup;
     }
 
     public String getChallengeLength() {
-        return challengeLength;
+        return ChallengeLength;
     }
 
 

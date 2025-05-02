@@ -5,6 +5,9 @@ import comp.model.*;
 import comp.network.dtos.CountDTO;
 import comp.network.dtos.DTOUtils;
 import comp.network.dtos.RegistrationDTO;
+import comp.network.exceptions.NetworkClientException;
+import comp.network.exceptions.ErrorResponseException;
+import comp.network.utils.TextUtils;
 import comp.services.CompetitionException;
 import comp.services.ICompetitionObserver;
 import comp.services.ICompetitionService;
@@ -16,8 +19,6 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.net.Socket;
-import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.BlockingQueue;
@@ -55,7 +56,7 @@ public class CompetitionServicesJsonProxy implements ICompetitionService {
         logger.debug("Received response from server: {}", response.toString());
         if (response.getType() == ResponseType.ERROR) {
             String err = response.getErrorMessage();
-            throw new CompetitionException(err);
+            throw new NetworkClientException(err);
         }
     }
 
@@ -70,19 +71,22 @@ public class CompetitionServicesJsonProxy implements ICompetitionService {
         logger.debug("Response received {}", response.toString());
         if (response.getType() == ResponseType.ERROR){
             String err = response.getErrorMessage();
-            throw new CompetitionException(err);
+            throw new ErrorResponseException(err);
         }
 
     }
 
     @Override
     public List<Registration> getRegistrations(String name, String ageGroup) {
+        logger.debug("Trying to get registrations");
         Request req = JsonProtocolUtils.createGetRegistrationsRequest(name, ageGroup);
+        logger.debug("Request sent {}", req.toString());
         sendRequest(req);
         Response response = readResponse();
+        logger.debug("Response received {}", response.toString());
         if (response.getType() == ResponseType.ERROR){
             String err = response.getErrorMessage();
-            throw new CompetitionException(err);
+            throw new ErrorResponseException(err);
         }
 
         RegistrationDTO[] regs = response.getRegistrations();
@@ -91,14 +95,16 @@ public class CompetitionServicesJsonProxy implements ICompetitionService {
 
     @Override
     public Kid getKid(String name, String CNP){
-        logger.debug("Tentativa luare copil");
+        logger.debug("Trying to get kid: {}, {}", name, CNP);
         Request req = JsonProtocolUtils.createGetKidRequest(new Kid(CNP, name));
+        logger.debug("Request sent {}", req.toString());
         sendRequest(req);
         Response response = readResponse();
+        logger.debug("Response received {}", response.toString());
         logger.debug("Tentativa luare copil cu response {}", response.toString());
         if (response.getType() == ResponseType.ERROR){
             String err = response.getErrorMessage();
-            throw new CompetitionException(err);
+            throw new ErrorResponseException(err);
         }
         return response.getKid();
     }
@@ -106,9 +112,14 @@ public class CompetitionServicesJsonProxy implements ICompetitionService {
     @Override
     public User login(User user, ICompetitionObserver client) {
         initiateConnection();
+        logger.debug("Trying to login user: {}", user.toString());
+        String hashPass = TextUtils.hashPassword(user.getPassword());
+        user.setPassword(hashPass);
         Request req = JsonProtocolUtils.createLoginReguest(user);
+        logger.debug("Request sent {}", req.toString());
         sendRequest(req);
         Response response = readResponse();
+        logger.debug("Response received {}", response.toString());
         if (response.getType() == ResponseType.LOG_IN){
             this.client = client;
             return DTOUtils.getFromDTO(response.getUser());
@@ -116,7 +127,7 @@ public class CompetitionServicesJsonProxy implements ICompetitionService {
         else if (response.getType() == ResponseType.ERROR){
             String err = response.getErrorMessage();
             closeConnection();
-            throw new CompetitionException(err);
+            throw new ErrorResponseException(err);
         }
         else
             return null;
@@ -124,41 +135,45 @@ public class CompetitionServicesJsonProxy implements ICompetitionService {
 
     @Override
     public void logout(User user, ICompetitionObserver client) {
-        logger.debug("Logging out");
+        logger.debug("Trying to logout user: {}", user.toString());
         Request req = JsonProtocolUtils.createLogoutRequest(user);
-
+        logger.debug("Request sent {}", req.toString());
         sendRequest(req);
-        logger.debug("Request sent");
         Response response = readResponse();
-        logger.debug("Response gathered");
+        logger.debug("Response received {}", response.toString());
         closeConnection();
-        logger.debug("Connection closed");
         if (response.getType() == ResponseType.ERROR){
             String err = response.getErrorMessage();
-            throw new CompetitionException(err);
+            throw new ErrorResponseException(err);
         }
     }
 
     @Override
     public List<Challenge> getChallenges() {
+        logger.debug("Trying to get challenges");
         Request req = JsonProtocolUtils.createGetChallengesRequest();
+        logger.debug("Request sent {}", req.toString());
         sendRequest(req);
         Response response = readResponse();
+        logger.debug("Response received {}", response.toString());
         if (response.getType() == ResponseType.ERROR){
             String err = response.getErrorMessage();
-            throw new CompetitionException(err);
+            throw new ErrorResponseException(err);
         }
         return List.of(DTOUtils.getFromDTO(response.getChallenges()));
     }
 
     @Override
     public Integer getNrRegistrations(Kid k){
+        logger.debug("Trying to get nr registrations");
         Request req = JsonProtocolUtils.createGetNrRegsRequest(k);
+        logger.debug("Request sent {}", req.toString());
         sendRequest(req);
         Response response = readResponse();
+        logger.debug("Response received {}", response.toString());
         if (response.getType() == ResponseType.ERROR){
             String err = response.getErrorMessage();
-            throw new CompetitionException(err);
+            throw new ErrorResponseException(err);
         }
         else if (response.getType() == ResponseType.GET_NR_REGS)
             return response.getCount();
@@ -167,24 +182,30 @@ public class CompetitionServicesJsonProxy implements ICompetitionService {
 
     @Override
     public Map<String, Long> getRegistrationCounts() {
+        logger.debug("Trying to get registration counts");
         Request req = JsonProtocolUtils.createGetRegistrationCountsRequest();
+        logger.debug("Request sent {}", req.toString());
         sendRequest(req);
         Response response = readResponse();
+        logger.debug("Response received {}", response.toString());
         if (response.getType() == ResponseType.ERROR){
             String err = response.getErrorMessage();
+            throw new ErrorResponseException(err);
         }
 
         CountDTO[] res = response.getCounts();
-        return DTOUtils.getDTO(res);
+        return DTOUtils.getFromDTO(res);
     }
 
     private void closeConnection() {
+        logger.debug("Trying to close connection");
         finished = true;
         try{
             input.close();
             output.close();
             connection.close();
             client=null;
+            logger.info("Connection closed");
         }catch(IOException e){
             logger.error(e);
             logger.error(e.getMessage());
@@ -197,7 +218,7 @@ public class CompetitionServicesJsonProxy implements ICompetitionService {
             output.println(reqLine);
             output.flush();
         } catch (Exception e) {
-            throw new CompetitionException("Sending error: " + e.getMessage());
+            throw new NetworkClientException("Sending error: " + e.getMessage());
         }
     }
 
@@ -213,6 +234,7 @@ public class CompetitionServicesJsonProxy implements ICompetitionService {
     }
 
     private void initiateConnection() throws CompetitionException {
+        logger.debug("Trying to initiate connection");
         try{
             gsonFormatter = new Gson();
             connection=new Socket(host,port);
@@ -220,6 +242,7 @@ public class CompetitionServicesJsonProxy implements ICompetitionService {
             output.flush();
             input = new BufferedReader(new InputStreamReader(connection.getInputStream()));
             finished = false;
+            logger.info("Connection initiated");
             startReader();
         }catch (IOException e){
             logger.error(e);
@@ -227,17 +250,19 @@ public class CompetitionServicesJsonProxy implements ICompetitionService {
         }
     }
     private void startReader() {
+        logger.debug("Trying to start reader");
         Thread tw = new Thread(new ReaderThread());
         tw.start();
+        logger.info("Reader thread started");
     }
 
     private void handleUpdate(Response response) {
-        if(response.getType() == ResponseType.ADD_REGISTRATION){
+        if(response.getType() == ResponseType.ADDED_REGISTRATION){
             Registration r= DTOUtils.getFromDTO(response.getRegistration());
-            logger.debug("New registration received:{}", r.toString());
+            logger.debug("New registration received: {}", r.toString());
             try{
-                client.addedRegistration(r);
-            }catch(CompetitionException e){
+                client.addedRegistration(DTOUtils.getFromDTO(response.getRegistrations()), DTOUtils.getFromDTO(response.getCounts()));
+            }catch(NetworkClientException e){
                 logger.error(e);
                 logger.error(e.getStackTrace());
             }
@@ -253,6 +278,11 @@ public class CompetitionServicesJsonProxy implements ICompetitionService {
             while(!finished){
                 try{
                     String responseLine = input.readLine();
+                    if (responseLine == null){
+                        logger.debug("Received empty response");
+                        closeConnection();
+                        return;
+                    }
 
                     logger.debug("response received: {}", responseLine);
                     Response response = gsonFormatter.fromJson(responseLine, Response.class);

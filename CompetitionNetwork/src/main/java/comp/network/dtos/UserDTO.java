@@ -3,29 +3,29 @@ package comp.network.dtos;
 import java.io.Serializable;
 
 public class UserDTO implements Serializable {
-    private Integer id;
-    private String username;
-    private String password;
+    private Integer Id;
+    private String Username;
+    private String Password;
 
     public UserDTO(Integer id, String username, String password){
-        this.id = id;
-        this.password = password;
-        this.username = username;
+        this.Id = id;
+        this.Password = password;
+        this.Username = username;
     }
 
     public Integer getId() {
-        return id;
+        return Id;
     }
 
     public String getUsername() {
-        return username;
+        return Username;
     }
 
     public String getPassword() {
-        return password;
+        return Password;
     }
 
     public void setPassword(String s) {
-        this.password = s;
+        this.Password = s;
     }
 }

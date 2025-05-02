@@ -3,33 +3,33 @@ package comp.network.dtos;
 import java.io.Serializable;
 
 public class ChallengeDTO implements Serializable {
-    private Integer id;
-    private String ageGroup;
-    private String length;
+    private Integer Id;
+    private String AgeGroup;
+    private String Length;
 
     public ChallengeDTO(Integer id, String ageGroup, String length) {
-        this.id = id;
-        this.ageGroup = ageGroup;
-        this.length = length;
+        this.Id = id;
+        this.AgeGroup = ageGroup;
+        this.Length = length;
     }
 
     public Integer getId() {
-        return id;
+        return Id;
 
     }
     public void setId(Integer id) {
-        this.id = id;
+        this.Id = id;
     }
     public String getAgeGroup() {
-        return ageGroup;
+        return AgeGroup;
     }
     public void setAgeGroup(String ageGroup) {
-        this.ageGroup = ageGroup;
+        this.AgeGroup = ageGroup;
     }
     public String getLength() {
-        return length;
+        return Length;
     }
     public void setLength(String length) {
-        this.length = length;
+        this.Length = length;
     }
 }

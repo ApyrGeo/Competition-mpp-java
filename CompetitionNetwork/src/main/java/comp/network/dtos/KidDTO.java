@@ -4,20 +4,20 @@ package comp.network.dtos;
 import java.io.Serializable;
 
 public class KidDTO implements Serializable {
-    private Integer id;
-    private String name;
+    private Integer Id;
+    private String Name;
     private String CNP;
     public KidDTO(Integer id, String name, String CNP) {
-        this.id = id;
-        this.name = name;
+        this.Id = id;
+        this.Name = name;
         this.CNP = CNP;
     }
     public Integer getId() {
-        return id;
+        return Id;
     }
 
     public String getName() {
-        return name;
+        return Name;
     }
 
     public String getCNP() {

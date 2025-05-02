@@ -20,6 +20,7 @@ import org.apache.logging.log4j.Logger;
 
 
 import java.net.URL;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.ResourceBundle;
@@ -56,11 +57,11 @@ public class MainMenuController implements Initializable, ICompetitionObserver {
         });
 
         searchField.addEventHandler(javafx.scene.input.KeyEvent.KEY_RELEASED, _ -> {
-            refreshRegistrationsTable();
+            refreshRegistrationsTable(null);
         });
 
         ageComboBox.setOnAction(event -> {
-            refreshRegistrationsTable();
+            refreshRegistrationsTable(null);
         });
     }
 
@@ -83,7 +84,7 @@ public class MainMenuController implements Initializable, ICompetitionObserver {
 
         countsTable.getColumns().setAll(nameColumn, countColumn);
 
-        refreshCountsTable();
+        refreshCountsTable(null);
     }
 
     private void initRegistrationTable() {
@@ -101,15 +102,21 @@ public class MainMenuController implements Initializable, ICompetitionObserver {
 
         registrationTable.getColumns().setAll(nameColumn, cnpColumn, challengeColumn, ageGroup, length);
 
-        refreshRegistrationsTable();
+        refreshRegistrationsTable(null);
     }
-    private void refreshCountsTable() {
-        Map<String, Long> registrationCounts = server.getRegistrationCounts();
+    private void refreshCountsTable(Map<String, Long> counts) {
+        Map<String, Long> registrationCounts = counts == null ? server.getRegistrationCounts() : counts;
         ObservableList<Map.Entry<String, Long>> items = FXCollections.observableArrayList(registrationCounts.entrySet());
         countsTable.setItems(items);
     }
-    private void refreshRegistrationsTable() {
+    private void refreshRegistrationsTable(Registration[] regs) {
+
         List<Registration> registrations = null;
+        if(regs != null){
+            registrations = Arrays.stream(regs).toList();
+            registrationTable.setItems(FXCollections.observableArrayList(registrations));
+            return;
+        }
 
         if(searchField.getText().isEmpty() && ageComboBox.getValue() == "-") {
             registrations = server.getRegistrations(null, null);
@@ -174,9 +181,6 @@ public class MainMenuController implements Initializable, ICompetitionObserver {
                 }
             });
         }
-        refreshCountsTable();
-        refreshRegistrationsTable();
-
     }
 
 
@@ -216,10 +220,10 @@ public class MainMenuController implements Initializable, ICompetitionObserver {
     }
 
     @Override
-    public void addedRegistration(Registration registration) {
+    public void addedRegistration(Registration[] registrations, Map<String, Long> counts) {
         Platform.runLater(() -> {
-            refreshRegistrationsTable();
-            refreshCountsTable();
+            refreshRegistrationsTable(registrations);
+            refreshCountsTable(counts);
         });
     }
 

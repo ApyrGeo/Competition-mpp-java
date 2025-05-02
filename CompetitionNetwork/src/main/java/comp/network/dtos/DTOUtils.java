@@ -16,13 +16,13 @@ public class DTOUtils {
         u.setId(id);
         return u;
     }
-    public static UserDTO getDTO(User user){
+    public static UserDTO getFromDTO(User user){
         Integer id = user.getId();
         String name = user.getName();
         String password = user.getPassword();
         return new UserDTO(id, name, password);
     }
-    public static RegistrationDTO getDTO(Registration registration){
+    public static RegistrationDTO getFromDTO(Registration registration){
         Integer kidId = registration.getKid().getId();
         String kidName = registration.getKid().getName();
         String kidCNP = registration.getKid().getCNP();
@@ -53,10 +53,10 @@ public class DTOUtils {
         }
         return registrations;
     }
-    public static RegistrationDTO[] getDTO(Registration[] registrations){
+    public static RegistrationDTO[] getFromDTO(Registration[] registrations){
         RegistrationDTO[] rdtos = new RegistrationDTO[registrations.length];
         for(int i = 0; i < registrations.length; i++){
-            rdtos[i] = getDTO(registrations[i]);
+            rdtos[i] = getFromDTO(registrations[i]);
         }
         return rdtos;
     }
@@ -70,7 +70,7 @@ public class DTOUtils {
         return k;
     }
 
-    public static KidDTO getDTO(Kid kid){
+    public static KidDTO getFromDTO(Kid kid){
         Integer id = null;
         if(kid.getId() != null)
             id = kid.getId();
@@ -79,7 +79,7 @@ public class DTOUtils {
         return new KidDTO(id,name,cnp);
     }
 
-    public static ChallengeDTO getDTO(Challenge challenge){
+    public static ChallengeDTO getFromDTO(Challenge challenge){
         Integer id = challenge.getId();
         String ageGroup = String.valueOf(challenge.getAgeGroup());
         String length = String.valueOf(challenge.getChallengeLength());
@@ -95,10 +95,10 @@ public class DTOUtils {
         return challenge;
     }
 
-    public static ChallengeDTO[] getDTO(Challenge[] challenges){
+    public static ChallengeDTO[] getFromDTO(Challenge[] challenges){
         ChallengeDTO[] rdtos = new ChallengeDTO[challenges.length];
         for(int i = 0; i < challenges.length; i++){
-            rdtos[i] = getDTO(challenges[i]);
+            rdtos[i] = getFromDTO(challenges[i]);
         }
         return rdtos;
     }
@@ -111,7 +111,7 @@ public class DTOUtils {
         return rdto;
     }
 
-    public static CountDTO[] getDTO(Map<String, Long> counts){
+    public static CountDTO[] getFromDTO(Map<String, Long> counts){
         CountDTO[] rdtos = new CountDTO[counts.size()];
         int i = 0;
         for (Map.Entry<String, Long> entry : counts.entrySet()){
@@ -121,7 +121,7 @@ public class DTOUtils {
         return rdtos;
     }
 
-    public static Map<String, Long> getDTO(CountDTO[] rdtos){
+    public static Map<String, Long> getFromDTO(CountDTO[] rdtos){
         Map<String, Long> counts = new HashMap<>();
         for(int i = 0; i < rdtos.length; i++){
             counts.put(rdtos[i].getName(), rdtos[i].getCount());

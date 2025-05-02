@@ -3,26 +3,26 @@ package comp.network.dtos;
 import java.io.Serializable;
 
 public class CountDTO implements Serializable {
-    private String name;
-    private Long count;
+    private String Name;
+    private Long Count;
 
     public CountDTO(String name, Long count) {
-        this.name = name;
-        this.count = count;
+        this.Name = name;
+        this.Count = count;
     }
     public String getName() {
-        return name;
+        return Name;
 
     }
     public void setName(String name) {
-        this.name = name;
+        this.Name = name;
     }
     public Long getCount() {
-        return count;
+        return Count;
 
     }
     public void setCount(Long count) {
-        this.count = count;
+        this.Count = count;
     }
 
 }

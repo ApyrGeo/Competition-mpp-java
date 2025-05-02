@@ -1,13 +1,13 @@
 package comp.model;
 
 public class Entity <T>{
-    private T id;
+    private T Id;
 
     public void setId(T id) {
-        this.id = id;
+        this.Id = id;
     }
 
     public T getId() {
-        return id;
+        return Id;
     }
 }

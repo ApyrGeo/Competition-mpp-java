@@ -1,27 +1,27 @@
 package comp.model;
 
 public class Registration extends Entity<Pair<Integer, Integer>> {
-    private Challenge challenge;
-    private Kid kid;
+    private Challenge Challenge;
+    private Kid Kid;
 
     public Registration(Challenge challenge, Kid kid) {
-        this.challenge = challenge;
-        this.kid = kid;
+        this.Challenge = challenge;
+        this.Kid = kid;
     }
 
     public Challenge getChallenge() {
-        return challenge;
+        return Challenge;
     }
 
     public Kid getKid() {
-        return kid;
+        return Kid;
     }
 
     @Override
     public String toString() {
         return "Registration{" +
-                "challenge=" + challenge +
-                ", kid=" + kid +
+                "challenge=" + Challenge +
+                ", kid=" + Kid +
                 '}';
     }
 }

@@ -11,84 +11,84 @@ import java.io.Serializable;
 import java.util.Arrays;
 
 public class Response implements Serializable {
-    private Integer count;
-    private ResponseType type;
-    private String errorMessage;
-    private UserDTO user;
-    private RegistrationDTO registration;
-    private RegistrationDTO[] registrations;
-    private ChallengeDTO[] challenges;
-    private Kid kid;
-    private CountDTO[] counts;
+    private Integer Count;
+    private ResponseType Type;
+    private String ErrorMessage;
+    private UserDTO User;
+    private RegistrationDTO Registration;
+    private RegistrationDTO[] Registrations;
+    private ChallengeDTO[] Challenges;
+    private Kid Kid;
+    private CountDTO[] Counts;
 
     public Response(){}
 
     public ResponseType getType() {
-        return type;
+        return Type;
     }
     public void setType(ResponseType type) {
-        this.type = type;
+        this.Type = type;
     }
     public String getErrorMessage() {
-        return errorMessage;
+        return ErrorMessage;
     }
     public void setErrorMessage(String errorMessage) {
-        this.errorMessage = errorMessage;
+        this.ErrorMessage = errorMessage;
     }
     public UserDTO getUser() {
-        return user;
+        return User;
     }
     public void setUser(UserDTO user) {
-        this.user = user;
+        this.User = user;
     }
     public RegistrationDTO getRegistration() {
-        return registration;
+        return Registration;
     }
     public void setRegistration(RegistrationDTO registration) {
-        this.registration = registration;
+        this.Registration = registration;
     }
     public RegistrationDTO[] getRegistrations() {
-        return registrations;
+        return Registrations;
     }
     public void setRegistrations(RegistrationDTO[] registrations) {
-        this.registrations = registrations;
+        this.Registrations = registrations;
     }
     public Kid getKid() {
-        return kid;
+        return Kid;
     }
     public void setKid(Kid k){
-        this.kid = k;
+        this.Kid = k;
     }
     public Integer getCount() {
-        return count;
+        return Count;
     }
     public void setCount(Integer count) {
-        this.count = count;
+        this.Count = count;
     }
 
     @Override
     public String toString() {
         return "Response{" +
-                "type=" + type +
-                ", user=" + user +
-                ", registration=" + registration +
-                ", registrationss=" + Arrays.toString(registrations) +
-                ", errors=" + errorMessage +
+                "type=" + Type +
+                ", user=" + User +
+                ", registration=" + Registration +
+                ", registrationss=" + Arrays.toString(Registrations) +
+                ", errors=" + ErrorMessage +
                 '}';
     }
 
 
     public ChallengeDTO[] getChallenges() {
-        return challenges;
+        return Challenges;
     }
     public void setChallenges(ChallengeDTO[] challenges) {
-        this.challenges = challenges;
+        this.Challenges = challenges;
     }
 
     public CountDTO[] getCounts() {
-        return counts;
+        return Counts;
     }
     public void setCounts(CountDTO[] counts) {
-        this.counts = counts;
+        this.Counts = counts;
     }
 }

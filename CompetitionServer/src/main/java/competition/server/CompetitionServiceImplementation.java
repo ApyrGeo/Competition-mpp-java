@@ -1,6 +1,9 @@
 package competition.server;
 
 import comp.model.*;
+import comp.network.exceptions.FailedAuthentificationException;
+import comp.network.exceptions.NetworkServerException;
+import comp.network.exceptions.NoEntityFoundException;
 import comp.persistance.ChallengeRepository;
 import comp.persistance.RegistrationRepository;
 import comp.persistance.UserRepository;
@@ -48,7 +51,7 @@ public class CompetitionServiceImplementation implements ICompetitionService {
         Kid k = kidRepository.findKidByNameAndCNP(name, CNP);
         logger.debug("Finding kid with name {} and CNP {}", name, CNP);
         if (k == null)
-            throw new CompetitionException("No kid found");
+            throw new NoEntityFoundException("No kid found");
         return k;
     }
 
@@ -61,7 +64,7 @@ public class CompetitionServiceImplementation implements ICompetitionService {
     @Override
     public void addRegistration(Registration registration) {
         registrationRepository.add(registration);
-        notifyAddedRegistration(registration);
+        notifyAddedRegistration(getRegistrations(null, null).toArray(new Registration[0]), getRegistrationCounts());
     }
 
     @Override
@@ -70,13 +73,13 @@ public class CompetitionServiceImplementation implements ICompetitionService {
                 .count();
     }
 
-    private void notifyAddedRegistration(Registration registration) {
+    private void notifyAddedRegistration(Registration[] registrations, Map<String, Long> counts) {
         ExecutorService executor = Executors.newFixedThreadPool(defaultThreadsNo);
         for (ICompetitionObserver loggedClient : loggedClients.values()) {
             executor.execute(() -> {
                 try{
                     logger.debug("Trying to notify client {}", loggedClient);
-                    loggedClient.addedRegistration(registration);
+                    loggedClient.addedRegistration(registrations, counts);
                 } catch (CompetitionException e) {
                     logger.error("Error notifying client {} {}", loggedClient, e);
                 }
@@ -114,20 +117,22 @@ public class CompetitionServiceImplementation implements ICompetitionService {
         User user2 = userRepository.findByUsernameAndPassword(user.getName(), user.getPassword());
         if(user2 != null){
             if(loggedClients.get(user2.getId()) != null)
-                throw new CompetitionException("User already logged in");
+                throw new NetworkServerException("User already logged in");
             loggedClients.put(user2.getId(), client);
+            logger.debug("User {} logged in", user2);
             return user2;
         }
         else{
-            throw new CompetitionException("Authentication failed");
+            throw new FailedAuthentificationException("Authentication failed");
         }
     }
 
     @Override
     public void logout(User user, ICompetitionObserver client) throws CompetitionException {
         ICompetitionObserver localClient = loggedClients.remove(user.getId());
+        logger.debug("User {} logged out", user);
         if (localClient == null){
-            throw new CompetitionException("User is not logged in");
+            throw new FailedAuthentificationException("User is not logged in");
         }
     }
 

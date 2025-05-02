@@ -6,6 +6,7 @@ import comp.network.dtos.DTOUtils;
 import comp.network.dtos.KidDTO;
 import comp.network.dtos.RegistrationDTO;
 import comp.network.dtos.UserDTO;
+import comp.network.exceptions.NetworkServerException;
 import comp.network.utils.TextUtils;
 import comp.services.CompetitionException;
 import comp.services.ICompetitionObserver;
@@ -82,13 +83,13 @@ public class CompetitionClientJsonWorker implements Runnable, ICompetitionObserv
     }
 
     @Override
-    public void addedRegistration(Registration registration) throws CompetitionException {
-        Response resp = JsonProtocolUtils.createNewRegistrationResponse(registration);
-        logger.debug("New registration received:{}", registration);
+    public void addedRegistration(Registration[] registrations, Map<String, Long> counts) throws CompetitionException {
+        Response resp = JsonProtocolUtils.createAddedRegistrationResponse(registrations, counts);
+        logger.debug("New registration received:{}");
         try {
             sendResponse(resp);
         }catch(IOException e){
-            throw new CompetitionException("Sending error: " + e.getMessage());
+            throw new NetworkServerException("Sending error: " + e.getMessage());
         }
     }
 
@@ -105,14 +106,14 @@ public class CompetitionClientJsonWorker implements Runnable, ICompetitionObserv
 
     private Response handleRequest(Request request) {
         switch(request.getType()){
-            case LOGIN:{
+            case LOG_IN:{
                 logger.debug("Received login request: {}", request.getUser());
                 UserDTO udto = request.getUser();
-                udto.setPassword(TextUtils.hashPassword(udto.getPassword()));
+                //udto.setPassword(TextUtils.hashPassword(udto.getPassword()));
                 try{
                     User user = server.login(DTOUtils.getFromDTO(udto), this);
                     return JsonProtocolUtils.createLoginResponse(user);
-                }catch (CompetitionException ex){
+                }catch (NetworkServerException ex){
                     connected=false;
                     return JsonProtocolUtils.createErrorResponse(ex.getMessage());
                 }
@@ -124,7 +125,7 @@ public class CompetitionClientJsonWorker implements Runnable, ICompetitionObserv
                 try{
                     server.addRegistration(registration);
                     return okResponse;
-                } catch (CompetitionException ex){
+                } catch (NetworkServerException ex){
                     //connected=false;
                     return JsonProtocolUtils.createErrorResponse(ex.getMessage());
                 }
@@ -136,7 +137,7 @@ public class CompetitionClientJsonWorker implements Runnable, ICompetitionObserv
                 try{
                     server.addKid(k);
                     return okResponse;
-                }catch (CompetitionException ex){
+                }catch (NetworkServerException ex){
                     connected=false;
                     return JsonProtocolUtils.createErrorResponse(ex.getMessage());
                 }
@@ -148,7 +149,7 @@ public class CompetitionClientJsonWorker implements Runnable, ICompetitionObserv
                 try{
                     Registration[] registrations = server.getRegistrations(name, ageGroup).toArray(new Registration[0]);
                     return JsonProtocolUtils.createGetRegistrationsResponse(registrations);
-                }catch (CompetitionException ex){
+                }catch (NetworkServerException ex){
                     //connected=false;
                     return JsonProtocolUtils.createErrorResponse(ex.getMessage());
                 }
@@ -158,7 +159,7 @@ public class CompetitionClientJsonWorker implements Runnable, ICompetitionObserv
                 try{
                     Challenge[] challenges = server.getChallenges().toArray(new Challenge[0]);
                     return JsonProtocolUtils.createGetChallengesResponse(challenges);
-                } catch (CompetitionException ex){
+                } catch (NetworkServerException ex){
                     //connected=false;
                     return JsonProtocolUtils.createErrorResponse(ex.getMessage());
                 }
@@ -171,12 +172,12 @@ public class CompetitionClientJsonWorker implements Runnable, ICompetitionObserv
                     Kid kid = server.getKid(name, CNP);
 
                     return JsonProtocolUtils.createGetKidResponse(kid);
-                } catch (CompetitionException ex){
+                } catch (NetworkServerException ex){
                     //connected=false;
                     return JsonProtocolUtils.createErrorResponse(ex.getMessage());
                 }
             }
-            case LOGOUT:{
+            case LOG_OUT:{
                 logger.debug("Logout request {}", request.getUser());
                 UserDTO udto=request.getUser();
                 User user=DTOUtils.getFromDTO(udto);
@@ -184,7 +185,7 @@ public class CompetitionClientJsonWorker implements Runnable, ICompetitionObserv
                     server.logout(user, this);
                     connected=false;
                     return okResponse;
-                } catch (CompetitionException e) {
+                } catch (NetworkServerException e) {
                     return JsonProtocolUtils.createErrorResponse(e.getMessage());
                 }
             }
@@ -194,7 +195,7 @@ public class CompetitionClientJsonWorker implements Runnable, ICompetitionObserv
                 try{
                     Integer count =  server.getNrRegistrations(kid);
                     return JsonProtocolUtils.createGetNrRegsResponse(count);
-                } catch (CompetitionException ex){
+                } catch (NetworkServerException ex){
                     //connected=false;
                     return JsonProtocolUtils.createErrorResponse(ex.getMessage());
                 }
@@ -204,7 +205,7 @@ public class CompetitionClientJsonWorker implements Runnable, ICompetitionObserv
                 try{
                     Map<String, Long> counts = server.getRegistrationCounts();
                     return JsonProtocolUtils.createGetRegistrationCountsResponse(counts);
-                }catch (CompetitionException ex){
+                }catch (NetworkServerException ex){
                     return JsonProtocolUtils.createErrorResponse(ex.getMessage());
                 }
             }

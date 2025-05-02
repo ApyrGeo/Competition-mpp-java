@@ -7,73 +7,73 @@ import comp.network.dtos.UserDTO;
 import java.util.Arrays;
 
 public class Request {
-    private RequestType type;
-    private UserDTO user;
-    private RegistrationDTO registration;
-    private RegistrationDTO[] registrations;
-    private KidDTO kid;
-    private String name;
-    private String ageGroup;
+    private RequestType Type;
+    private UserDTO User;
+    private RegistrationDTO Registration;
+    private RegistrationDTO[] Registrations;
+    private KidDTO Kid;
+    private String Name;
+    private String AgeGroup;
 
     public Request(){}
     public RequestType getType() {
-        return type;
+        return Type;
     }
     public void setType(RequestType type) {
-        this.type = type;
+        this.Type = type;
     }
 
     public UserDTO getUser() {
-        return user;
+        return User;
     }
     public void setUser(UserDTO user) {
-        this.user = user;
+        this.User = user;
     }
     public RegistrationDTO getRegistration() {
-        return registration;
+        return Registration;
     }
     public void setRegistration(RegistrationDTO registration) {
-        this.registration = registration;
+        this.Registration = registration;
     }
     public RegistrationDTO[] getRegistrations() {
-        return registrations;
+        return Registrations;
     }
     public void setRegistrations(RegistrationDTO[] registrations) {
-        this.registrations = registrations;
+        this.Registrations = registrations;
     }
 
     public KidDTO getKid(){
-        return kid;
+        return Kid;
     }
 
     public void setKid(KidDTO kid){
-        this.kid = kid;
+        this.Kid = kid;
     }
 
 
     @Override
     public String toString() {
         return "Request{" +
-                "type=" + type +
-                ", user=" + user +
-                ", registration=" + registration +
-                ", registrations=" + Arrays.toString(registrations) +
-                ", kid=" + kid+
+                "type=" + Type +
+                ", user=" + User +
+                ", registration=" + Registration +
+                ", registrations=" + Arrays.toString(Registrations) +
+                ", kid=" + Kid+
                 '}';
     }
 
     public String getName(){
-        return name;
+        return Name;
     }
     public void setName(String name) {
-        this.name = name;
+        this.Name = name;
     }
 
     public String getAgeGroup() {
-        return ageGroup;
+        return AgeGroup;
     }
 
     public void setAgeGroup(String ageGroup) {
-        this.ageGroup = ageGroup;
+        this.AgeGroup = ageGroup;
     }
 }

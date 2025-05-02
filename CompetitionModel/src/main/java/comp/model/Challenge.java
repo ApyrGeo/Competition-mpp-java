@@ -1,27 +1,28 @@
 package comp.model;
 
 public class Challenge extends Entity<Integer> {
-    private AgeGroup ageGroup;
-    private ChallengeLength challengeLength;
+
+    private AgeGroup AgeGroup;
+    private ChallengeLength ChallengeLength;
 
     public Challenge(AgeGroup ageGroup, ChallengeLength challengeLength) {
-        this.ageGroup = ageGroup;
-        this.challengeLength = challengeLength;
+        this.AgeGroup = ageGroup;
+        this.ChallengeLength = challengeLength;
     }
     public AgeGroup getAgeGroup() {
-        return ageGroup;
+        return AgeGroup;
     }
 
     public ChallengeLength getChallengeLength() {
-        return challengeLength;
+        return ChallengeLength;
     }
 
     @Override
     public String toString() {
         return "Challenge{" +
                 "id=" + getId() +
-                ", ageGroup=" + ageGroup +
-                ", challengeLength=" + challengeLength +
+                ", ageGroup=" + AgeGroup +
+                ", challengeLength=" + ChallengeLength +
                 '}';
     }
 }
