@@ -1,3 +1,4 @@
+import comp.network.protobuff.GRPCService;
 import comp.network.servers.AbstractServer;
 import comp.network.servers.JsonServer;
 import comp.network.servers.ProtoServer;
@@ -12,6 +13,8 @@ import comp.persistance.RegistrationRepository;
 import comp.persistance.UserRepository;
 import comp.services.ICompetitionService;
 import competition.server.CompetitionServiceImplementation;
+import io.grpc.Grpc;
+import io.grpc.InsecureServerCredentials;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -23,7 +26,7 @@ public class StartJsonServer {
     public static int defaultPort = 55555;
     private static Logger logger = LogManager.getLogger(StartJsonServer.class);
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws IOException, InterruptedException {
         Properties serverProps = new Properties();
         try{
             serverProps.load(StartJsonServer.class.getResourceAsStream("/competitionserver.properties"));
@@ -50,12 +53,20 @@ public class StartJsonServer {
         }
         logger.debug("Competition server port: {}", competitionServerPort);
         //AbstractServer server = new JsonServer(competitionServerPort, service);
-        AbstractServer server = new ProtoServer(competitionServerPort, service);
-        try{
-            server.start();
-        }
-        catch (ServerException e) {
-            logger.error("Cannot start competition server: {}", e.getMessage());
-        }
+//        AbstractServer server = new ProtoServer(competitionServerPort, service);
+//        try{
+//            server.start();
+//        }
+//        catch (ServerException e) {
+//            logger.error("Cannot start competition server: {}", e.getMessage());
+//        }
+
+        //var server = new GRPCService(service);
+        var server = Grpc.newServerBuilderForPort(competitionServerPort, InsecureServerCredentials.create())
+                .addService(new GRPCService(service))
+                .build();
+
+        server.start();
+        server.awaitTermination();
     }
 }

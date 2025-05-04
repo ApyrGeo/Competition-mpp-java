@@ -1,8 +1,9 @@
 package comp.network.exceptions;
 
-import java.util.concurrent.CompletionException;
+import comp.services.CompetitionException;
 
-public class NetworkServerException extends CompletionException {
+
+public class NetworkServerException extends CompetitionException {
     public NetworkServerException(String message) {
         super(message);
     }
