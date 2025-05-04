@@ -40,4 +40,10 @@
 > - DTOs for sending data
 > - Concurrent server
 
-> Implemented all IService methods 
+> Implemented all IService methods
+
+### Task 5.1 (master branch)
+
+> Modified Domain Entity\`s names to match other language\`s for functional Json transport (this also included enums).
+
+> Modified AddedRegistration "event" logic to match other language`s. 
