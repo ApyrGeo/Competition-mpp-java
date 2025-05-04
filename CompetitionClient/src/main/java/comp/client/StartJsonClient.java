@@ -3,6 +3,7 @@ package comp.client;
 import comp.client.controllers.LoginController;
 import comp.client.controllers.MainMenuController;
 import comp.network.jsonprotocol.CompetitionServicesJsonProxy;
+import comp.network.protobuff.ProtoCompetitionProxy;
 import comp.services.ICompetitionService;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -51,7 +52,9 @@ public class StartJsonClient extends Application {
         logger.info("Using server IP {}", serverIP);
         logger.info("Using server port {}", serverPort);
 
-        ICompetitionService server = new CompetitionServicesJsonProxy(serverIP, serverPort);
+
+        //ICompetitionService server = new CompetitionServicesJsonProxy(serverIP, serverPort);
+        ICompetitionService server = new ProtoCompetitionProxy(serverIP, serverPort);
 
         FXMLLoader loader = new FXMLLoader(
                 getClass().getClassLoader().getResource("login.fxml")

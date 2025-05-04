@@ -1,5 +1,6 @@
 import comp.network.servers.AbstractServer;
 import comp.network.servers.JsonServer;
+import comp.network.servers.ProtoServer;
 import comp.network.servers.ServerException;
 import comp.persistance.ChallengeRepository;
 import comp.persistance.DB.ChallengeDBRepository;
@@ -48,7 +49,8 @@ public class StartJsonServer {
             logger.debug("Using default port {}", defaultPort);
         }
         logger.debug("Competition server port: {}", competitionServerPort);
-        AbstractServer server = new JsonServer(competitionServerPort, service);
+        //AbstractServer server = new JsonServer(competitionServerPort, service);
+        AbstractServer server = new ProtoServer(competitionServerPort, service);
         try{
             server.start();
         }

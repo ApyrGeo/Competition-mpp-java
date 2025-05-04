@@ -1,6 +1,7 @@
 package comp.network.servers;
 
 import comp.network.jsonprotocol.CompetitionClientJsonWorker;
+import comp.network.protobuff.ProtoCompetitionWorker;
 import comp.services.ICompetitionService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -19,7 +20,7 @@ public class JsonServer extends AbstractConcurrentServer{
 
     @Override
     protected Thread createWorker(Socket client) {
-        CompetitionClientJsonWorker worker = new CompetitionClientJsonWorker(server, client);
+        ProtoCompetitionWorker worker = new ProtoCompetitionWorker(server, client);
         return new Thread(worker);
     }
 }

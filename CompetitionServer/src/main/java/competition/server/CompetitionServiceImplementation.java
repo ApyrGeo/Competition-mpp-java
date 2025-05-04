@@ -17,6 +17,7 @@ import org.apache.logging.log4j.Logger;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -64,7 +65,7 @@ public class CompetitionServiceImplementation implements ICompetitionService {
     @Override
     public void addRegistration(Registration registration) {
         registrationRepository.add(registration);
-        notifyAddedRegistration(getRegistrations(null, null).toArray(new Registration[0]), getRegistrationCounts());
+        notifyAddedRegistration(getRegistrations("", "").toArray(new Registration[0]), getRegistrationCounts());
     }
 
     @Override
@@ -93,11 +94,11 @@ public class CompetitionServiceImplementation implements ICompetitionService {
     public List<Registration> getRegistrations(String name, String ageGroup) {
         Iterable<Registration> registrations = null;
 
-        if(name == null && ageGroup == null)
+        if(Objects.equals(name, "") && Objects.equals(ageGroup, ""))
             registrations = registrationRepository.getAll();
-        else if (name == null && ageGroup != null)
+        else if (Objects.equals(name, "") && !Objects.equals(ageGroup, ""))
             registrations = registrationRepository.getRegistrationsByAgeGroup(AgeGroup.valueOf(ageGroup));
-        else if (name != null && ageGroup == null)
+        else if (!Objects.equals(name, "") && Objects.equals(ageGroup, ""))
             registrations = registrationRepository.getRegistrationsLikeKidName(name);
         else
             registrations = registrationRepository.getRegistrationsByAgeGroupAndLikeName(name, AgeGroup.valueOf(ageGroup));

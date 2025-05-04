@@ -160,7 +160,7 @@ public class CompetitionServicesJsonProxy implements ICompetitionService {
             String err = response.getErrorMessage();
             throw new ErrorResponseException(err);
         }
-        return List.of(DTOUtils.getFromDTO(response.getChallenges()));
+        return List.of(DTOUtils.getDTO(response.getChallenges()));
     }
 
     @Override
@@ -270,7 +270,7 @@ public class CompetitionServicesJsonProxy implements ICompetitionService {
     }
 
     private boolean isUpdate(Response response) {
-        return response.getType() == ResponseType.ADD_REGISTRATION;
+        return response.getType() == ResponseType.ADDED_REGISTRATION;
     }
 
     private class ReaderThread implements Runnable {

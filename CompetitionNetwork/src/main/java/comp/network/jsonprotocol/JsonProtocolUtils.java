@@ -23,20 +23,20 @@ public class JsonProtocolUtils {
     public static Response createGetRegistrationsResponse(Registration[] registrations) {
         Response response = new Response();
         response.setType(ResponseType.GET_REGISTRATIONS);
-        response.setRegistrations(DTOUtils.getFromDTO(registrations));
+        response.setRegistrations(DTOUtils.getDTO(registrations));
         return response;
     }
     public static Response createNewRegistrationResponse(Registration registration) {
         Response response = new Response();
         response.setType(ResponseType.ADD_REGISTRATION);
-        response.setRegistration(DTOUtils.getFromDTO(registration));
+        response.setRegistration(DTOUtils.getDTO(registration));
         return response;
     }
 
     public static Request createLoginReguest(User user){
         Request request = new Request();
         request.setType(RequestType.LOG_IN);
-        request.setUser(DTOUtils.getFromDTO(user));
+        request.setUser(DTOUtils.getDTO(user));
         return request;
     }
 
@@ -53,7 +53,7 @@ public class JsonProtocolUtils {
     public static Request createAddRegistrationRequest(Registration registration) {
         Request request = new Request();
         request.setType(RequestType.ADD_REGISTRATION);
-        request.setRegistration(DTOUtils.getFromDTO(registration));
+        request.setRegistration(DTOUtils.getDTO(registration));
         return request;
     }
 
@@ -67,7 +67,7 @@ public class JsonProtocolUtils {
     public static Request createLogoutRequest(User user) {
         Request request = new Request();
         request.setType(RequestType.LOG_OUT);
-        request.setUser(DTOUtils.getFromDTO(user));
+        request.setUser(DTOUtils.getDTO(user));
         return request;
     }
 
@@ -87,7 +87,7 @@ public class JsonProtocolUtils {
 
     public static Response createLoginResponse(User user) {
         Response response = new Response();
-        response.setUser(DTOUtils.getFromDTO(user));
+        response.setUser(DTOUtils.getDTO(user));
         response.setType(ResponseType.LOG_IN);
         return response;
     }
@@ -101,7 +101,7 @@ public class JsonProtocolUtils {
     public static Response createGetChallengesResponse(Challenge[] challenges) {
         Response response = new Response();
         response.setType(ResponseType.GET_CHALLENGES);
-        response.setChallenges(DTOUtils.getFromDTO(challenges));
+        response.setChallenges(DTOUtils.getDTO(challenges));
         return response;
     }
 
@@ -128,15 +128,15 @@ public class JsonProtocolUtils {
     public static Response createGetRegistrationCountsResponse(Map<String, Long> counts) {
         Response response = new Response();
         response.setType(ResponseType.GET_REG_COUNTS);
-        response.setCounts(DTOUtils.getFromDTO(counts));
+        response.setCounts(DTOUtils.getDTO(counts));
         return response;
     }
 
     public static Response createAddedRegistrationResponse(Registration[] registrations, Map<String, Long> counts) {
         Response response = new Response();
         response.setType(ResponseType.ADDED_REGISTRATION);
-        response.setRegistrations(DTOUtils.getFromDTO(registrations));
-        response.setCounts(DTOUtils.getFromDTO(counts));
+        response.setRegistrations(DTOUtils.getDTO(registrations));
+        response.setCounts(DTOUtils.getDTO(counts));
         return response;
     }
 }

@@ -26,3 +26,4 @@ public class CountDTO implements Serializable {
     }
 
 }
+//protoc --proto_path=. --java_out=../Project_Java/CompetitionNetwork/src/main/java/comp/network/protobuff ./CompetitionProtocol.proto

@@ -16,13 +16,13 @@ public class DTOUtils {
         u.setId(id);
         return u;
     }
-    public static UserDTO getFromDTO(User user){
+    public static UserDTO getDTO(User user){
         Integer id = user.getId();
         String name = user.getName();
         String password = user.getPassword();
         return new UserDTO(id, name, password);
     }
-    public static RegistrationDTO getFromDTO(Registration registration){
+    public static RegistrationDTO getDTO(Registration registration){
         Integer kidId = registration.getKid().getId();
         String kidName = registration.getKid().getName();
         String kidCNP = registration.getKid().getCNP();
@@ -53,10 +53,10 @@ public class DTOUtils {
         }
         return registrations;
     }
-    public static RegistrationDTO[] getFromDTO(Registration[] registrations){
+    public static RegistrationDTO[] getDTO(Registration[] registrations){
         RegistrationDTO[] rdtos = new RegistrationDTO[registrations.length];
         for(int i = 0; i < registrations.length; i++){
-            rdtos[i] = getFromDTO(registrations[i]);
+            rdtos[i] = getDTO(registrations[i]);
         }
         return rdtos;
     }
@@ -95,7 +95,7 @@ public class DTOUtils {
         return challenge;
     }
 
-    public static ChallengeDTO[] getFromDTO(Challenge[] challenges){
+    public static ChallengeDTO[] getDTO(Challenge[] challenges){
         ChallengeDTO[] rdtos = new ChallengeDTO[challenges.length];
         for(int i = 0; i < challenges.length; i++){
             rdtos[i] = getFromDTO(challenges[i]);
@@ -103,7 +103,7 @@ public class DTOUtils {
         return rdtos;
     }
 
-    public static Challenge[] getFromDTO(ChallengeDTO[] rdtos){
+    public static Challenge[] getDTO(ChallengeDTO[] rdtos){
         Challenge[] rdto = new Challenge[rdtos.length];
         for(int i = 0; i < rdtos.length; i++){
             rdto[i] = getFromDTO(rdtos[i]);
@@ -111,7 +111,7 @@ public class DTOUtils {
         return rdto;
     }
 
-    public static CountDTO[] getFromDTO(Map<String, Long> counts){
+    public static CountDTO[] getDTO(Map<String, Long> counts){
         CountDTO[] rdtos = new CountDTO[counts.size()];
         int i = 0;
         for (Map.Entry<String, Long> entry : counts.entrySet()){

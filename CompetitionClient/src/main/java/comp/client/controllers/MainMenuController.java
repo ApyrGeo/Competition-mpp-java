@@ -119,15 +119,15 @@ public class MainMenuController implements Initializable, ICompetitionObserver {
         }
 
         if(searchField.getText().isEmpty() && ageComboBox.getValue() == "-") {
-            registrations = server.getRegistrations(null, null);
+            registrations = server.getRegistrations("", "");
         }
 
         else if (ageComboBox.getValue() == "-" && !searchField.getText().isEmpty()) {
-            registrations = server.getRegistrations(searchField.getText(), null);
+            registrations = server.getRegistrations(searchField.getText(), "");
         }
 
         else if (searchField.getText().isEmpty() && ageComboBox.getValue() != "-") {
-            registrations = server.getRegistrations(null, ageComboBox.getValue().toString());
+            registrations = server.getRegistrations("", ageComboBox.getValue().toString());
         }
         else {
             registrations = server.getRegistrations(searchField.getText(), ageComboBox.getValue().toString());
@@ -175,8 +175,10 @@ public class MainMenuController implements Initializable, ICompetitionObserver {
 
             alert.showAndWait().ifPresent(type -> {
                 if (type == yesButton) {
-                    server.addKid(new Kid(cnp, name));
-                    Kid k = server.getKid(name, cnp);
+                    Kid k = new Kid(cnp, name);
+                    k.setId(-1);
+                    server.addKid(k);
+                    k = server.getKid(name, cnp);
                     server.addRegistration(new Registration(challenge, k));
                 }
             });
