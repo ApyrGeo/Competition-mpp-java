@@ -46,4 +46,11 @@
 
 > Modified Domain Entity\`s names to match other language\`s for functional Json transport (this also included enums).
 
-> Modified AddedRegistration "event" logic to match other language`s. 
+> Modified AddedRegistration "event" logic to match other language`s.
+
+
+### Task 5.2 (master branch)
+
+> Generated Protobuf common files
+
+> Implemented specific client proxy and server worker for working with Protobuf
