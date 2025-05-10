@@ -12,6 +12,9 @@
         </File>
     </Appenders>
     <Loggers>
+        <Logger name="io.grpc.netty" level="WARN" additivity="false"/>
+        <Logger name="io.grpc" level="WARN" additivity="false"/>
+        <Logger name="io.netty" level="WARN" additivity="false"/>
         <Root level="trace">
             <AppenderRef ref="log"/>
             <AppenderRef ref="Console"/>

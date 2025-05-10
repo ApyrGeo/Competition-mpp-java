@@ -1,7 +1,10 @@
 package comp.network.protobuff;
 
 import com.google.gson.Gson;
-import comp.model.*;
+import comp.model.hibernate.*;
+import comp.model.Registration;
+import comp.model.Challenge;
+
 
 import comp.network.exceptions.NetworkClientException;
 import comp.network.exceptions.ErrorResponseException;

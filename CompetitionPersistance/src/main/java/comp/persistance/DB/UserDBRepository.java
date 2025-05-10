@@ -1,6 +1,6 @@
 package comp.persistance.DB;
 
-import comp.model.User;
+import comp.model.hibernate.User;
 import comp.persistance.DB.dataParsers.SQLToEntityParser;
 import comp.persistance.JdbcUtils;
 import comp.persistance.UserRepository;
@@ -53,7 +53,7 @@ public class UserDBRepository implements UserRepository {
         logger.traceEntry("Adding user {}", entity);
         Connection con = dbUtils.getConnection();
         try(PreparedStatement preStmt = con.prepareStatement("INSERT INTO Users(username, password) VALUES (?, ?)")){
-            preStmt.setString(1, entity.getName());
+            preStmt.setString(1, entity.getUsername());
             preStmt.setString(2, entity.getPassword());
             int result = preStmt.executeUpdate();
 
@@ -70,7 +70,7 @@ public class UserDBRepository implements UserRepository {
         logger.traceEntry("Updating user with id {} with {}", entity.getId(), entity);
         Connection con = dbUtils.getConnection();
         try(PreparedStatement preStmt = con.prepareStatement("UPDATE Users SET username = ?, password = ? WHERE id = ?")){
-            preStmt.setString(1, entity.getName());
+            preStmt.setString(1, entity.getUsername());
             preStmt.setString(2, entity.getPassword());
             preStmt.setInt(3, entity.getId());
             int result = preStmt.executeUpdate();

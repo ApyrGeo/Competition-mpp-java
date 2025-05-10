@@ -49,7 +49,7 @@ public class ProtocolUtils {
                 .build();
     }
 
-    public static Request createLoginReguest(comp.model.User user){
+    public static Request createLoginReguest(comp.model.hibernate.User user){
         return Request.newBuilder()
                 .setType(Request.RequestType.LOG_IN)
                 .setUser(ProtoUtils.getProto(user))
@@ -74,7 +74,7 @@ public class ProtocolUtils {
                 .build();
     }
 
-    public static Request createAddKidRequest(comp.model.Kid kid){
+    public static Request createAddKidRequest(comp.model.hibernate.Kid kid){
 
         return Request.newBuilder()
                 .setType(Request.RequestType.ADD_KID)
@@ -82,28 +82,28 @@ public class ProtocolUtils {
                 .build();
     }
 
-    public static Request createLogoutRequest(comp.model.User user) {
+    public static Request createLogoutRequest(comp.model.hibernate.User user) {
         return Request.newBuilder()
                 .setType(Request.RequestType.LOG_OUT)
                 .setUser(ProtoUtils.getProto(user))
                 .build();
     }
 
-    public static Request createGetKidRequest(comp.model.Kid kid) {
+    public static Request createGetKidRequest(comp.model.hibernate.Kid kid) {
         return Request.newBuilder()
                 .setType(Request.RequestType.GET_KID)
                 .setKid(ProtoUtils.getProto(kid))
                 .build();
     }
 
-    public static Response createGetKidResponse(comp.model.Kid kid) {
+    public static Response createGetKidResponse(comp.model.hibernate.Kid kid) {
         return Response.newBuilder()
                 .setType(Response.ResponseType.GET_KID)
                 .setKid(ProtoUtils.getProto(kid))
                 .build();
     }
 
-    public static Response createLoginResponse(comp.model.User user) {
+    public static Response createLoginResponse(comp.model.hibernate.User user) {
         return Response.newBuilder()
                 .setType(Response.ResponseType.LOG_IN)
                 .setUser(ProtoUtils.getProto(user))
@@ -134,7 +134,7 @@ public class ProtocolUtils {
                 .build();
     }
 
-    public static Request createGetNrRegsRequest(comp.model.Kid k) {
+    public static Request createGetNrRegsRequest(comp.model.hibernate.Kid k) {
         return Request.newBuilder()
                 .setType(Request.RequestType.GET_NR_REG_KID)
                 .setKid(ProtoUtils.getProto(k))

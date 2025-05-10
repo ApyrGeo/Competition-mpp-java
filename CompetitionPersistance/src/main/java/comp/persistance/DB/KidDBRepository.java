@@ -1,6 +1,6 @@
 package comp.persistance.DB;
 
-import comp.model.Kid;
+import comp.model.hibernate.Kid;
 import comp.persistance.DB.dataParsers.SQLToEntityParser;
 import comp.persistance.JdbcUtils;
 import comp.persistance.KidRepository;

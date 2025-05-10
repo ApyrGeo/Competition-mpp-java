@@ -1,7 +1,7 @@
 package comp.network.jsonprotocol;
 
 import comp.model.Challenge;
-import comp.model.Kid;
+import comp.model.hibernate.Kid;
 import comp.network.dtos.ChallengeDTO;
 import comp.network.dtos.CountDTO;
 import comp.network.dtos.RegistrationDTO;

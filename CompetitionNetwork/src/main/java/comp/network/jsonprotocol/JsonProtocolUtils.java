@@ -1,9 +1,9 @@
 package comp.network.jsonprotocol;
 
 import comp.model.Challenge;
-import comp.model.Kid;
+import comp.model.hibernate.Kid;
 import comp.model.Registration;
-import comp.model.User;
+import comp.model.hibernate.User;
 import comp.network.dtos.DTOUtils;
 
 import java.util.Map;

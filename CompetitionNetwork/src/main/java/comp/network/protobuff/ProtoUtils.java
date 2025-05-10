@@ -12,10 +12,10 @@ import java.util.Map;
 
 public class ProtoUtils {
 
-    public static User getProto(comp.model.User user){
+    public static User getProto(comp.model.hibernate.User user){
         return User.newBuilder()
                 .setId(user.getId())
-                .setName(user.getName())
+                .setName(user.getUsername())
                 .setPassword(user.getPassword())
                 .build();
     }
@@ -28,7 +28,7 @@ public class ProtoUtils {
                 .build();
     }
 
-    public static Kid getProto(comp.model.Kid kid){
+    public static Kid getProto(comp.model.hibernate.Kid kid){
         return Kid.newBuilder()
                 .setId(kid.getId())
                 .setName(kid.getName())
@@ -73,14 +73,14 @@ public class ProtoUtils {
         };
     }
 
-    public static comp.model.User getFromProto(User user) {
-        comp.model.User u = new comp.model.User(user.getName(), user.getPassword());
+    public static comp.model.hibernate.User getFromProto(User user) {
+        comp.model.hibernate.User u = new comp.model.hibernate.User(user.getName(), user.getPassword());
         u.setId(user.getId());
         return u;
     }
 
-    public static comp.model.Kid getFromProto( Kid kid){
-        comp.model.Kid k = new comp.model.Kid(kid.getCNP(), kid.getName());
+    public static comp.model.hibernate.Kid getFromProto(Kid kid){
+        comp.model.hibernate.Kid k = new comp.model.hibernate.Kid(kid.getCNP(), kid.getName());
         k.setId(kid.getId());
         return k;
     }

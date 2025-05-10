@@ -1,6 +1,8 @@
 package comp.network.jsonprotocol;
 
 import com.google.gson.Gson;
+import comp.model.hibernate.User;
+import comp.model.hibernate.Kid;
 import comp.model.*;
 import comp.network.dtos.CountDTO;
 import comp.network.dtos.DTOUtils;

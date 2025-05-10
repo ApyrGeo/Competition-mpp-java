@@ -108,7 +108,7 @@ public class ProtoCompetitionWorker implements Runnable, ICompetitionObserver {
                 User udto = request.getUser();
                 //udto.setPassword(TextUtils.hashPassword(udto.getPassword()));
                 try{
-                    comp.model.User user = server.login(ProtoUtils.getFromProto(udto), this);
+                    comp.model.hibernate.User user = server.login(ProtoUtils.getFromProto(udto), this);
                     return ProtocolUtils.createLoginResponse(user);
                 }catch (NetworkServerException ex){
                     connected=false;
@@ -129,7 +129,7 @@ public class ProtoCompetitionWorker implements Runnable, ICompetitionObserver {
             }
             case ADD_KID: {
                 Kid kdto = request.getKid();
-                comp.model.Kid k = ProtoUtils.getFromProto(kdto);
+                comp.model.hibernate.Kid k = ProtoUtils.getFromProto(kdto);
                 logger.debug("Received kid add request: {}", k);
                 try{
                     server.addKid(k);
@@ -166,7 +166,7 @@ public class ProtoCompetitionWorker implements Runnable, ICompetitionObserver {
                 try{
                     String name = request.getKid().getName();
                     String CNP = request.getKid().getCNP();
-                    comp.model.Kid kid = server.getKid(name, CNP);
+                    comp.model.hibernate.Kid kid = server.getKid(name, CNP);
 
                     return ProtocolUtils.createGetKidResponse(kid);
                 } catch (NetworkServerException ex){
@@ -177,7 +177,7 @@ public class ProtoCompetitionWorker implements Runnable, ICompetitionObserver {
             case LOG_OUT:{
                 logger.debug("Logout request {}", request.getUser());
                 User udto = request.getUser();
-                comp.model.User user=ProtoUtils.getFromProto(udto);
+                comp.model.hibernate.User user=ProtoUtils.getFromProto(udto);
                 try {
                     server.logout(user, this);
                     connected=false;
@@ -188,7 +188,7 @@ public class ProtoCompetitionWorker implements Runnable, ICompetitionObserver {
             }
             case GET_NR_REG_KID:{
                 logger.debug("Received get nr registration request");
-                comp.model.Kid kid = ProtoUtils.getFromProto(request.getKid());
+                comp.model.hibernate.Kid kid = ProtoUtils.getFromProto(request.getKid());
                 try{
                     Integer count =  server.getNrRegistrations(kid);
                     return ProtocolUtils.createGetNrRegsResponse(count);

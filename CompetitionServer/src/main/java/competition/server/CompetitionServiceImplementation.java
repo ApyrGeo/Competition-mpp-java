@@ -1,5 +1,7 @@
 package competition.server;
 
+import comp.model.hibernate.User;
+import comp.model.hibernate.Kid;
 import comp.model.*;
 import comp.network.exceptions.FailedAuthentificationException;
 import comp.network.exceptions.NetworkServerException;
@@ -14,7 +16,6 @@ import comp.persistance.KidRepository;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -115,8 +116,9 @@ public class CompetitionServiceImplementation implements ICompetitionService {
 
     @Override
     public synchronized User login(User user, ICompetitionObserver client) throws CompetitionException {
-        User user2 = userRepository.findByUsernameAndPassword(user.getName(), user.getPassword());
+        User user2 = userRepository.findByUsernameAndPassword(user.getUsername(), user.getPassword());
         if(user2 != null){
+            System.out.println(loggedClients);
             if(loggedClients.get(user2.getId()) != null)
                 throw new NetworkServerException("User already logged in");
             loggedClients.put(user2.getId(), client);

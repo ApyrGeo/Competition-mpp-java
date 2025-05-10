@@ -11,13 +11,14 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.CompletionException;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CountDownLatch;
 import java.util.function.Consumer;
 
 public class GRPCService extends CompetitionServiceGrpc.CompetitionServiceImplBase implements ICompetitionObserver {
 
     private ICompetitionService _service;
-    private StreamObserver<Response> notificationWriter;
+    private Map<Long, StreamObserver<Response>> notificationWriter = new ConcurrentHashMap<>();
 
     public GRPCService(ICompetitionService service) {
         this._service = service;
@@ -26,7 +27,7 @@ public class GRPCService extends CompetitionServiceGrpc.CompetitionServiceImplBa
     @Override
     public void login(User request, StreamObserver<Response> responseObserver) {
         try{
-            comp.model.User user = _service.login(ProtoUtils.getFromProto(request), this);
+            comp.model.hibernate.User user = _service.login(ProtoUtils.getFromProto(request), this);
             responseObserver.onNext(ProtocolUtils.createLoginResponse(user));
         } catch (CompetitionException e){
             responseObserver.onNext(ProtocolUtils.createErrorResponse(e.getMessage()));
@@ -38,6 +39,9 @@ public class GRPCService extends CompetitionServiceGrpc.CompetitionServiceImplBa
     public void logout(User request, StreamObserver<Response> responseObserver) {
         try{
             _service.logout(ProtoUtils.getFromProto(request), this);
+            System.out.println("Logout " + request.getId());
+            var s = notificationWriter.remove((long)request.getId());
+            s.onCompleted();
             responseObserver.onNext(ProtocolUtils.createOkResponse());
         }catch (CompetitionException e){
             responseObserver.onNext(ProtocolUtils.createErrorResponse(e.getMessage()));
@@ -81,7 +85,7 @@ public class GRPCService extends CompetitionServiceGrpc.CompetitionServiceImplBa
     @Override
     public void getKid(Kid request, StreamObserver<Response> responseObserver) {
         try{
-            comp.model.Kid kid = _service.getKid(request.getName(), request.getCNP());
+            comp.model.hibernate.Kid kid = _service.getKid(request.getName(), request.getCNP());
             responseObserver.onNext(ProtocolUtils.createGetKidResponse(kid));
         } catch (CompetitionException e){
             responseObserver.onNext(ProtocolUtils.createErrorResponse(e.getMessage()));
@@ -126,16 +130,22 @@ public class GRPCService extends CompetitionServiceGrpc.CompetitionServiceImplBa
 
     @Override
     public void addedRegistration(comp.model.Registration[] registrations, Map<String, Long> counts) {
+
         Response res = ProtocolUtils.createAddedRegistrationResponse(registrations, counts);
         if (notificationWriter != null) {
-            notificationWriter.onNext(res);
+            notificationWriter.forEach((k,v) -> {
+                try {
+                    v.onNext(res);
+                } catch (CompletionException e) {
+                    System.out.println("Error notifying client " + k + " " + e.getMessage());
+                }
+            });
         }
     }
 
     @Override
     public void subscribeAddedRegistration(Request request, StreamObserver<Response> responseObserver) {
-        this.notificationWriter = responseObserver;
-
+        this.notificationWriter.put((long) request.getUser().getId(), responseObserver);
     }
 
 

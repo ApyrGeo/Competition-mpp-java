@@ -1,5 +1,7 @@
 package comp.persistance.DB.dataParsers;
 
+import comp.model.hibernate.User;
+import comp.model.hibernate.Kid;
 import comp.model.*;
 
 import java.sql.ResultSet;

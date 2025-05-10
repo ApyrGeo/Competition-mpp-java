@@ -1,9 +1,8 @@
 package comp.client.controllers;
 
-import comp.model.User;
+import comp.model.hibernate.User;
 import comp.services.CompetitionException;
 import comp.services.ICompetitionService;
-import comp.services.exceptions.NoUserFoundException;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Parent;
@@ -60,7 +59,7 @@ public class LoginController {
 
     private void redirectMainMenu() {
         Stage stage = new Stage();
-        stage.setTitle("Main Menu: " + currentUser.getName());
+        stage.setTitle("Main Menu: " + currentUser.getUsername());
         stage.setScene(new Scene(mainMenuParent));
 
         stage.setOnCloseRequest(event -> {

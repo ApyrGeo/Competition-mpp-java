@@ -1,6 +1,9 @@
 package comp.services;
 
-import comp.model.*;
+import comp.model.Challenge;
+import comp.model.Registration;
+import comp.model.hibernate.Kid;
+import comp.model.hibernate.User;
 
 import java.util.List;
 import java.util.Map;

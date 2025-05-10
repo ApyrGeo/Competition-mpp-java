@@ -1,5 +1,7 @@
 package comp.network.dtos;
 
+import comp.model.hibernate.User;
+import comp.model.hibernate.Kid;
 import comp.model.*;
 
 import java.util.HashMap;
@@ -18,7 +20,7 @@ public class DTOUtils {
     }
     public static UserDTO getDTO(User user){
         Integer id = user.getId();
-        String name = user.getName();
+        String name = user.getUsername();
         String password = user.getPassword();
         return new UserDTO(id, name, password);
     }

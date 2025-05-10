@@ -1,6 +1,11 @@
 package comp.client.controllers;
 
-import comp.model.*;
+import comp.model.hibernate.Kid;
+import comp.model.hibernate.User;
+import comp.model.Challenge;
+import comp.model.Registration;
+import comp.model.AgeGroup;
+import comp.model.ChallengeLength;
 import comp.services.CompetitionException;
 import comp.services.ICompetitionObserver;
 import comp.services.ICompetitionService;

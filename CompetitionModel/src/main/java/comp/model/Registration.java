@@ -1,5 +1,7 @@
 package comp.model;
 
+import comp.model.hibernate.Kid;
+
 public class Registration extends Entity<Pair<Integer, Integer>> {
     private Challenge Challenge;
     private Kid Kid;

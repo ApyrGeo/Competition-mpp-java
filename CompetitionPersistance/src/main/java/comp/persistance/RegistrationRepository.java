@@ -1,6 +1,7 @@
 package comp.persistance;
 
 import comp.model.*;
+import comp.model.hibernate.Kid;
 
 public interface RegistrationRepository extends Repository<Pair<Integer,Integer>, Registration> {
     Iterable<Registration> getRegistrationsByKid(Kid k);

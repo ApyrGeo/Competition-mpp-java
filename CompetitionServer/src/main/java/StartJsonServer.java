@@ -11,6 +11,8 @@ import comp.persistance.DB.UserDBRepository;
 import comp.persistance.KidRepository;
 import comp.persistance.RegistrationRepository;
 import comp.persistance.UserRepository;
+import comp.persistance.hibernate.KidHRepository;
+import comp.persistance.hibernate.UserHRepository;
 import comp.services.ICompetitionService;
 import competition.server.CompetitionServiceImplementation;
 import io.grpc.Grpc;
@@ -37,8 +39,11 @@ public class StartJsonServer {
             return;
         }
 
-        UserRepository userRepository = new UserDBRepository(serverProps);
-        KidRepository kidRepository = new KidDBRepository(serverProps);
+        //UserRepository userRepository = new UserDBRepository(serverProps);
+        //KidRepository kidRepository = new KidDBRepository(serverProps);
+        UserRepository userRepository = new UserHRepository();
+        KidRepository kidRepository = new KidHRepository();
+
         RegistrationRepository registrationRepository = new RegistrationDBRepository(serverProps);
         ChallengeRepository challengeRepository = new ChallengeDBRepository(serverProps);
 
