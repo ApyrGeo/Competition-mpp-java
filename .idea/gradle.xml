@@ -5,7 +5,7 @@
     <option name="linkedExternalProjectsSettings">
       <GradleProjectSettings>
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
-        <option name="gradleHome" value="" />
+        <option name="gradleJvm" value="corretto-17" />
         <option name="modules">
           <set>
             <option value="$PROJECT_DIR$" />
@@ -13,6 +13,25 @@
             <option value="$PROJECT_DIR$/CompetitionModel" />
             <option value="$PROJECT_DIR$/CompetitionNetwork" />
             <option value="$PROJECT_DIR$/CompetitionPersistance" />
+            <option value="$PROJECT_DIR$/CompetitionRestClient" />
+            <option value="$PROJECT_DIR$/CompetitionRestServices" />
+            <option value="$PROJECT_DIR$/CompetitionServer" />
+            <option value="$PROJECT_DIR$/CompetitionServices" />
+          </set>
+        </option>
+      </GradleProjectSettings>
+      <GradleProjectSettings>
+        <option name="externalProjectPath" value="$PROJECT_DIR$/CompetitionRestServices" />
+        <option name="gradleJvm" value="corretto-17" />
+        <option name="modules">
+          <set>
+            <option value="$PROJECT_DIR$" />
+            <option value="$PROJECT_DIR$/CompetitionClient" />
+            <option value="$PROJECT_DIR$/CompetitionModel" />
+            <option value="$PROJECT_DIR$/CompetitionNetwork" />
+            <option value="$PROJECT_DIR$/CompetitionPersistance" />
+            <option value="$PROJECT_DIR$/CompetitionRestClient" />
+            <option value="$PROJECT_DIR$/CompetitionRestServices" />
             <option value="$PROJECT_DIR$/CompetitionServer" />
             <option value="$PROJECT_DIR$/CompetitionServices" />
           </set>

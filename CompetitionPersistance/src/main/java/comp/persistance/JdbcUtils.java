@@ -16,7 +16,7 @@ public class JdbcUtils {
     private Connection getNewConnection() {
         logger.traceEntry();
 
-        String url = jdbcProps.getProperty("competition.jdbc.url");
+        String url = jdbcProps.getProperty("jdbc.url");
         logger.info("Trying to connect to database ... {}", url);
         Connection con = null;
 

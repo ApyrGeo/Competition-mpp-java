@@ -6,6 +6,8 @@ import comp.persistance.DB.dataParsers.SQLToEntityParser;
 import comp.persistance.JdbcUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.springframework.stereotype.Component;
+
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -14,6 +16,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Properties;
+
 
 public class ChallengeDBRepository implements ChallengeRepository {
     private JdbcUtils dbUtils;
@@ -106,6 +109,25 @@ public class ChallengeDBRepository implements ChallengeRepository {
         }
     }
 
+    public Challenge addAndReturnEntity(Challenge entity){
+        logger.traceEntry("Adding challenge {}", entity);
+        Connection con = dbUtils.getConnection();
+        try (PreparedStatement preStmt = con.prepareStatement("INSERT INTO Challenges(ageGroup, challengeLength) VALUES (?, ?)", PreparedStatement.RETURN_GENERATED_KEYS)) {
+            preStmt.setString(1, entity.getAgeGroup().toString());
+            preStmt.setString(2, entity.getChallengeLength().toString());
+            int result = preStmt.executeUpdate();
+            ResultSet rs = preStmt.getGeneratedKeys();
+            if (rs.next()) {
+                entity.setId(rs.getInt(1));
+            }
+            logger.trace("Saved {} instances", result);
+        } catch (SQLException ex) {
+            logger.error(ex);
+            System.out.println("Error DB " + ex);
+        }
+        return entity;
+    }
+
     @Override
     public void update(Challenge entity) {
         logger.traceEntry("Updating challenge with id {} with {}", entity.getId(), entity);
@@ -178,5 +200,34 @@ public class ChallengeDBRepository implements ChallengeRepository {
         }
         logger.error("No challenges found!");
         return null;
+    }
+
+    public Challenge updateAndReturnEntity(Challenge challenge) {
+        logger.traceEntry("Updating challenge with id {} with {}", challenge.getId(), challenge);
+        Connection con = dbUtils.getConnection();
+        try (PreparedStatement preStmt = con.prepareStatement("UPDATE Challenges SET ageGroup = ?, challengeLength = ? WHERE id = ?")) {
+            preStmt.setString(1, challenge.getAgeGroup().toString());
+            preStmt.setString(2, challenge.getChallengeLength().toString());
+            preStmt.setInt(3, challenge.getId());
+            int result = preStmt.executeUpdate();
+            logger.trace("Updated {} instances", result);
+        } catch (SQLException ex) {
+            logger.error(ex);
+            System.out.println("Error DB " + ex);
+        }
+        return challenge;
+    }
+
+    public void removeById(Integer id) {
+        logger.traceEntry("Removing challenge with id {}", id);
+        Connection con = dbUtils.getConnection();
+        try (PreparedStatement preStmt = con.prepareStatement("DELETE FROM Challenges WHERE id = ?")) {
+            preStmt.setInt(1, id);
+            int result = preStmt.executeUpdate();
+            logger.trace("Deleted {} instances", result);
+        } catch (SQLException ex) {
+            logger.error(ex);
+            System.out.println("Error DB " + ex);
+        }
     }
 }
