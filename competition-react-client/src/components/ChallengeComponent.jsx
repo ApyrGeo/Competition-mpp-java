@@ -1,5 +1,5 @@
 import "./ChallengeComponent.css"
-import {useState} from "react";
+import {useState, useEffect} from "react";
 
 
 function ChallengeComponent({challenge, HandleRemoveChallenge, HandleEditChallenge}) {
@@ -7,6 +7,11 @@ function ChallengeComponent({challenge, HandleRemoveChallenge, HandleEditChallen
     const [ageGroup, setAgeGroup] = useState(challenge.ageGroup);
     const [challengeLength, setChallengeLength] = useState(challenge.challengeLength);
     const [toggledEdit, setToggledEdit] = useState(false);
+
+    useEffect(() => {
+        setAgeGroup(challenge.ageGroup);
+        setChallengeLength(challenge.challengeLength);
+    }, [challenge.ageGroup, challenge.challengeLength]);
 
     const HandleDeleteButtonClick = (event) => {
         event.preventDefault();

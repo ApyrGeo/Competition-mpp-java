@@ -23,6 +23,10 @@ dependencies {
 
     implementation group: 'com.fasterxml.jackson.core', name: 'jackson-annotations', version: '2.15.0'
     implementation 'com.fasterxml.jackson.core:jackson-core:2.15.0'
+    implementation 'org.springframework.boot:spring-boot-starter-websocket:3.4.5'
+
+    implementation 'com.google.code.gson:gson:2.13.1'
+    testImplementation('com.jayway.jsonpath:json-path')
 }
 
 

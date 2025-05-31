@@ -23,7 +23,7 @@ export function AddChallenge(challenge) {
         });
 }
 
-export function RemoevChallenge(id){
+export function RemoveChallenge(id){
     console.log('removing challenge', id);
 
     let headers = new Headers();

@@ -5,6 +5,7 @@ import comp.model.Challenge;
 import comp.model.ChallengeLength;
 import comp.persistance.ChallengeRepository;
 import comp.persistance.DB.ChallengeDBRepository;
+import comp.rest.websockets.notification.CompetitionNotificationService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -17,6 +18,9 @@ public class ChallengeController {
 
     @Autowired
     private ChallengeRepository challengeRepository;
+
+    @Autowired
+    private CompetitionNotificationService competitionNotificationService;
 
     @RequestMapping(method = RequestMethod.GET)
     public Iterable<Challenge> getChallenges() {
@@ -59,6 +63,7 @@ public class ChallengeController {
         System.out.println("Creating challenge ...");
         try {
             Challenge c = ((ChallengeDBRepository) challengeRepository).addAndReturnEntity(challenge);
+            notifyAddChange(c);
             return ResponseEntity.status(HttpStatus.CREATED).body(c);
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
@@ -71,22 +76,30 @@ public class ChallengeController {
         challenge.setId(id);
         try {
             Challenge c = ((ChallengeDBRepository) challengeRepository).updateAndReturnEntity(challenge);
+            notifyUpdateChange(c);
             return ResponseEntity.ok(c);
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
         }
     }
 
+
+
     @RequestMapping(value = "/{id}", method = RequestMethod.DELETE)
     public ResponseEntity<?> deleteChallenge(@PathVariable Integer id) {
         System.out.println("Deleting challenge with id " + id + " ...");
         try {
             ((ChallengeDBRepository) challengeRepository).removeById(id);
+            Challenge c = new Challenge();
+            c.setId(id);
+            notifyDeleteChange(c);
             return ResponseEntity.noContent().build();
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
         }
     }
+
+
 
     @RequestMapping(value = "/{id}/age-group", method = RequestMethod.GET)
     public ResponseEntity<?> getChallengeAgeGroup(@PathVariable Integer id) {
@@ -108,5 +121,17 @@ public class ChallengeController {
         } else {
             return ResponseEntity.ok(c.getChallengeLength());
         }
+    }
+
+    private void notifyAddChange(Challenge c) {
+        competitionNotificationService.challengeAdded(c);
+    }
+
+    private void notifyUpdateChange(Challenge c) {
+        competitionNotificationService.challengeUpdated(c);
+    }
+
+    private void notifyDeleteChange(Challenge c) {
+        competitionNotificationService.challengeDeleted(c);
     }
 }
